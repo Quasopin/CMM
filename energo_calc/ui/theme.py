@@ -8,7 +8,6 @@ THEMES = {"light": "Светлая", "dark": "Тёмная"}
 KEY = "view/theme"
 
 _current = "light"
-_light_palette: QPalette | None = None
 
 DARK_BASE = QColor(37, 37, 38)
 DARK_WINDOW = QColor(50, 50, 52)
@@ -60,6 +59,36 @@ def canvas() -> QColor:
     return QColor(DARK_BASE) if is_dark() else QColor("white")
 
 
+def _light_palette() -> QPalette:
+    """Светлая палитра задана явно: системная палитра Windows в тёмном режиме дала бы белый текст на светлом фоне."""
+    p = QPalette()
+    text, disabled = QColor(31, 31, 31), QColor(140, 140, 140)
+    window, base = QColor(243, 243, 243), QColor("white")
+    p.setColor(QPalette.Window, window)
+    p.setColor(QPalette.WindowText, text)
+    p.setColor(QPalette.Base, base)
+    p.setColor(QPalette.AlternateBase, QColor(246, 246, 246))
+    p.setColor(QPalette.ToolTipBase, base)
+    p.setColor(QPalette.ToolTipText, text)
+    p.setColor(QPalette.Text, text)
+    p.setColor(QPalette.Button, QColor(239, 239, 239))
+    p.setColor(QPalette.ButtonText, text)
+    p.setColor(QPalette.BrightText, QColor("red"))
+    p.setColor(QPalette.Link, QColor(47, 111, 181))
+    p.setColor(QPalette.LinkVisited, QColor(110, 70, 160))
+    p.setColor(QPalette.Highlight, QColor(48, 140, 198))
+    p.setColor(QPalette.HighlightedText, QColor("white"))
+    p.setColor(QPalette.PlaceholderText, disabled)
+    p.setColor(QPalette.Light, QColor("white"))
+    p.setColor(QPalette.Midlight, QColor(227, 227, 227))
+    p.setColor(QPalette.Mid, QColor(184, 184, 184))
+    p.setColor(QPalette.Dark, QColor(160, 160, 160))
+    p.setColor(QPalette.Shadow, QColor(118, 118, 118))
+    for role in (QPalette.WindowText, QPalette.Text, QPalette.ButtonText):
+        p.setColor(QPalette.Disabled, role, disabled)
+    return p
+
+
 def _dark_palette() -> QPalette:
     p = QPalette()
     text, disabled = QColor("white"), QColor("darkgray")
@@ -98,16 +127,18 @@ FLAT = {
 
 _QSS = """
 QMainWindow::separator {{ background: {border}; width: 1px; height: 1px; }}
-QToolBar {{ background: {window}; border: none; border-bottom: 1px solid {border}; spacing: 2px; padding: 2px; }}
+QWidget {{ color: {text}; }}
+QMainWindow, QDialog, QMessageBox, QDockWidget, QStatusBar {{ background: {window}; color: {text}; }}
+QToolBar {{ background: {window}; color: {text}; border: none; border-bottom: 1px solid {border}; spacing: 2px; padding: 2px; }}
 QToolBar::separator {{ background: {border}; width: 1px; margin: 4px 3px; }}
-QToolButton {{ background: transparent; border: 1px solid transparent; border-radius: 3px; padding: 2px; }}
+QToolButton {{ background: transparent; color: {text}; border: 1px solid transparent; border-radius: 3px; padding: 2px; }}
 QToolButton:hover {{ background: {hover}; border-color: {border}; }}
 QToolButton:pressed, QToolButton:checked {{ background: {pressed}; }}
-QMenuBar {{ background: {window}; border-bottom: 1px solid {border}; }}
-QMenuBar::item {{ background: transparent; padding: 4px 8px; }}
-QMenuBar::item:selected {{ background: {hover}; }}
-QMenu {{ background: {base}; border: 1px solid {border}; padding: 3px 0; }}
-QMenu::item {{ padding: 4px 24px 4px 24px; }}
+QMenuBar {{ background: {window}; color: {text}; border-bottom: 1px solid {border}; }}
+QMenuBar::item {{ background: transparent; color: {text}; padding: 4px 8px; }}
+QMenuBar::item:selected, QMenuBar::item:pressed {{ background: {hover}; color: {text}; }}
+QMenu {{ background: {base}; color: {text}; border: 1px solid {border}; padding: 3px 0; }}
+QMenu::item {{ color: {text}; padding: 4px 24px 4px 24px; }}
 QMenu::item:selected {{ background: {hover}; color: {text}; }}
 QMenu::item:disabled {{ color: {muted}; }}
 QMenu::separator {{ height: 1px; background: {border}; margin: 3px 8px; }}
@@ -121,16 +152,17 @@ QTabBar::tab:hover {{ color: {text}; background: {hover}; }}
 QTabBar::tab:selected {{ color: {text}; background: {base}; border-bottom: 2px solid {accent}; }}
 QTabBar::close-button {{ subcontrol-position: right; image: url({close_icon}); border-radius: 2px; margin: 1px; }}
 QTabBar::close-button:hover {{ background: {pressed}; }}
-QDockWidget::title {{ background: {window}; padding: 4px 6px; border-bottom: 1px solid {border}; }}
+QDockWidget::title {{ background: {window}; color: {text}; padding: 4px 6px; border-bottom: 1px solid {border}; }}
 QSplitter::handle {{ background: {border}; }}
 QSplitter::handle:hover {{ background: {accent}; }}
-QPushButton {{ background: {base}; border: 1px solid {border}; border-radius: 3px; padding: 4px 12px; min-height: 18px; }}
+QPushButton {{ background: {base}; color: {text}; border: 1px solid {border}; border-radius: 3px; padding: 4px 12px; min-height: 18px; }}
 QPushButton:hover {{ background: {hover}; }}
 QPushButton:pressed, QPushButton:checked {{ background: {pressed}; }}
 QPushButton:default {{ border-color: {accent}; }}
 QPushButton:disabled {{ color: {muted}; }}
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit, QTextEdit {{
-    background: {base}; border: 1px solid {border}; border-radius: 3px; padding: 2px 4px; }}
+    background: {base}; color: {text}; border: 1px solid {border}; border-radius: 3px; padding: 2px 4px; }}
+QComboBox QAbstractItemView {{ background: {base}; color: {text}; border: 1px solid {border}; }}
 QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QPlainTextEdit:focus, QTextEdit:focus {{
     border-color: {accent}; }}
 QComboBox::drop-down {{ border: none; width: 18px; }}
@@ -142,9 +174,9 @@ QSpinBox::up-button:hover, QSpinBox::down-button:hover, QDoubleSpinBox::up-butto
 QDoubleSpinBox::down-button:hover {{ background: {hover}; }}
 QGroupBox {{ border: 1px solid {border}; border-radius: 3px; margin-top: 10px; padding-top: 4px; }}
 QGroupBox::title {{ subcontrol-origin: margin; left: 8px; padding: 0 3px; }}
-QHeaderView::section {{ background: {window}; border: none; border-right: 1px solid {border};
+QHeaderView::section {{ background: {window}; color: {text}; border: none; border-right: 1px solid {border};
                         border-bottom: 1px solid {border}; padding: 3px 5px; }}
-QTableView, QTreeView, QListView {{ border: none; gridline-color: {border}; }}
+QTableView, QTreeView, QListView {{ background: {base}; color: {text}; border: none; gridline-color: {border}; }}
 QTableView QTableCornerButton::section {{ background: {window}; border: none; }}
 QScrollBar:vertical {{ background: transparent; width: 12px; margin: 0; }}
 QScrollBar:horizontal {{ background: transparent; height: 12px; margin: 0; }}
@@ -211,17 +243,16 @@ def style_figure(fig) -> None:
 
 def apply(qapp, name: str | None = None, save: bool = True) -> str:
     """Применить тему: name light или dark, None — сохранённая. Перерисовывает открытые окна."""
-    global _current, _light_palette
+    global _current
     if name is None:
         name = str(_settings().value(KEY, "light"))
         save = False
     if name not in THEMES:
         name = "light"
-    if _light_palette is None:
+    if qapp.style().name().lower() != "fusion":
         qapp.setStyle("Fusion")  # Fusion одинаково слушает палитру на всех системах
-        _light_palette = qapp.style().standardPalette()
     _current = name
-    qapp.setPalette(_dark_palette() if name == "dark" else _light_palette)
+    qapp.setPalette(_dark_palette() if name == "dark" else _light_palette())
     qapp.setStyleSheet(stylesheet(name))
     _apply_matplotlib()
     if save:
