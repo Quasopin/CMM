@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>ЭнергоРасчёт — макет интерфейса</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:12px Tahoma,Segoe UI,sans-serif;background:#d4d0c8;height:100vh;display:flex;flex-direction:column;overflow:hidden;user-select:none}
+.cap{background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;padding:3px 6px;font-weight:700;display:flex}.cap i{margin-left:auto;font-style:normal}
+.menu{display:flex;background:#d4d0c8;border-bottom:1px solid #808080}.menu>div{padding:2px 8px;position:relative}.menu>div:hover{background:#0a246a;color:#fff}
+.dd{display:none;position:absolute;left:0;top:100%;background:#d4d0c8;color:#000;border:2px outset #fff;min-width:240px;z-index:999;padding:2px 0}.menu>div:hover .dd{display:block}
+.dd div{padding:2px 20px;white-space:nowrap}.dd div:hover{background:#0a246a;color:#fff}.dd hr{margin:3px 2px;border:0;border-top:1px solid #808080;border-bottom:1px solid #fff}.dd s{float:right;text-decoration:none;margin-left:28px}.dd .g,.tb .g{color:#a0a0a0}.menu>.new{color:#0a5a0a}.dd .new{color:#0a5a0a;font-weight:700}
+.tb{display:flex;gap:1px;padding:2px 3px;border-bottom:1px solid #808080;flex-wrap:wrap}.tb b{width:24px;height:22px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;font-weight:400;cursor:pointer}
+.tb b:hover{border:1px outset #fff}.tb b.dn{border:1px inset #fff;background:#e8e6e0}.tb .s{width:2px;border-left:1px solid #808080;border-right:1px solid #fff;margin:1px 3px}
+.mdi{flex:1;position:relative;background:#808080;overflow:hidden}
+.w{position:absolute;background:#d4d0c8;border:2px outset #fff;display:flex;flex-direction:column;min-width:200px;min-height:80px;resize:both;overflow:hidden}
+.w .t{background:#808080;color:#d4d0c8;padding:2px 5px;font-weight:700;cursor:move;display:flex}.w.act .t{background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff}
+.w .t i{margin-left:auto;font-style:normal;letter-spacing:4px}.w .c{flex:1;overflow:auto;background:#fff;border:2px inset #fff;margin:1px}
+table{border-collapse:collapse;font-size:11px}th{background:#d4d0c8;border:1px solid #808080;border-top-color:#fff;border-left-color:#fff;padding:1px 4px;font-weight:400;position:sticky;top:0;white-space:nowrap}
+td{border:1px solid #c0c0c0;padding:1px 4px;text-align:right;white-space:nowrap}td.l{text-align:left}td.ro{color:#0000a0}tr.cur td{background:#0a246a;color:#fff}tr.off td{color:#909090}.lo td.v{background:#ffff99}
+.sch{background:#fff}.st{background:#d4d0c8;border-top:1px solid #808080;padding:1px 3px;display:flex;gap:3px}.st span{border:1px inset #fff;padding:0 6px}
+.form td:first-child{text-align:left;background:#f4f3ee}.note{border-bottom:1px solid #ddd;padding:3px 5px}.note u{text-decoration:none;color:#c00;font-weight:700}
+.dynside{width:190px;border-right:1px solid #ccc;padding:4px;font-size:11px}.dynside label{display:block}
+</style></head><body>
+<div class="cap">ЭнергоРасчёт 1.0 — Сеть 110 кВ учебная.ecs.json · вид расчёта: Режим и динамика<i>_ ▢ ✕</i></div>
+<div class="menu">
+<div>Файл<div class="dd"><div>Создать...<s>Ctrl+N</s></div><div>Открыть...<s>Ctrl+O</s></div><div>Сохранить<s>Ctrl+S</s></div><div>Сохранить как...</div><div>Закрыть</div><hr><div>Сравнить с...<s>Alt+X</s></div><div>Импорт</div><div>Экспорт</div><div class="new">Импорт из EnergyCS</div><div>Восстановить</div><div>Сохранить в качестве шаблона модели</div><hr><div>Печать...<s>Ctrl+P</s></div><div>Параметры для штампа<s>Ctrl+B</s></div><hr><div>Выход<s>Alt+F4</s></div><hr><div>1 Сеть 110 кВ учебная.ecs.json</div></div></div>
+<div>Правка<div class="dd"><div>Отменить<s>Ctrl+Z</s></div><div class="g">Повторить<s>Ctrl+Y</s></div><div>Удалить<s>Del</s></div><div>Изменить<s>Ctrl+E</s></div><div>Копировать<s>Ctrl+C</s></div><div>Выделить в рамку<s>Ctrl+R</s></div><div>Вставить из файла<s>Ctrl+V</s></div><div>Добавить текст<s>Ctrl+T</s></div><hr><div>Копировать в файл</div><div>Передать в CAD<s>Ctrl+A</s></div><hr><div>Найти<s>Ctrl+F</s></div><div>Найти ещё<s>Ctrl+L</s></div><div>Расцветка<s>Ctrl+F9</s></div><div>Калька<s>Ctrl+K</s></div><div>Обновить<s>Esc</s></div></div></div>
+<div>Схема<div class="dd"><div>Добавить узел<s>Ctrl+Space</s></div><div>Показать подсхему «Главная»<s>Alt+C</s></div><div>Показать всю схему<s>Alt+Z</s></div><div>Просмотр<s>Alt+E</s></div><div>Список подсхем<s>Alt+L</s></div><hr><div onclick="calc()">Исходные данные<s>F5</s></div><hr><div>Отображаемые параметры<s>Alt+P</s></div><div>Слои текстовых заметок<s>Alt+T</s></div><div>Настройка вида<s>Alt+V</s></div><div>Таблицы схемы ▸</div></div></div>
+<div>Данные<div class="dd"><div onclick="sh('wgen')">Общие данные<s>Ctrl+0</s></div><div>Объекты<s>Ctrl+1</s></div><div onclick="sh('wnod')">Узлы<s>Ctrl+2</s></div><div onclick="sh('wbr')">Ветви<s>Ctrl+3</s></div><div>Выключатели<s>Ctrl+4</s></div><div>Балансирующие узлы, системы<s>Ctrl+5</s></div><div>Узлы источники<s>Ctrl+6</s></div><hr><div>Структура районов</div><div>Районы<s>Ctrl+7</s></div><hr><div>Периоды ввода объектов<s>Ctrl+8</s></div><div>Нагрузки по периодам, тренды<s>Ctrl+9</s></div><hr><div>Нагрузки по часам, графики<s>Ctrl+G</s></div><div>РПН и ПБВ трансформаторов</div><hr><div>Участки линий<s>Shift+Ctrl+L</s></div><hr><div class="new">Динамические параметры машин</div><div class="new">Сценарий возмущений</div><hr><div>Преобразовать ДТ в ТП</div><div>Преобразовать ТП в ДТ</div></div></div>
+<div>Результаты<div class="dd"><div>Объекты<s>Alt+0</s></div><div onclick="sh('wrn')">Узлы<s>Alt+1</s></div><div onclick="sh('wrb')">Ветви<s>Alt+2</s></div><div>Узлы-ветви<s>Alt+3</s></div><div>Узлы Umin-Umax<s>Alt+4</s></div><div>Баланс мощности<s>Alt+5</s></div><div>Структура потерь мощности<s>Alt+6</s></div><div>Уровни напряжений районов<s>Alt+7</s></div><div>Межрайонные перетоки мощности<s>Alt+8</s></div></div></div>
+<div class="new">Динамика<div class="dd"><div onclick="sh('wdyn')">Расчёт переходного процесса<s>F6</s></div><div onclick="sh('wdyn')">Графики</div><div>Таблица событий и итогов</div><div>Параметры интегрирования</div></div></div>
+<div>Фидеры<div class="dd"><div>Настройка расчета фидера</div><div>Схемные параметры</div><div>Установившийся режим</div><div>Расчет Umin-Umax по графикам</div><hr><div>✓ Определение фидеров</div><div>Фидеры, главные ветви</div><div>Графики фидеров</div><div>Дерево фидера</div><div>Umax-Umin фидера</div><div>Определение Кт</div></div></div>
+<div>Замеры<div class="dd"><div>Дата замера</div><div>Ввод и редактирование<s>Alt+F7</s></div><div>Применить<s>Alt+F8</s></div><div>Импорт замеров<s>Alt+F9</s></div><div>Экспорт замеров<s>Alt+F10</s></div><div>Назначить объект<s>F11</s></div></div></div>
+<div>Сервис<div class="dd"><div onclick="sh('wlog')">Протокол</div><div>Параметры программы<s>Alt+F</s></div><div>Восстановление БД</div><div>Журнал событий<s>Shift+Ctrl+Z</s></div><div>Информация о модели</div><div>Перенумерация узлов</div><div>Обезличить модель</div><div>Проверка модели</div></div></div>
+<div>Справочник<div class="dd"><div onclick="sh('wspr')">Содержание справочника<s>Alt+S</s></div><div>Графики нагрузки<s>Alt+G</s></div><div>Внешний справочник<s>Ctrl+D</s></div><div class="g">Копировать выделенное во внешний<s>Ctrl+E</s></div><div>Слить справочник модели с внешним</div><div>Обновить справочник модели</div><div>Очистить справочник модели</div><hr><div class="g">Импорт</div><div class="g">Экспорт</div><hr><div>Открыть...</div><div>Сохранить как...</div></div></div>
+<div class="new">Заметки<div class="dd"><div onclick="sh('wnote')">Заметки проекта<s>Alt+N</s></div><div>Заметка к выделенному объекту</div><div>Отметить как важное</div></div></div>
+<div>Окна<div class="dd"><div onclick="sh('wlay')">Размещение окон<s>Alt+W</s></div><div onclick="tile()">Восстановление порядка<s>Alt+V</s></div><hr><div onclick="sh('wsch')">✓ 1 Главная</div><div onclick="sh('wnf')">2 Исходные данные по узлам</div><div onclick="sh('wbf')">3 Исходные данные по ветвям</div><div onclick="sh('wnote')">4 Заметки</div></div></div>
+<div>?<div class="dd"><div>Справка<s>F1</s></div><div>Изменения, заметки</div><div>О программе</div></div></div>
+</div>
+<div class="tb">
+<b title="Создать">🗋</b><b title="Открыть">📂</b><b title="Сохранить">💾</b><b title="Печать">🖶</b><i class="s"></i><b title="Отменить" class="g">↶</b><b title="Повторить" class="g">↷</b><b title="Копировать">⧉</b><b title="Вставить" class="g">📋</b><b title="Найти" class="g">🔍</b><i class="s"></i>
+<b title="Копировать в файл">⤓</b><b title="Отправить в Excel">X</b><b title="Принять из Excel">X↓</b><b title="Отправить в Word">W</b><b title="Передать в CAD">▤</b><i class="s"></i>
+<b title="Редактирование схемы" class="dn">✎</b><b title="Выделить участок рамкой">⬚</b><b title="Таблица или форма" class="g">⇅</b><b title="Расчёт режима" id="bst" onclick="calc()" style="font-weight:700">!</b><b title="Расчёт динамики" onclick="sh('wdyn')" style="color:#0a5a0a">∿</b><b title="Удалить" class="g">✕</b><i class="s"></i>
+<b title="Настройка вида схемы">🔎</b><b title="Отображаемые параметры">☰</b><b title="Параметры программы" style="color:#c00">9,9</b><b title="Расцветка">🎨</b><b title="Справочник" onclick="sh('wspr')">📖</b><b title="Размещение окон" onclick="sh('wlay')">≡</b><b title="Общие данные" onclick="sh('wgen')">⚙</b><i class="s"></i>
+<b title="Добавить узел" style="color:#c00">▬</b><b title="Добавить ветвь, выделите узел" class="g" style="color:#c00">I</b><b title="Заметки" onclick="sh('wnote')">🗒</b>
+</div>
+<div class="mdi" id="mdi">
+
+<div class="w" id="wsch"><div class="t">Главная<i>_ ▢ ✕</i></div><div class="c sch"><svg width="620" height="330" font-size="11" font-family="Tahoma">
+<g stroke="#c00000" stroke-width="1.5"><line x1="120" y1="80" x2="420" y2="80"/><line x1="440" y1="80" x2="440" y2="260"/><line x1="100" y1="80" x2="420" y2="260"/></g>
+<g stroke="#008000" stroke-width="1.5"><line x1="80" y1="80" x2="80" y2="140"/><circle cx="80" cy="152" r="12" fill="none"/><circle cx="80" cy="168" r="12" fill="none"/><line x1="80" y1="180" x2="80" y2="215"/></g>
+<g stroke="#000" stroke-width="4"><line x1="40" y1="80" x2="140" y2="80"/><line x1="400" y1="80" x2="490" y2="80"/><line x1="400" y1="260" x2="490" y2="260"/><line x1="40" y1="215" x2="120" y2="215"/></g>
+<g stroke="#000" fill="#fff"><line x1="80" y1="215" x2="80" y2="245"/><circle cx="80" cy="258" r="13"/><line x1="470" y1="260" x2="470" y2="290"/><path d="M462 282l8 10 8-10" fill="none"/><line x1="470" y1="80" x2="470" y2="110"/><path d="M462 102l8 10 8-10" fill="none"/><line x1="50" y1="80" x2="50" y2="50"/><circle cx="50" cy="38" r="12"/></g>
+<g font-weight="700"><text x="40" y="72">1 Северная</text><text x="400" y="72">2 Центральная</text><text x="400" y="252">3 Южная</text><text x="40" y="235">4 ГЭС</text><text x="74" y="262">G</text><text x="44" y="42">G</text></g>
+<g id="rv" fill="#c00000"><text x="40" y="96">115.0 4.5%</text><text x="400" y="96">109.6 -0.4%</text><text x="400" y="276">106.9 -2.8%</text><text x="125" y="230">10.5</text>
+<text x="230" y="74">48.2 12.1</text><text x="445" y="170">21.4 6.3</text><text x="210" y="185">35.7 9.8</text><text x="90" y="125">98.4 41.6</text></g>
+<g id="iv" fill="#0000a0" style="display:none"><text x="40" y="96">110 кВ</text><text x="400" y="96">110 кВ 60+j25</text><text x="400" y="276">110 кВ 55+j20</text><text x="125" y="230">10.5 кВ</text><text x="230" y="74">Л-1 АС-150</text><text x="445" y="170">Л-2</text><text x="210" y="185">Л-3 АС-120</text><text x="90" y="125">Т-1 ТДН-63000</text></g>
+<rect x="430" y="300" width="185" height="26" fill="#fff" stroke="#000"/><text x="434" y="312" font-size="9">ЭнергоРасчёт · Режим и динамика</text><text x="434" y="323" font-size="9">Сеть 110 кВ учебная · 01.12.2026</text>
+</svg></div><div class="st"><span>100%</span><span>64:14</span><span>Редактирование</span><span style="flex:1">Перемещение схемы относительно окна</span><span>Подсхема 1/1</span></div></div>
+
+<div class="w" id="wnod"><div class="t">Узлы. Исходные данные<i>_ ▢ ✕</i></div><div class="c"><table>
+<tr><th>Номер</th><th></th><th>Наименование</th><th>СХН</th><th>Район</th><th>Uном</th><th>Pнагр</th><th>Qнагр</th><th>Pген</th><th>Qген</th><th>|U|</th><th>Qmin</th><th>Qmax</th><th>График</th></tr>
+<tr class="cur"><td>1</td><td>✓</td><td class="l">Северная</td><td>1</td><td class="l">Район 1</td><td>110</td><td>20</td><td>8</td><td>40</td><td>0</td><td>115</td><td>-20</td><td>30</td><td></td></tr>
+<tr><td>2</td><td></td><td class="l">Центральная</td><td>1</td><td class="l">Район 1</td><td>110</td><td>60</td><td>25</td><td>0</td><td>0</td><td></td><td></td><td></td><td>▤</td></tr>
+<tr><td>3</td><td></td><td class="l">Южная</td><td>2</td><td class="l">Район 2</td><td>110</td><td>55</td><td>20</td><td>0</td><td>0</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td></td><td class="l">ГЭС</td><td>БУ</td><td class="l">Район 1</td><td>10.5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>10.5</td><td></td><td></td><td></td></tr></table></div></div>
+
+<div class="w" id="wbr"><div class="t">Ветви. Исходные данные<i>_ ▢ ✕</i></div><div class="c"><table>
+<tr><th>Nн</th><th>Nк</th><th></th><th>Имя узла начала</th><th>Имя узла конца</th><th>Обозначение</th><th>Вид</th><th>ВН</th><th>ВК</th><th>R</th><th>X</th><th>G</th><th>B</th><th>Кт</th><th>Угол Кт</th><th>Iдоп</th><th>Iдоп об.</th><th>Состояние</th></tr>
+<tr><td>1</td><td>2</td><td></td><td class="l">Северная</td><td class="l">Центральная</td><td class="l">Л-1</td><td>ВЛ</td><td>■</td><td>■</td><td>7.1</td><td>12.2</td><td>0</td><td>81</td><td>1</td><td>0</td><td>450</td><td>600</td><td class="l">Существующий</td></tr>
+<tr><td>2</td><td>3</td><td></td><td class="l">Центральная</td><td class="l">Южная</td><td class="l">Л-2</td><td>ВЛ</td><td>■</td><td>■</td><td>5.9</td><td>10.1</td><td>0</td><td>67</td><td>1</td><td>0</td><td>450</td><td>600</td><td class="l">Существующий</td></tr>
+<tr><td>1</td><td>3</td><td></td><td class="l">Северная</td><td class="l">Южная</td><td class="l">Л-3</td><td>ВЛ</td><td>■</td><td>■</td><td>9.8</td><td>16.8</td><td>0</td><td>112</td><td>1</td><td>0</td><td>390</td><td>600</td><td class="l">Существующий</td></tr>
+<tr><td>4</td><td>1</td><td></td><td class="l">ГЭС</td><td class="l">Северная</td><td class="l">Т-1</td><td>ДТ</td><td>■</td><td>■</td><td>0.6</td><td>22.0</td><td>3.1</td><td>17</td><td>10.95</td><td>0</td><td></td><td>330</td><td class="l">Существующий</td></tr></table></div></div>
+
+<div class="w" id="wrn" style="display:none"><div class="t">Узлы. Результаты<i>_ ▢ ✕</i></div><div class="c"><table>
+<tr><th>Номер</th><th></th><th>Наименование</th><th>|U|</th><th>Угол Uo</th><th>dU</th><th>Pнагр</th><th>Qнагр</th><th>Pген</th><th>Qген</th></tr>
+<tr><td>1</td><td>✓</td><td class="l">Северная</td><td class="ro">115.0</td><td class="ro">-2.10</td><td class="ro">4.5</td><td class="ro">20.0</td><td class="ro">8.0</td><td class="ro">40.0</td><td class="ro">3.8</td></tr>
+<tr><td>2</td><td></td><td class="l">Центральная</td><td class="ro">109.6</td><td class="ro">-5.80</td><td class="ro">-0.4</td><td class="ro">60.0</td><td class="ro">25.0</td><td class="ro">0</td><td class="ro">0</td></tr>
+<tr class="lo"><td>3</td><td></td><td class="l">Южная</td><td class="ro v">106.9</td><td class="ro">-7.30</td><td class="ro v">-2.8</td><td class="ro">55.0</td><td class="ro">20.0</td><td class="ro">0</td><td class="ro">0</td></tr>
+<tr><td>4</td><td></td><td class="l">ГЭС</td><td class="ro">10.5</td><td class="ro">0.00</td><td class="ro">0.0</td><td class="ro">0</td><td class="ro">0</td><td class="ro">98.4</td><td class="ro">41.6</td></tr></table></div></div>
+
+<div class="w" id="wrb" style="display:none"><div class="t">Ветви. Результаты<i>_ ▢ ✕</i></div><div class="c"><table>
+<tr><th>Nн</th><th>Nк</th><th>Обозначение</th><th>Pв н</th><th>Qв н</th><th>Pв к</th><th>Qв к</th><th>dP</th><th>dQ</th><th>Iв н</th><th>Iв к</th><th>Iдоп</th><th>Кз</th></tr>
+<tr><td>1</td><td>2</td><td class="l">Л-1</td><td>48.2</td><td>12.1</td><td>-46.9</td><td>-11.0</td><td>1.3</td><td>2.2</td><td>249</td><td>253</td><td>450</td><td>0.55</td></tr>
+<tr><td>2</td><td>3</td><td class="l">Л-2</td><td>21.4</td><td>6.3</td><td>-21.1</td><td>-5.9</td><td>0.3</td><td>0.5</td><td>117</td><td>118</td><td>450</td><td>0.26</td></tr>
+<tr><td>1</td><td>3</td><td class="l">Л-3</td><td>35.7</td><td>9.8</td><td>-34.6</td><td>-8.4</td><td>1.1</td><td>1.9</td><td>186</td><td>192</td><td>390</td><td>0.48</td></tr>
+<tr><td>4</td><td>1</td><td class="l">Т-1</td><td>98.4</td><td>41.6</td><td>-97.7</td><td>-37.9</td><td>0.7</td><td>3.7</td><td>5874</td><td>526</td><td></td><td>0.85</td></tr></table></div></div>
+
+<div class="w" id="wgen" style="display:none"><div class="t">Общие данные<i>_ ▢ ✕</i></div><div class="c"><table class="form">
+<tr><th>Параметр</th><th>Значение</th></tr><tr><td>Размерность мощности</td><td>МВт, Мвар</td></tr><tr><td>Точность баланса мощности</td><td>0.01</td></tr><tr><td>Начальные приближения</td><td>Нулевые</td></tr>
+<tr><td>Число итераций м.Зейделя на старте</td><td>2</td></tr><tr><td>Метод расчёта</td><td>Ньютон</td></tr><tr><td>Максимальное число итераций</td><td>20</td></tr><tr><td>Учёт ХХ трансформаторов</td><td>☑</td></tr>
+<tr><td>Авторасчёт при изменениях</td><td>☐</td></tr><tr><td>Частота сети</td><td>50</td></tr><tr><td>Коэффициент трансформации</td><td>Uк/Uн</td></tr><tr><td>Вид расчёта</td><td>Режим и динамика</td></tr>
+<tr><td>Температура воздуха</td><td>25</td></tr><tr><td><b>Динамика:</b> время расчёта, с</td><td>5</td></tr><tr><td><b>Динамика:</b> шаг интегрирования, с</td><td>0.001</td></tr><tr><td><b>Динамика:</b> метод</td><td>Рунге-Кутта 4</td></tr>
+<tr><td><b>Динамика:</b> начальный режим</td><td>Из расчёта режима</td></tr></table></div></div>
+
+<div class="w" id="wdyn" style="display:none"><div class="t">Динамика. Графики<i>_ ▢ ✕</i></div><div class="c" style="display:flex">
+<div class="dynside"><b>Сценарий возмущений</b><table><tr><th>t, с</th><th>Событие</th></tr><tr><td>0.10</td><td class="l">КЗ узел 3</td></tr><tr><td>0.20</td><td class="l">Откл. Л-2</td></tr></table><br>
+<b>Ряды</b><label>☑ Г-1 угол δ, синий</label><label>☑ Г-2 угол δ, коричневый</label><label>☐ U узла 3</label><label>☐ Скорость ω</label><br><button>Рассчитать</button></div>
+<div style="padding:4px"><svg width="460" height="240" font-size="10"><rect x="40" y="8" width="410" height="200" fill="#fff" stroke="#000"/>
+<g stroke="#ddd"><line x1="40" y1="58" x2="450" y2="58"/><line x1="40" y1="108" x2="450" y2="108"/><line x1="40" y1="158" x2="450" y2="158"/><line x1="122" y1="8" x2="122" y2="208"/><line x1="204" y1="8" x2="204" y2="208"/><line x1="286" y1="8" x2="286" y2="208"/><line x1="368" y1="8" x2="368" y2="208"/></g>
+<path d="M40 140L48 140C75 50 100 35 125 75S175 165 210 125 270 92 300 118 370 125 450 121" fill="none" stroke="#0000c0" stroke-width="1.5"/>
+<path d="M40 160L48 160C75 110 110 95 135 128S190 168 215 148 280 125 315 140 380 143 450 142" fill="none" stroke="#804000" stroke-width="1.5"/>
+<g stroke="#c00" stroke-dasharray="3 3"><line x1="48" y1="8" x2="48" y2="208"/><line x1="56" y1="8" x2="56" y2="208"/></g>
+<g><text x="37" y="220">0</text><text x="119" y="220">1</text><text x="201" y="220">2</text><text x="283" y="220">3</text><text x="365" y="220">4</text><text x="440" y="220">5 с</text><text x="2" y="16">δ, град</text></g></svg>
+<div style="color:#006000;font-weight:700">Устойчивость сохранена. δ макс 78.4 град при t 0.42 с</div></div></div></div>
+
+<div class="w" id="wnote"><div class="t">Заметки<i>_ ▢ ✕</i></div><div class="c">
+<div style="padding:3px;background:#d4d0c8"><select><option>Все</option><option>К выделенному объекту</option><option>Только важные</option></select> <button>Добавить</button></div>
+<div class="note"><u>Важное</u> узел 3 Южная · 07:41<br>U 0.972 о.е., проверить РПН Т-1.</div><div class="note">Ветвь Л-2 · 07:43<br>После отключения Л-2 загрузка Л-3 92 процента.</div><div class="note">Проект · вчера<br>Исходные данные из задания, вариант 7.</div></div></div>
+
+<div class="w" id="wspr" style="display:none"><div class="t">Справочник. Провода<i>_ ▢ ✕</i></div><div class="c"><table>
+<tr><th>Марка</th><th>r0</th><th>x0</th><th>b0</th><th>Iдоп</th></tr><tr><td class="l">АС-70/11</td><td>0.429</td><td>0.444</td><td>2.55</td><td>265</td></tr><tr><td class="l">АС-120/19</td><td>0.249</td><td>0.427</td><td>2.66</td><td>390</td></tr><tr><td class="l">АС-150/24</td><td>0.198</td><td>0.420</td><td>2.70</td><td>450</td></tr><tr><td class="l">АС-240/32</td><td>0.121</td><td>0.405</td><td>2.81</td><td>610</td></tr></table></div></div>
+
+<div class="w" id="wlog" style="display:none"><div class="t">Протокол<i>_ ▢ ✕</i></div><div class="c" style="font:11px Consolas,monospace;padding:3px">Итерация 1 небаланс 12.400<br>Итерация 2 небаланс 0.810<br>Итерация 3 небаланс 0.004<br>Режим рассчитан, итераций 3<br>Динамика: 5000 шагов, устойчиво</div></div>
+<div class="w" id="wnf"><div class="t">Исходные данные по узлам<i>_ ▢ ✕</i></div><div class="c"><table class="form" style="width:100%"><tr><td>Номер</td><td class="l">1</td></tr><tr><td>Наименование</td><td class="l">Северная</td></tr><tr><td>СХН</td><td class="l">1</td></tr><tr><td>Район</td><td class="l">Район 1</td></tr><tr><td>Uном</td><td class="l">110</td></tr><tr><td>Pнагр</td><td class="l">20</td></tr><tr><td>Qнагр</td><td class="l">8</td></tr><tr><td>Pген</td><td class="l">40</td></tr><tr><td>Qген</td><td class="l">0</td></tr><tr><td>|U|</td><td class="l">115</td></tr><tr><td>Qmin</td><td class="l">-20</td></tr><tr><td>Qmax</td><td class="l">30</td></tr><tr><td>График</td><td class="l"></td></tr></table></div></div>
+<div class="w" id="wbf"><div class="t">Исходные данные по ветвям<i>_ ▢ ✕</i></div><div class="c"><table class="form" style="width:100%"><tr><td>Номера узлов</td><td class="l">1 — 2</td></tr><tr><td>Имя узла начала</td><td class="l">Северная</td></tr><tr><td>Имя узла конца</td><td class="l">Центральная</td></tr><tr><td>Обозначение</td><td class="l">Л-1</td></tr><tr><td>Вид</td><td class="l">ВЛ</td></tr><tr><td>ВН</td><td class="l">■</td></tr><tr><td>ВК</td><td class="l">■</td></tr><tr><td>R</td><td class="l">7.1</td></tr><tr><td>X</td><td class="l">12.2</td></tr><tr><td>G</td><td class="l">0</td></tr><tr><td>B</td><td class="l">81</td></tr><tr><td>Кт</td><td class="l">1</td></tr><tr><td>Угол Кт</td><td class="l">0</td></tr><tr><td>Iдоп</td><td class="l">450</td></tr><tr><td>Iдоп об.</td><td class="l">600</td></tr><tr><td>Состояние</td><td class="l">Существующий</td></tr></table></div></div>
+<div class="w" id="wlay" style="display:none"><div class="t">Схема расположения окон<i>_ ▢ ✕</i></div><div class="c"><div style="padding:4px"><label style="display:block"><input type="radio" name="lay"  onclick="lay(0)"> Таблица узлов</label><label style="display:block"><input type="radio" name="lay"  onclick="lay(1)"> Таблица ветвей</label><label style="display:block"><input type="radio" name="lay"  onclick="lay(2)"> Таблица оборудования</label><label style="display:block"><input type="radio" name="lay"  onclick="lay(3)"> Таблица районов</label><label style="display:block"><input type="radio" name="lay"  onclick="lay(4)"> Таблица фидеров</label><label style="display:block"><input type="radio" name="lay"  onclick="lay(5)"> Схема</label><label style="display:block"><input type="radio" name="lay"  onclick="lay(6)"> Схема, снизу параметры</label><label style="display:block"><input type="radio" name="lay" checked onclick="lay(7)"> Схема, справа параметры</label><label style="display:block"><input type="radio" name="lay"  onclick="lay(8)"> Схема, справа таблицы</label><label style="display:block"><input type="radio" name="lay"  onclick="lay(9)"> Таблицы узлов и ветвей</label><label style="display:block"><input type="radio" name="lay"  onclick="lay(10)"> Таблицы узлов, ветвей и оборудования</label><label style="display:block"><input type="radio" name="lay"  onclick="lay(11)"> Таблицы узлов, ветвей и районов</label><label style="display:block"><input type="radio" name="lay"  onclick="lay(12)"> Все таблицы</label><label style="display:block"><input type="radio" name="lay"  onclick="lay(13)"> Все окна каскадом</label></div></div></div>
+</div>
+<div class="st"><span>Узлов-4 Ветвей-4</span><span id="sst">Режим не рассчитан</span><span>Динамика: устойчиво</span><span style="flex:1">Готово</span></div>
+<script>
+const SR={wsch:[0,0,820,560],wnf:[825,0,380,270],wbf:[825,275,380,285]};
+const LAY={0:{wnod:[0,0,1200,560]},1:{wbr:[0,0,1200,560]},5:{wsch:[0,0,1200,560]},6:{wsch:[0,0,1200,380],wnf:[0,385,600,175],wbf:[605,385,595,175]},7:SR,8:{wsch:[0,0,640,560],wnod:[645,0,560,275],wbr:[645,280,560,280]},9:{wnod:[0,0,1200,275],wbr:[0,280,1200,280]},12:{wnod:[0,0,600,275],wbr:[605,0,600,275],wrn:[0,280,600,280],wrb:[605,280,600,280]}};
+let cur=7;const L=SR;
+let z=10;const mdi=document.getElementById('mdi');
+function put(id,a){const w=document.getElementById(id);[w.style.left,w.style.top,w.style.width,w.style.height]=a.map(v=>v+'px')}
+function act(w){document.querySelectorAll('.w').forEach(x=>x.classList.remove('act'));w.classList.add('act');w.style.zIndex=++z}
+function sh(id){const w=document.getElementById(id);w.style.display='flex';act(w)}
+function lay(i){if(i==13)return casc();cur=i;const m=LAY[i]||SR;document.querySelectorAll('.w').forEach(w=>{if(w.id!='wlay')w.style.display='none'});for(const k in m){put(k,m[k]);sh(k)}}
+function tile(){lay(cur)}
+const DEF={wnote:[300,120,320,220],wrn:[200,80,500,200],wrb:[240,110,600,200],wgen:[300,40,380,380],wdyn:[150,60,700,300],wspr:[400,80,330,170],wlog:[450,120,300,150],wlay:[420,60,280,330],wnod:[100,60,900,180],wbr:[120,90,1000,200]};
+for(const k in DEF)put(k,DEF[k]);lay(7);
+function casc(){let i=0;document.querySelectorAll('.w').forEach(w=>{if(w.style.display!='none'){put(w.id,[i*24,i*24,600,320]);act(w);i++}})}
+let on=true;function calc(){on=!on;document.getElementById('bst').classList.toggle('dn',on);rv.style.display=on?'':'none';iv.style.display=on?'none':'';sst.textContent=on?'Режим рассчитан: 3 итерации':'Режим не рассчитан';}
+calc();calc();
+document.querySelectorAll('.w').forEach(w=>{w.onmousedown=()=>act(w);const t=w.querySelector('.t');
+t.onmousedown=e=>{const dx=e.clientX-w.offsetLeft,dy=e.clientY-w.offsetTop;document.onmousemove=m=>{w.style.left=m.clientX-dx+'px';w.style.top=m.clientY-dy+'px'};document.onmouseup=()=>document.onmousemove=null};
+t.querySelector('i').onclick=e=>{if(e.offsetX>e.target.offsetWidth*0.66)w.style.display='none'}});
+document.querySelectorAll('tr').forEach(r=>r.onclick=()=>{r.parentNode.querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'));if(r.querySelector('td'))r.classList.add('cur')});
+sh('wsch');
+</script></body></html>

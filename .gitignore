@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Справочники и нормативы: чужие книги, в публичный репозиторий не выкладываем
+1. ИД/
+ИД схемы/
+
+# Локальные данные программы: кэш карты, автосохранение, настройки пользователя
+map_tile_cache/
+autosave.json
+autosave.json.bak
+nastroyki.json
+*.bak
+
+# Архивы и временные файлы
+_archive/
+_tmp*/
+outputs/
+*.tgz
+*.tar.gz
+*.tmp
+~$*
+
+# Личные базы и черновики
+*.db
+*.sqlite
+*.sqlite3
+*.xlsx
+*.xls
+
+# Секреты
+.env
+*.env
+.claude/settings.local.json
+
+# ОС и редакторы
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
