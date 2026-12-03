@@ -68,7 +68,7 @@ def worker(n: int, radial: bool = False) -> dict:
     for (file, _line, func), (_cc, _nc, tt, ct, _callers) in st.stats.items():
         if func == "solve_power_flow":
             own["solve_own"] = tt  # плотные матричные операции Якоби и Y@V идут как собственное время функции
-        elif func == "solve" and "linalg" in file:
+        elif func in ("solve", "spsolve") and "linalg" in file:
             own["linalg_solve"] = ct
         elif func == "build_ybus":
             own["build_ybus"] += ct

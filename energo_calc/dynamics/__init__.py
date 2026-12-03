@@ -25,7 +25,7 @@ import math
 
 from ..core import DynamicResult, Event, Generator, Network, PowerFlowResult
 from ..core.calc_settings import params
-from .ybus import build_ybus, bus_index, invert, matvec
+from .ybus import Factor, build_ybus, bus_index, invert, matvec
 
 Y_METAL = 1e6  # о.е., проводимость металлического КЗ
 EPS_T = 1e-12
@@ -127,16 +127,14 @@ class _Grid:
         return [g for g in self.gens if g.id not in self.tripped_gen]
 
     def rebuild(self):
-        y = build_ybus(self.net, self.tripped_br)
-        for k, yl in enumerate(self.y_load):
-            y[k][k] += yl
+        diag = dict(enumerate(self.y_load))
         for g in self.active():
             k = self.idx[g.bus]
-            y[k][k] += 1 / (1j * self.st["x"][g.id])
+            diag[k] = diag.get(k, 0j) + 1 / (1j * self.st["x"][g.id])
         for bus_id, yf in self.faults.items():
             k = self.idx[bus_id]
-            y[k][k] += yf
-        self.z = invert(y)
+            diag[k] = diag.get(k, 0j) + yf
+        self.lu = Factor(build_ybus(self.net, self.tripped_br, diag))
 
     def solve(self, delta: dict) -> tuple[list[complex], dict]:
         inj = [0j] * len(self.idx)
@@ -144,7 +142,7 @@ class _Grid:
         for g in self.active():
             e[g.id] = cmath.rect(self.st["e"][g.id], delta[g.id])
             inj[self.idx[g.bus]] += e[g.id] / (1j * self.st["x"][g.id])
-        v = matvec(self.z, inj)
+        v = list(self.lu.solve(inj))
         pe = {}
         for g in self.active():
             i = (e[g.id] - v[self.idx[g.bus]]) / (1j * self.st["x"][g.id])

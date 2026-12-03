@@ -17,6 +17,9 @@ import cmath
 import math
 from dataclasses import dataclass, field
 
+import numpy as np
+import scipy.sparse as sp
+
 from ..core import Network
 
 KINDS = {"3": "Трёхфазное", "2": "Двухфазное", "1": "Однофазное", "11": "Двухфазное на землю"}
@@ -91,12 +94,14 @@ def thermal_ok(bk: float, i_th: float, t_th: float) -> bool:
 
 
 def _solve_inv(y: list[list[complex]]) -> list[list[complex]]:
+    """Плотная Z = Y⁻¹, для малых схем и проверок. В расчёте КЗ берутся только нужные столбцы через LU."""
     from ..dynamics.ybus import invert
     return invert(y)
 
 
 class ScModel:
-    """Схемы прямой, обратной и нулевой последовательностей, матрицы Z строятся один раз."""
+    """Схемы прямой, обратной и нулевой последовательностей. Y разреженные, LU раскладывается один раз,
+    столбцы Z = Y⁻¹ считаются по запросу для узла КЗ и кэшируются."""
 
     def __init__(self, net: Network, **settings):
         self.net = net
@@ -106,7 +111,8 @@ class ScModel:
         self.warnings: list[str] = []
         self.elements: list[tuple] = []  # (ключ, имя, i, j, y1, y2, y0, t, u_base_from)
         self._build()
-        self._z = {}
+        self._lu = {}
+        self._zcol: dict[tuple[str, int], np.ndarray] = {}
 
     def _pu(self, bus_id: int) -> float:
         return self.net.bus(bus_id).u_nom ** 2 / self.net.s_base
@@ -114,10 +120,11 @@ class ScModel:
     def _build(self) -> None:
         net, sb = self.net, self.net.s_base
         n = len(net.buses)
-        self.y = {q: [[0j] * n for _ in range(n)] for q in "120"}
+        self._n = n
+        self._coo = {q: ([], [], []) for q in "120"}
         for q in "120":
             for i in range(n):
-                self.y[q][i][i] += EPS
+                self._add(q, i, i, EPS)
         bd = self.data.get("branches", {})
         for br in net.branches:
             if not br.in_service:
@@ -138,10 +145,10 @@ class ScModel:
                     self._series("0", i, j, 1 / z0, t)
                     mode0 = "series"
                 elif gf:
-                    self.y["0"][i][i] += 1 / z0
+                    self._add("0", i, i, 1 / z0)
                     mode0 = "from"
                 elif gt:
-                    self.y["0"][j][j] += t * t / z0
+                    self._add("0", j, j, t * t / z0)
                     mode0 = "to"
                 else:
                     mode0 = "open"
@@ -191,22 +198,47 @@ class ScModel:
             self._source(f"sys:{bid}", f"Система в узле {net.bus(bid).name or bid}", self.idx[bid], 1 / z1, 1 / z1,
                          y0, bid)
 
+    def _add(self, q: str, i: int, j: int, v: complex) -> None:
+        r, c, d = self._coo[q]
+        r.append(i)
+        c.append(j)
+        d.append(v)
+
     def _series(self, q: str, i: int, j: int, ys: complex, t: float) -> None:
-        y = self.y[q]
-        y[i][i] += ys
-        y[j][j] += ys * t * t
-        y[i][j] -= ys * t
-        y[j][i] -= ys * t
+        self._add(q, i, i, ys)
+        self._add(q, j, j, ys * t * t)
+        self._add(q, i, j, -ys * t)
+        self._add(q, j, i, -ys * t)
 
     def _source(self, key, name, k, y1, y2, y0, bus) -> None:
         for q, yy in (("1", y1), ("2", y2), ("0", y0)):
-            self.y[q][k][k] += yy
+            self._add(q, k, k, yy)
         self.elements.append((key, name, k, None, (y1, y2), y0, 1.0, bus, "source"))
 
+    @property
+    def y(self) -> dict[str, sp.csr_matrix]:
+        """Разреженные Y последовательностей, csr complex128."""
+        n = self._n
+        return {q: sp.coo_matrix((np.asarray(d, dtype=np.complex128), (r, c)), shape=(n, n)).tocsr()
+                for q, (r, c, d) in self._coo.items()}
+
+    def zcol(self, q: str, k: int) -> np.ndarray:
+        """Столбец k матрицы Z = Y⁻¹ последовательности q."""
+        key = (q, k)
+        if key not in self._zcol:
+            if q not in self._lu:
+                from ..dynamics.ybus import Factor
+                r, c, d = self._coo[q]
+                self._lu[q] = Factor(sp.coo_matrix((np.asarray(d, dtype=np.complex128), (r, c)),
+                                                   shape=(self._n, self._n)))
+            self._zcol[key] = self._lu[q].column(k)
+        return self._zcol[key]
+
     def z(self, q: str) -> list[list[complex]]:
-        if q not in self._z:
-            self._z[q] = _solve_inv(self.y[q])
-        return self._z[q]
+        """Полная Z = Y⁻¹, плотная: дорого на больших схемах, расчёт КЗ её не использует."""
+        n = self._n
+        cols = [self.zcol(q, k) for k in range(n)]
+        return [[complex(cols[j][i]) for j in range(n)] for i in range(n)]
 
     def fault(self, bus_id: int, kind: str = "3", zf: float | None = None) -> ScResult:
         if kind not in KINDS:
@@ -218,8 +250,9 @@ class ScModel:
         ib = net.s_base / (math.sqrt(3) * b.u_nom)  # кА
         c = s["c"]
         zf_pu = (s["zf"] if zf is None else zf) / zb
-        z1, z2 = self.z("1")[k][k], self.z("2")[k][k]
-        z0 = self.z("0")[k][k]
+        zc = {q: self.zcol(q, k) for q in "120"}
+        z1, z2 = complex(zc["1"][k]), complex(zc["2"][k])
+        z0 = complex(zc["0"][k])
         warn = list(self.warnings)
         open0 = abs(z0) > Z_OPEN
         if open0 and kind in ("1", "11"):
@@ -259,7 +292,7 @@ class ScModel:
             ip=math.sqrt(2) * kud * ik, ia_tau=math.sqrt(2) * ik * math.exp(-tau / ta) if ta > 0 else 0.0,
             bk=ik**2 * (t_off + ta), warnings=warn,
         )
-        dv = {q: [-row[k] * seq[q] for row in self.z(q)] for q in "120"}
+        dv = {q: [complex(v) for v in -zc[q] * seq[q]] for q in "120"}
         for key, name, i, j, y1, y0, t, base_bus, mode in self.elements:
             if mode == "source":
                 cur = {"1": -y1[0] * dv["1"][i], "2": -y1[1] * dv["2"][i], "0": -y0 * dv["0"][i]}

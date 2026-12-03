@@ -6,12 +6,15 @@
 шунт g − jb трансформатора ставится в узел начала, B трансформатора положительна и индуктивна,
 у ЛЭП ёмкостный шунт g + jb делится пополам по концам.
 Нагрузка const_z входит в Y-матрицу, остальные модели считаются как const_pq.
+Матрицы Y и Якоби разреженные, scipy.sparse, система J·dx = небаланс решается spsolve, всё в float64.
 """
 
 import cmath
 import math
 
 import numpy as np
+import scipy.sparse as sp
+from scipy.sparse.linalg import spsolve
 
 from ..core import BusState, Network, PowerFlowResult
 from ..core.calc_settings import METHODS, params
@@ -24,10 +27,12 @@ def _active(net: Network):
     return branches, gens, loads
 
 
-def branch_admittances(net: Network, br) -> tuple[complex, complex, complex, complex]:
-    """Yff, Yft, Ytf, Ytt ветви в о.е."""
-    uf = net.bus(br.from_bus).u_nom
-    ut = net.bus(br.to_bus).u_nom
+def branch_admittances(net: Network, br, u_nom: dict[int, float] | None = None) -> tuple[complex, complex, complex, complex]:
+    """Yff, Yft, Ytf, Ytt ветви в о.е. u_nom — словарь Uном по id узла, чтобы не искать узел перебором."""
+    if u_nom is None:
+        uf, ut = net.bus(br.from_bus).u_nom, net.bus(br.to_bus).u_nom
+    else:
+        uf, ut = u_nom[br.from_bus], u_nom[br.to_bus]
     z_base = uf * uf / net.s_base
     y = 1.0 / complex(br.r / z_base, br.x / z_base)
     ysh = complex(br.g, br.b) * 1e-6 * z_base
@@ -39,23 +44,27 @@ def branch_admittances(net: Network, br) -> tuple[complex, complex, complex, com
     return y + ysh / 2, -t * y, -t * y, t * t * (y + ysh / 2)
 
 
-def build_ybus(net: Network) -> tuple[np.ndarray, dict[int, int]]:
-    """Матрица узловых проводимостей в о.е. и соответствие id узла индексу."""
+def build_ybus(net: Network) -> tuple[sp.csr_matrix, dict[int, int]]:
+    """Разреженная матрица узловых проводимостей в о.е., csr complex128, и соответствие id узла индексу."""
     idx = {b.id: i for i, b in enumerate(net.buses)}
+    u_nom = {b.id: b.u_nom for b in net.buses}
     n = len(net.buses)
-    Y = np.zeros((n, n), dtype=complex)
     branches, _, loads = _active(net)
+    rows, cols, vals = [], [], []
     for br in branches:
         f, t = idx[br.from_bus], idx[br.to_bus]
-        yff, yft, ytf, ytt = branch_admittances(net, br)
-        Y[f, f] += yff
-        Y[f, t] += yft
-        Y[t, f] += ytf
-        Y[t, t] += ytt
+        yff, yft, ytf, ytt = branch_admittances(net, br, u_nom)
+        rows += (f, f, t, t)
+        cols += (f, t, f, t)
+        vals += (yff, yft, ytf, ytt)
     for ld in loads:
         if ld.model == "const_z":
             i = idx[ld.bus]
-            Y[i, i] += complex(ld.p, -ld.q) / net.s_base
+            rows.append(i)
+            cols.append(i)
+            vals.append(complex(ld.p, -ld.q) / net.s_base)
+    # повторяющиеся пары индексов при переводе из coo складываются
+    Y = sp.coo_matrix((np.asarray(vals, dtype=np.complex128), (rows, cols)), shape=(n, n)).tocsr()
     return Y, idx
 
 
@@ -138,16 +147,21 @@ def solve_power_flow(net: Network, method: str | None = None, tol: float | None 
                 break
             if it_inner == max_iter:
                 break
-            # производные S по углу и по модулю
+            # производные S по углу и по модулю, разреженные
             Ibus = Y @ Vc
-            diagV = np.diag(Vc)
-            dS_dth = 1j * diagV @ np.conj(np.diag(Ibus) - Y @ diagV)
-            dS_dV = diagV @ np.conj(Y @ np.diag(Vc / V)) + np.diag(np.conj(Ibus) * Vc / V)
-            J = np.block([
-                [dS_dth.real[np.ix_(ang, ang)], dS_dV.real[np.ix_(ang, mag)]],
-                [dS_dth.imag[np.ix_(mag, ang)], dS_dV.imag[np.ix_(mag, mag)]],
-            ])
-            dx = np.linalg.solve(J, mis)
+            diagV = sp.diags(Vc)
+            dS_dth = 1j * diagV @ (sp.diags(Ibus) - Y @ diagV).conj()
+            dS_dV = diagV @ (Y @ sp.diags(Vc / V)).conj() + sp.diags(np.conj(Ibus) * Vc / V)
+            dS_dth, dS_dV = dS_dth.tocsr(), dS_dV.tocsr()
+            a_rows, m_rows = dS_dth[ang], dS_dth[mag]
+            v_rows, w_rows = dS_dV[ang], dS_dV[mag]
+            J = sp.bmat([
+                [a_rows[:, ang].real, v_rows[:, mag].real],
+                [m_rows[:, ang].imag, w_rows[:, mag].imag],
+            ], format="csc")
+            dx = np.atleast_1d(spsolve(J, mis))
+            if not np.all(np.isfinite(dx)):
+                raise np.linalg.LinAlgError("Матрица Якоби вырождена")
             if method == "newton_limited":
                 big = np.max(np.abs(dx)) if dx.size else 0.0
                 if big > p["step_limit"] > 0:
@@ -176,10 +190,11 @@ def solve_power_flow(net: Network, method: str | None = None, tol: float | None 
         res.buses[b.id] = BusState(u=float(V[i] * b.u_nom), angle=math.degrees(th[i]))
 
     branches, _, _ = _active(net)
+    u_nom = {b.id: b.u_nom for b in net.buses}
     losses = 0j
     for br in branches:
         f, t = idx[br.from_bus], idx[br.to_bus]
-        yff, yft, ytf, ytt = branch_admittances(net, br)
+        yff, yft, ytf, ytt = branch_admittances(net, br, u_nom)
         i_f = yff * Vc[f] + yft * Vc[t]
         i_t = ytf * Vc[f] + ytt * Vc[t]
         s_f = complex(Vc[f] * np.conj(i_f)) * sb
@@ -190,8 +205,11 @@ def solve_power_flow(net: Network, method: str | None = None, tol: float | None 
 
     # Q генераторов: Q узла плюс нагрузка, делится пропорционально диапазону Q
     q_gen = (S.imag + q_load) * sb
+    gens_at: dict[int, list] = {}
+    for g in gens:
+        gens_at.setdefault(g.bus, []).append(g)
     for i, b in enumerate(net.buses):
-        at_bus = [g for g in gens if g.bus == b.id]
+        at_bus = gens_at.get(b.id, [])
         if not at_bus:
             continue
         spans = [max(g.q_max - g.q_min, 1e-9) for g in at_bus]
