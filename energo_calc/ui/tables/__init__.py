@@ -2,7 +2,7 @@
 
 Подключение в главном окне:
     from energo_calc.ui.tables import FORMS, open_form, hub
-    w = open_form("buses", net, db)  # QWidget, кладётся в QMdiArea
+    w = open_form("buses", net, db)  # QWidget, кладётся во вкладку окна
     hub.changed.connect(...)  # любая правка сети из таблиц
 Ключи FORMS: common, buses, branches, generators, loads, sync_motors, async_motors,
 current_reactors, shunt_reactors. Сигналы формы: changed, selected(ref), find_on_schema(ref), show_results(key),\nopen_notes(ref). В оболочке подключается через register(app).
@@ -115,7 +115,7 @@ def register(app):
         prev = app._handlers.get(action_id)
 
         def run(method=method, prev=prev):
-            sub = app.mdi.activeSubWindow()
+            sub = app.area.activeSubWindow()
             w = sub.widget() if sub else None
             if isinstance(w, TableForm):
                 getattr(w, method)()

@@ -23,14 +23,14 @@ def register(app):  # app: energo_calc.ui.shell.App
 | `app.pf_result`, `app.dyn_result` | последние `PowerFlowResult` и `DynamicResult` или `None` |
 | `app.events` | список `core.results.Event` для динамики |
 | `app.selection` | выделенный объект строкой `bus:3`, `branch:7`, `gen:2`, `load:5` или пусто |
-| `app.mdi` | `QMdiArea`, `app.window` главное окно, `app.settings` `QSettings` |
+| `app.area` | `TabArea` вкладки окон, `app.window` главное окно, `app.settings` `QSettings` |
 
 Методы:
 - `app.mark_modified()` после любой правки `Network`: ставит звёздочку в заголовке, сбрасывает результаты.
 - `app.set_results(pf=..., dyn=...)` после расчёта.
 - `app.select("bus:3")` при выделении объекта в схеме или таблице.
 - `app.register_window(key, title, factory, action_id=None)` окно-одиночка, `factory(app) -> QWidget`.
-- `app.show_window(key)` открыть или поднять окно, вернёт `QMdiSubWindow` или `None`.
+- `app.show_window(key)` открыть или поднять окно, вернёт вкладку `TabPage` с методом `widget()` или `None`.
 - `app.add_subwindow(widget)` окно, которых может быть несколько.
 - `app.set_handler(action_id, fn)` обработчик пункта меню, `fn()` без аргументов. Состояние переключателя читать через `app.action(id).isChecked()`.
 - `app.add_action(menu_id, action_id, text, shortcut="", fn=None, checkable=False)` новый пункт в конец меню.

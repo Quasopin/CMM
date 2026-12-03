@@ -167,8 +167,8 @@ def register_panel(app) -> None:
         dock.setVisible(want)
         dock.blockSignals(False)
         act.setChecked(want)
-    mdi = getattr(app.window, "mdi", None)
-    if mdi is not None:
+    area = getattr(app.window, "area", None)
+    if area is not None:
         from PySide6.QtCore import QTimer
-        mdi.subWindowActivated.connect(lambda sub: QTimer.singleShot(0, lambda: on_window(mdi.activeSubWindow())))
-        on_window(mdi.activeSubWindow())
+        area.subWindowActivated.connect(lambda sub: QTimer.singleShot(0, lambda: on_window(area.activeSubWindow())))
+        on_window(area.activeSubWindow())

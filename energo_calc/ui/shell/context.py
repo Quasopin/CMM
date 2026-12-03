@@ -1,14 +1,15 @@
-"""App: общий доступ блоков интерфейса к модели, базе, MDI-области и действиям меню. Контракт описан в ui/README.md."""
+"""App: общий доступ блоков интерфейса к модели, базе, области вкладок и действиям меню. Контракт описан в ui/README.md."""
 
 from pathlib import Path
 from typing import Callable
 
 from PySide6.QtCore import QObject, QSettings, Signal
 from PySide6.QtGui import QAction
-from PySide6.QtWidgets import QMdiArea, QMdiSubWindow, QMessageBox, QWidget
+from PySide6.QtWidgets import QMessageBox, QWidget
 
 from ...core.model import Network
 from ...db import Database
+from .tabs import TabArea, TabPage
 
 APP_DIR = Path.home() / ".energo_calc"
 
@@ -34,11 +35,11 @@ class App(QObject):
         self.events: list = []  # события динамики, core.results.Event
         self.selection = ""
         self.window = None  # MainWindow, ставится окном
-        self.mdi: QMdiArea | None = None
+        self.area: TabArea | None = None  # вкладки окон, ставится окном
         self._actions: dict[str, QAction] = {}
         self._handlers: dict[str, Callable[[], None]] = {}
         self._windows: dict[str, tuple[str, Callable]] = {}
-        self._open: dict[str, QMdiSubWindow] = {}
+        self._open: dict[str, TabPage] = {}
 
     # --- модель
     @property
@@ -101,7 +102,7 @@ class App(QObject):
             self._handlers[action_id] = fn
         return act
 
-    # --- окна MDI
+    # --- окна во вкладках
     def register_window(self, key: str, title: str, factory: Callable[["App"], QWidget],
                         action_id: str | None = None) -> None:
         """Окно-одиночка: factory(app) создаёт виджет. action_id получает обработчик show_window(key)."""
@@ -112,9 +113,9 @@ class App(QObject):
     def has_window(self, key: str) -> bool:
         return key in self._windows
 
-    def show_window(self, key: str) -> QMdiSubWindow | None:
-        """Открыть или поднять окно key. Возвращает подокно или None, если окно не зарегистрировано."""
-        sub = self._open.get(key)
+    def show_window(self, key: str) -> TabPage | None:
+        """Открыть или поднять вкладку окна key. Возвращает вкладку или None, если окно не зарегистрировано."""
+        sub = self.subwindow(key)
         if sub is None:
             if key not in self._windows:
                 return None
@@ -124,22 +125,26 @@ class App(QObject):
             sub = self.add_subwindow(widget)
             sub.setProperty("window_key", key)
             self._open[key] = sub
-            sub.destroyed.connect(lambda *_: self._open.pop(key, None))
+            sub.destroyed.connect(lambda *_, s=sub: self._open.get(key) is s and self._open.pop(key))
         sub.show()
-        self.mdi.setActiveSubWindow(sub)
+        self.area.setActiveSubWindow(sub)
         return sub
 
-    def add_subwindow(self, widget: QWidget) -> QMdiSubWindow:
-        """Произвольное окно, можно много копий. Тип окна для меню Правка: свойство window_kind = scheme или table."""
+    def add_subwindow(self, widget: QWidget) -> TabPage:
+        """Произвольное окно во вкладке, можно много копий. Тип окна для меню Правка: свойство window_kind = scheme или table."""
         from PySide6.QtCore import Qt
         widget.setAttribute(Qt.WA_DeleteOnClose)
-        sub = self.mdi.addSubWindow(widget)
-        sub.setAttribute(Qt.WA_DeleteOnClose)
+        sub = self.area.addSubWindow(widget)
         sub.show()
         return sub
 
-    def subwindow(self, key: str) -> QMdiSubWindow | None:
-        return self._open.get(key)
+    def subwindow(self, key: str) -> TabPage | None:
+        """Открытая вкладка окна key. Закрытая вкладка до удаления Qt уже не считается открытой."""
+        sub = self._open.get(key)
+        if sub is not None and (self.area is None or self.area.pane_of(sub) is None):
+            self._open.pop(key, None)
+            return None
+        return sub
 
     def status(self, text: str, ms: int = 5000) -> None:
         self.window.statusBar().showMessage(text, ms)

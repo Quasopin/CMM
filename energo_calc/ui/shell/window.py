@@ -1,4 +1,4 @@
-"""Главное окно MDI: меню, панель инструментов, строка состояния, файлы модели, размещение окон."""
+"""Главное окно: меню, панель инструментов, окна во вкладках, строка состояния, файлы модели, размещение окон."""
 
 import importlib
 import pkgutil
@@ -6,8 +6,8 @@ import traceback
 from pathlib import Path
 
 from PySide6.QtCore import QRect, QSize, Qt
-from PySide6.QtGui import QAction, QActionGroup, QColor, QFont, QIcon, QKeySequence, QPainter, QPixmap
-from PySide6.QtWidgets import (QFileDialog, QInputDialog, QLabel, QMainWindow, QMdiArea, QMenu,
+from PySide6.QtGui import QAction, QActionGroup, QFont, QIcon, QKeySequence, QPainter, QPixmap
+from PySide6.QtWidgets import (QFileDialog, QInputDialog, QLabel, QMainWindow, QMenu,
                                QMessageBox, QStyle, QToolBar)
 
 from ...core.io_json import load_network, save_network
@@ -15,6 +15,7 @@ from ...core.model import Network
 from .. import theme
 from . import icons, menus
 from .context import App
+from .tabs import TabArea
 
 FILTER = "Модель ЭнергоРасчёт (*.ecs.json);;Все файлы (*)"
 MRU_MAX = 6
@@ -42,10 +43,9 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.app = app
         app.window = self
-        self.mdi = QMdiArea()
-        self.mdi.setViewMode(QMdiArea.SubWindowView)
-        app.mdi = self.mdi
-        self.setCentralWidget(self.mdi)
+        self.area = TabArea()
+        app.area = self.area
+        self.setCentralWidget(self.area)
         self.resize(1280, 800)
         self.menus: dict[str, QMenu] = {}
         self.current_layout = menus.DEFAULT_LAYOUT
@@ -58,7 +58,7 @@ class MainWindow(QMainWindow):
         self._bind_shell_handlers()
         app.network_replaced.connect(self._refresh)
         app.network_changed.connect(self._refresh)
-        self.mdi.subWindowActivated.connect(self._on_activated)
+        self.area.subWindowActivated.connect(self._on_activated)
         self.block_errors: dict[str, str] = {}
         self._refresh()
 
@@ -125,8 +125,7 @@ class MainWindow(QMainWindow):
         self._apply_theme_extras()
 
     def _apply_theme_extras(self) -> None:
-        """Фон MDI и значки-буквы панели инструментов под текущую тему."""
-        self.mdi.setBackground(QColor(30, 30, 31) if theme.is_dark() else QColor(160, 160, 160))
+        """Значки-буквы панели инструментов под текущую тему."""
         for act in getattr(self, "toolbar", None).actions() if getattr(self, "toolbar", None) else []:
             ic = icons.icon(act.objectName())
             if ic is not None:
@@ -197,10 +196,11 @@ class MainWindow(QMainWindow):
         h("win.layout", self.choose_layout)
         h("win.restore", lambda: self.apply_layout(self.current_layout))
         h("win.close", self.close_active_window)
-        h("win.close_all", self.mdi.closeAllSubWindows)
-        h("win.normal", lambda: (s := self.mdi.activeSubWindow()) and s.showNormal())
-        h("win.cascade", self.mdi.cascadeSubWindows)
-        h("win.tile", self.mdi.tileSubWindows)
+        h("win.close_all", self.area.closeAllSubWindows)
+        h("win.normal", lambda: self.area.setOrientation(
+            Qt.Vertical if self.area.orientation() == Qt.Horizontal else Qt.Horizontal))
+        h("win.cascade", self.area.cascadeSubWindows)
+        h("win.tile", self.area.tileSubWindows)
         h("calc.pf", self.run_power_flow)
         h("help.about", self.about)
 
@@ -324,35 +324,33 @@ class MainWindow(QMainWindow):
         for a in self._win_actions:
             m.removeAction(a)
         self._win_actions = []
-        subs = self.mdi.subWindowList()
+        subs = self.area.subWindowList()
         if subs:
             self._win_actions.append(m.addSeparator())
-        active = self.mdi.activeSubWindow()
+        active = self.area.activeSubWindow()
         for i, sub in enumerate(subs, 1):
             a = m.addAction(f"{i} {sub.windowTitle()}")
             a.setCheckable(True)
             a.setChecked(sub is active)
-            a.triggered.connect(lambda *_, s=sub: (s.showNormal(), self.mdi.setActiveSubWindow(s)))
+            a.triggered.connect(lambda *_, s=sub: self.area.setActiveSubWindow(s))
             self._win_actions.append(a)
 
     def close_active_window(self) -> None:
-        sub = self.mdi.activeSubWindow()
+        sub = self.area.activeSubWindow()
         if sub is not None:
             sub.close()
 
     def keyPressEvent(self, e) -> None:
-        """Esc, если его не забрало окно: выход из режима схемы, затем из развёрнутого окна, затем закрытие окна."""
+        """Esc, если его не забрало окно: выход из режима схемы, затем закрытие вкладки."""
         if e.key() != Qt.Key_Escape:
             return super().keyPressEvent(e)
-        sub = self.mdi.activeSubWindow()
+        sub = self.area.activeSubWindow()
         if sub is None:
             return
         w = sub.widget()
         scene = getattr(w, "scene", None)
         if hasattr(w, "set_tool") and getattr(scene, "tool", "select") != "select":
             w.set_tool("select")
-        elif sub.isMaximized():
-            sub.showNormal()
         else:
             sub.close()
 
@@ -364,26 +362,35 @@ class MainWindow(QMainWindow):
             self.apply_layout(name)
 
     def apply_layout(self, name: str) -> None:
+        """Раскладка во вкладках: окно в левом верхнем углу раскладки идёт в основную панель,
+        остальные во вторую, справа или снизу по их положению. Доли размеров берутся из раскладки."""
         self.current_layout = name
         rects = dict(menus.LAYOUTS)[name]
+        area = self.area
         if rects is None:
-            self.mdi.cascadeSubWindows()
+            area.cascadeSubWindows()
             return
-        area = self.mdi.viewport().rect()
-        placed = []
+        first = None
+        side_x = side_y = None
         for key, x, y, w, h in rects:
             sub = self.app.show_window(key)
             if sub is None:
                 continue
-            sub.showNormal()
-            sub.setGeometry(QRect(int(x * area.width()), int(y * area.height()),
-                                  int(w * area.width()), int(h * area.height())))
-            placed.append(sub)
-        for sub in self.mdi.subWindowList():
-            if sub not in placed:
-                sub.showMinimized()
-        if placed:
-            self.mdi.setActiveSubWindow(placed[0])
+            if x == 0 and y == 0:
+                area.move_to(sub, 0)
+                first = first or (sub, w, h)
+            else:
+                area.move_to(sub, 1)
+                if side_x is None:
+                    side_x, side_y = x, y
+        if first is not None and side_x is not None:
+            horizontal = side_x > 0 and side_y == 0
+            area.setOrientation(Qt.Horizontal if horizontal else Qt.Vertical)
+            area.set_ratio(first[1] if horizontal else first[2])
+        elif first is not None:
+            area.cascadeSubWindows()
+        if first is not None:
+            area.setActiveSubWindow(first[0])
 
     # --- расчёт и прочее
     def run_power_flow(self) -> None:
