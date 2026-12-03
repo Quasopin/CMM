@@ -45,3 +45,9 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# Выводы стресс-теста: оставляем только report.md
+sandbox_stress_test/*.csv
+# Временные снимки тестов и логи
+_tmp_snap/
+*.log
