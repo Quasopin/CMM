@@ -63,6 +63,21 @@ def save_text_layers(layers: dict[str, bool]) -> None:
     QSettings("EnergoCalc", "EnergoCalc").setValue(TEXT_LAYER_KEY, json.dumps(layers))
 
 
+RESULT_VIEW_KEY = "schema/result_view"
+RESULT_VIEWS = {"pq": "Результаты в мощностях P+jQ", "current": "Результаты в токах"}
+
+
+def load_result_view() -> str:
+    from PySide6.QtCore import QSettings
+    v = QSettings("EnergoCalc", "EnergoCalc").value(RESULT_VIEW_KEY, "pq", type=str)
+    return v if v in RESULT_VIEWS else "pq"
+
+
+def save_result_view(view: str) -> None:
+    from PySide6.QtCore import QSettings
+    QSettings("EnergoCalc", "EnergoCalc").setValue(RESULT_VIEW_KEY, view)
+
+
 # параметры, которые вводятся прямо в окне «Надпись»
 EDITABLE = {"name", "type"}
 DEFAULT_POS = {"bus": "corner", "branch": "right", "gen": "right", "load": "right"}

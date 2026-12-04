@@ -186,13 +186,14 @@ class TestSchema(unittest.TestCase):
     def test_text_layers_and_declutter(self):
         """Слои текста включают параметр на всей схеме; надписи раздвигаются, чтобы не лежать на чужих элементах."""
         from energo_calc.ui.schema import SchemaScene
-        from energo_calc.ui.schema.labels import _hits
+        from energo_calc.ui.schema.labels import _hits, default_text_layers
         net = Network(buses=[Bus(1, name="ПС А"), Bus(2, name="ПС Б"), Bus(3, name="ПС В")])
         # шины вплотную: надпись над правым концом шины 1 ложится на шину 2
         net.layout = {"bus:1": {"x": 0, "y": 2, "size": 6}, "bus:2": {"x": 0, "y": 0, "size": 6},
                       "bus:3": {"x": 30, "y": 0, "size": 6}}
         sc = SchemaScene(net)
-        sc.text_layers = {k: v for k, v in sc.text_layers.items()}
+        sc.text_layers = default_text_layers()  # без сохранённого выбора пользователя
+        sc.refresh()
         lb = sc.items_by_key["bus:1"].label
         self.assertEqual(lb.lines(), ["1 ПС А"])
         sc.text_layers.update({"bus.num": False, "bus.unom": True})

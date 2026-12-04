@@ -9,7 +9,7 @@ from energo_calc.core import Network, PowerFlowResult
 
 from .. import theme
 from .connect_menu import ITEMS as CONNECT_ITEMS, ConnectMenu
-from .labels import TEXT_LAYERS, LabelDialog
+from .labels import RESULT_VIEWS, TEXT_LAYERS, LabelDialog
 from .items import GRID, BranchItem, ortho_enabled, set_ortho
 from .props import PropertiesDialog
 from .scene import SchemaScene
@@ -22,7 +22,7 @@ HOTKEYS = {
     "Del": "delete", "Ins": "connect", "Esc": "escape",
     "Ctrl+Z": "undo", "Ctrl+Y": "redo", "Ctrl+Shift+Z": "redo",
     "Ctrl+C": "copy", "Ctrl+V": "paste", "Ctrl+D": "duplicate", "Ctrl+A": "select_all", "Ctrl+E": "properties",
-    "Ctrl+R": "frame", "Ctrl+=": "zoom_in", "Ctrl++": "zoom_in", "Ctrl+-": "zoom_out", "Alt+Z": "fit",
+    "Ctrl+R": "rotate_cw", "Ctrl+=": "zoom_in", "Ctrl++": "zoom_in", "Ctrl+-": "zoom_out", "Alt+Z": "fit",
     "Ctrl+Space": "add_bus",
 }
 # подписи клавиш для меню
@@ -267,6 +267,16 @@ class SchemaEditor(QWidget):
             a.setChecked(self.scene.text_layers.get(name, True))
             a.toggled.connect(lambda on, n=name: self.scene.set_text_layer(n, on))
             self.text_layer_actions[name] = a
+        m.addSeparator()
+        views = QActionGroup(m)
+        self.result_view_actions = {}
+        for view, text in RESULT_VIEWS.items():
+            a = m.addAction(text)
+            a.setCheckable(True)
+            a.setChecked(self.scene.result_view == view)
+            a.triggered.connect(lambda _=False, v=view: self.scene.set_result_view(v))
+            views.addAction(a)
+            self.result_view_actions[view] = a
         m.addSeparator()
         m.addAction("Раздвинуть надписи", lambda: self.lbl_msg.setText(
             f"Сдвинуто надписей: {self.scene.declutter_labels()}"))

@@ -12,7 +12,7 @@ from .. import theme
 from .coloring import element_colors
 from . import ops
 from .items import GRID, BranchItem, BusItem, LeafItem, snap
-from .labels import TEXT_LAYERS, declutter, load_text_layers, save_text_layers
+from .labels import TEXT_LAYERS, declutter, load_result_view, load_text_layers, save_result_view, save_text_layers
 
 # инструмент ветви: вид ветви в модели, значок, сколько узлов указать (3 у трёхобмоточных: ВН, СН, НН)
 BRANCH_TOOLS = {
@@ -54,6 +54,7 @@ class SchemaScene(QGraphicsScene):
         self.mode_colors: dict[str, str] = {}
         self.layers = dict.fromkeys(LAYERS, True)
         self.text_layers = load_text_layers()  # слои текста: номер узла, название, напряжение и другие
+        self.result_view = load_result_view()  # вид результатов: pq — P+jQ, current — ток в амперах
         self.show_results = False
         self.result = None
         self.notes: dict[str, int] = {}
@@ -107,11 +108,17 @@ class SchemaScene(QGraphicsScene):
             k = f"bus:{bus.id}"
             if k in lay:
                 self._add(BusItem(bus, lay[k]))
+        lanes: dict = {}  # параллельные ветви одной пары шин: номер полосы и сколько их
+        for br in self.net.branches:
+            if not lay.get(f"branch:{br.id}", {}).get("points"):
+                lanes.setdefault(frozenset((br.from_bus, br.to_bus)), []).append(br.id)
+        lane_of = {bid: (i, len(ids)) for ids in lanes.values() for i, bid in enumerate(sorted(ids))}
         for br in self.net.branches:
             k = f"branch:{br.id}"
             a, b = self.items_by_key.get(f"bus:{br.from_bus}"), self.items_by_key.get(f"bus:{br.to_bus}")
             if a and b:
                 item = BranchItem(br, lay.setdefault(k, {"points": []}))
+                item.lane = lane_of.get(br.id, (0, 1))
                 self._add(item)
                 item.update_geometry(a, b)
         for prefix, objs in (("gen", self.net.generators), ("load", self.net.loads)):
@@ -145,6 +152,12 @@ class SchemaScene(QGraphicsScene):
             self.text_layers[name] = on
             save_text_layers(self.text_layers)
             self.refresh()
+
+    def set_result_view(self, view: str) -> None:
+        """Вид результатов для всех подписей: pq — мощность P+jQ, current — ток."""
+        self.result_view = view if view in ("pq", "current") else "pq"
+        save_result_view(self.result_view)
+        self.refresh()
 
     def declutter_labels(self) -> int:
         return declutter([it.label for it in self.items_by_key.values()])
@@ -244,7 +257,7 @@ class SchemaScene(QGraphicsScene):
         elif kind == "switch":
             br = Branch(_next_id(self.net.branches), from_bus, to_bus, r=0.0, x=0.001, kind="switch")
         elif kind == "reactor":
-            br = Branch(_next_id(self.net.branches), from_bus, to_bus, r=0.0, x=0.17 * u * u / 10.0, kind="reactor",
+            br = Branch(_next_id(self.net.branches), from_bus, to_bus, r=0.0, x=0.17 * max(u, 10.0) / 10.0, kind="reactor",
                         extra={"object": "reactor"})
         else:
             br = Branch(_next_id(self.net.branches), from_bus, to_bus, r=5.0, x=20.0, b=140.0)
@@ -268,10 +281,10 @@ class SchemaScene(QGraphicsScene):
         n.layout[f"bus:{star.id}"] = {"x": p.x() / GRID, "y": p.y() / GRID, "size": 0, "vert": False,
                                       "label": {"hidden": True}}
         x_hv, x_mv, x_lv = (30.0, 1.0, 60.0) if symbol == "auto" else (40.0, 1.0, 25.0)
-        for to, x in ((hv, x_hv), (mv, x_mv), (lv, x_lv)):
+        for to, x, role in ((hv, x_hv, "hv"), (mv, x_mv, "mv"), (lv, x_lv, "lv")):
             ut = n.bus(to).u_nom
             br = Branch(_next_id(n.branches), star.id, to, r=x / 40.0, x=x, kind="trafo", ratio=u / max(ut, 1e-6),
-                        extra={"symbol": "wire", "trafo3": symbol})
+                        extra={"symbol": "wire", "trafo3": symbol, "winding": role})
             if to == hv:  # к ВН: ветвь от шины к звезде, коэффициент 1
                 br.from_bus, br.to_bus, br.ratio = hv, star.id, 1.0
             n.branches.append(br)

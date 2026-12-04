@@ -4,7 +4,7 @@
 """
 
 from PySide6.QtCore import QLineF, QPointF, QRectF, QSettings, Qt
-from PySide6.QtGui import QBrush, QColor, QFont, QPainterPath, QPainterPathStroker, QPen
+from PySide6.QtGui import QBrush, QColor, QFont, QPainterPath, QPainterPathStroker, QPen, QPolygonF, QTransform
 from PySide6.QtWidgets import QGraphicsItem
 
 from .. import theme
@@ -13,6 +13,14 @@ from .labels import LabelItem
 from .colors import SELECTED_COLOR, voltage_color
 
 GRID = 10.0  # пикселей сцены на единицу чертежа
+EDGE = GRID  # свободный край шины без присоединений
+# выводы обмоток значков трёхобмоточных трансформаторов в координатах V11 (ВН сверху): точка и направление наружу
+STAR_TERMINALS = {
+    "trafo3": {"hv": ((0, -15), (0, -1)), "lv": ((0, 19), (0, 1)), "mv": ((22, 2), (1, 0))},
+    "split": {"hv": ((0, -15), (0, -1)), "lv1": ((-8, 20), (0, 1)), "lv2": ((8, 20), (0, 1)),
+              "mv": ((-8, 20), (0, 1)), "lv": ((8, 20), (0, 1))},
+    "auto": {"hv": ((0, -27), (0, -1)), "lv": ((0, 27), (0, 1)), "mv": ((-13, -6), (-1, 0))},
+}
 FONT = QFont("Arial", 8)
 
 
@@ -97,6 +105,22 @@ def simplify_bends(pts: list[QPointF]) -> list[list[float]]:
     if not inner and len(out) == 2:  # прямая: середина держит её на месте, иначе трасса вернётся к середине шин
         inner = [QLineF(out[0], out[1]).center()]
     return [[round(p.x() / GRID, 3), round(p.y() / GRID, 3)] for p in inner]
+
+
+def bus_u(sch, bus_id: int) -> float:
+    """Напряжение узла по расчёту, иначе номинальное, кВ."""
+    st = sch.result.buses.get(bus_id) if sch.result else None
+    if st is not None and st.u > 0:
+        return st.u
+    try:
+        return sch.net.bus(bus_id).u_nom
+    except StopIteration:
+        return 1.0
+
+
+def current_a(s: complex, u_kv: float) -> float:
+    """Ток по полной мощности МВА и линейному напряжению кВ, А."""
+    return abs(s) * 1000.0 / (3 ** 0.5 * max(u_kv, 1e-6))
 
 
 class SchemaItem(QGraphicsItem):
@@ -232,11 +256,58 @@ class BusItem(SchemaItem):
         if self.is_dot():
             return self.scenePos()
         loc = self.mapFromScene(toward)
+        lo, hi = self.free_span()
         if self.vertical():
-            y = min(max(snap(loc.y()), 0), self.length())
+            y = min(max(snap(loc.y()), lo), hi)
             return self.mapToScene(QPointF(0, y))
-        x = min(max(snap(loc.x()), 0), self.length())
+        x = min(max(snap(loc.x()), lo), hi)
         return self.mapToScene(QPointF(x, 0))
+
+    def free_span(self) -> tuple[float, float]:
+        """Часть шины для присоединений: край в одну клетку остаётся свободным, если шина длиннее двух клеток."""
+        n = self.length()
+        return (EDGE, n - EDGE) if n > 2 * EDGE else (0.0, n)
+
+    def axis_point(self, t: float) -> QPointF:
+        """Точка шины на расстоянии t от её начала, в координатах сцены; t ограничено свободной частью."""
+        lo, hi = self.free_span()
+        t = min(max(snap(t), lo), hi)
+        return self.mapToScene(QPointF(0, t) if self.vertical() else QPointF(t, 0))
+
+    def terminal(self, role: str) -> tuple[QPointF, QPointF] | None:
+        """Вывод обмотки звезды трансформатора: точка на окружности обмотки и направление наружу, в сцене.
+        role: hv, mv, lv, lv1, lv2."""
+        kind = self.star()
+        pt = STAR_TERMINALS.get(kind, {}).get(role)
+        if pt is None:
+            return None
+        ang = self.star_geometry()[0]
+        (dx, dy), (ox, oy) = pt
+        t = QTransform().rotate(ang)
+        if self.star_mirror(ang):
+            t.scale(1, -1)
+        # координаты V11: ВН сверху, ось вниз; в значке ось ветви по +x
+        loc = t.map(symbols.V(dx, dy))
+        out = t.map(symbols.V(ox, oy))
+        return self.scenePos() + loc, out
+
+    def star_mirror(self, ang: float) -> bool:
+        """Отразить значок звезды, когда шина СН лежит по другую сторону оси, чем обмотка СН на значке:
+        тогда провод СН выходит прямо к своей шине, а не через значок."""
+        sch, kind = self.sch, self.star()
+        pt = STAR_TERMINALS.get(kind, {}).get("mv")
+        if sch is None or pt is None:
+            return False
+        sid = self.obj.id
+        outs = sorted((br for br in sch.net.branches if br.from_bus == sid),
+                      key=lambda br: (-sch.net.bus(br.to_bus).u_nom, br.id))
+        mv = next((br for br in outs if br.extra.get("winding") == "mv"), outs[0] if outs else None)
+        it = sch.items_by_key.get(f"bus:{mv.to_bus}") if mv else None
+        if it is None:
+            return False
+        v = QTransform().rotate(-ang).map(it.scenePos() + it.end_local() / 2 - self.scenePos())
+        side = symbols.V(*pt[0]).y()
+        return abs(v.y()) > 0.5 and (v.y() > 0) != (side > 0)
 
     def itemChange(self, change, value):
         if change == QGraphicsItem.ItemPositionChange:
@@ -266,7 +337,12 @@ class BusItem(SchemaItem):
                 ang, c1, c2 = self.star_geometry()
                 if self.isSelected():
                     c1 = c2 = c
-                symbols.draw_branch_symbol(painter, self.star(), QPointF(0, 0), ang, c1, c2)
+                painter.save()
+                painter.rotate(ang)
+                if self.star_mirror(ang):  # обмотка СН со стороны своей шины
+                    painter.scale(1, -1)
+                symbols.draw_branch_symbol(painter, self.star(), QPointF(0, 0), 0.0, c1, c2)
+                painter.restore()
             elif self.is_dot():
                 painter.setPen(QPen(c, 2))
                 painter.setBrush(QBrush(c))
@@ -291,13 +367,42 @@ class BranchItem(SchemaItem):
         self._pts: list[QPointF] = []
         self._u = (110.0, 110.0)
 
+    def winding(self, star_side: "BusItem") -> str:
+        """Какой обмотке звезды принадлежит ветвь: hv, mv, lv."""
+        w = self.obj.extra.get("winding")
+        if w:
+            return w
+        if self.obj.to_bus == star_side.obj.id:
+            return "hv"
+        sch = self.sch
+        if sch is None:
+            return "lv"
+        # к СН и НН: ветвь к шине большего напряжения — СН; при равных напряжениях по порядку номеров
+        sid = star_side.obj.id
+        outs = sorted((br for br in sch.net.branches if br.from_bus == sid),
+                      key=lambda br: (-sch.net.bus(br.to_bus).u_nom, br.id))
+        return "mv" if outs and outs[0].id == self.obj.id else "lv"
+
     def update_geometry(self, a: BusItem, b: BusItem) -> None:
         self.prepareGeometryChange()
         bends = [QPointF(x * GRID, y * GRID) for x, y in self.lay.get("points", [])]
-        first = bends[0] if bends else b.scenePos() + b.end_local() / 2
-        last = bends[-1] if bends else a.scenePos() + a.end_local() / 2
-        # выход из шины и вход в шину перпендикулярно ей, без косых участков
-        pts = orthogonal([a.attach(first), *bends, b.attach(last)], not a.vertical(), not b.vertical())
+        start = end = None  # вывод обмотки звезды: точка и направление
+        if a.star():
+            start = a.terminal(self.winding(a))
+        if b.star():
+            end = b.terminal(self.winding(b))
+        auto = None if bends or start or end else self.lane_route(a, b)
+        if auto is not None:
+            pts = auto
+        else:
+            first = bends[0] if bends else (end[0] if end else b.scenePos() + b.end_local() / 2)
+            last = bends[-1] if bends else (start[0] if start else a.scenePos() + a.end_local() / 2)
+            head = [start[0], start[0] + start[1] * GRID] if start else [a.attach(first)]
+            tail = [end[0] + end[1] * GRID, end[0]] if end else [b.attach(last)]
+            sv = abs(start[1].x()) < 0.5 if start else not a.vertical()
+            ev = abs(end[1].x()) < 0.5 if end else not b.vertical()
+            # выход из шины и вход в шину перпендикулярно ей, без косых участков; у звезды прямо от обмотки
+            pts = orthogonal([*head, *bends, *tail], sv, ev)
         self._pts = pts
         self._u = (a.obj.u_nom, b.obj.u_nom)
         self._star_end = (bool(a.star()), bool(b.star()))  # у звезды трансформатора выключателя нет
@@ -307,6 +412,45 @@ class BranchItem(SchemaItem):
         self._path = path
         self.update()
         self.label.place()
+
+    def lane_route(self, a: BusItem, b: BusItem) -> list[QPointF] | None:
+        """Маршрут без изломов из layout. Параллельные ветви между одной парой шин идут вложенными
+        прямоугольниками: внутренняя ближе к шинам, внешняя дальше. Шины рядом на одном уровне соединяются
+        скобой снизу. Возвращает None, когда подходит обычная трасса."""
+        k, n = getattr(self, "lane", (0, 1))
+        if a.is_dot() or b.is_dot() or a.vertical() or b.vertical():
+            if n == 1:
+                return None
+            # вертикальные шины и точки: только раздвинуть точки присоединения
+            off = (k - (n - 1) / 2) * 2 * GRID
+            pa = a.attach(b.scenePos() + b.end_local() / 2)
+            pb = b.attach(a.scenePos() + a.end_local() / 2)
+            pa = a.axis_point(a.mapFromScene(pa).y() + off) if a.vertical() else pa
+            pb = b.axis_point(b.mapFromScene(pb).y() + off) if b.vertical() else pb
+            return orthogonal([pa, pb], not a.vertical(), not b.vertical())
+        ya, yb = a.scenePos().y(), b.scenePos().y()
+        if abs(ya - yb) < 4 * GRID:
+            # шины рядом: скоба вниз, внешняя ветвь шире и глубже
+            left, right = (a, b) if a.scenePos().x() <= b.scenePos().x() else (b, a)
+            pl = left.axis_point(left.length() - GRID * (1 + 3 * k))
+            pr = right.axis_point(GRID * (1 + 3 * k))
+            if pl.x() >= pr.x():
+                return None
+            depth = snap(max(ya, yb) + GRID * (5 + 3 * k))
+            pts = [pl, QPointF(pl.x(), depth), QPointF(pr.x(), depth), pr]
+            return pts if left is a else pts[::-1]
+        if n == 1:
+            return None
+        # шины одна над другой: параллельные ветви со сдвигом, ступеньки не пересекаются
+        off = (k - (n - 1) / 2) * 3 * GRID
+        ca, cb = a.scenePos() + a.end_local() / 2, b.scenePos() + b.end_local() / 2
+        pa = a.axis_point(a.mapFromScene(a.attach(cb)).x() + off)
+        pb = b.axis_point(b.mapFromScene(b.attach(ca)).x() + off)
+        if abs(pa.x() - pb.x()) < 0.5:
+            return [pa, pb]
+        dx, dy = pb.x() - pa.x(), pb.y() - pa.y()
+        ymid = snap((pa.y() + pb.y()) / 2 - off * (1 if dx * dy > 0 else -1))
+        return [pa, QPointF(pa.x(), ymid), QPointF(pb.x(), ymid), pb]
 
     def label_base(self) -> QPointF:
         return self.mid()[0]
@@ -414,16 +558,25 @@ class BranchItem(SchemaItem):
         m = self.mid()[0]
         return QRectF(m.x() - 16, m.y() - 16, 32, 32)
 
+    SYMBOL_CLEAR = 18.0  # от значка до излома, пикселей сцены: значок стоит на прямом участке
+
     def mid(self) -> tuple[QPointF, float]:
-        """Середина ломаной и угол сегмента в градусах."""
-        total = sum(QLineF(p, q).length() for p, q in zip(self._pts, self._pts[1:]))
-        half = total / 2
-        for p, q in zip(self._pts, self._pts[1:]):
-            seg = QLineF(p, q)
-            if seg.length() >= half:
-                return seg.pointAt(half / seg.length() if seg.length() else 0), -seg.angle()
-            half -= seg.length()
-        return (self._pts[0] if self._pts else QPointF()), 0.0
+        """Место значка и угол участка в градусах: середина ломаной, сдвинутая с излома на прямой участок.
+        Если участок с серединой короче значка, берётся середина самого длинного участка."""
+        segs = [QLineF(p, q) for p, q in zip(self._pts, self._pts[1:]) if QLineF(p, q).length() > 0.5]
+        if not segs:
+            return (self._pts[0] if self._pts else QPointF()), 0.0
+        half = sum(sg.length() for sg in segs) / 2
+        r = self.SYMBOL_CLEAR
+        for sg in segs:
+            if sg.length() >= half:
+                if sg.length() >= 2 * r:
+                    d = min(max(half, r), sg.length() - r)
+                    return sg.pointAt(d / sg.length()), -sg.angle()
+                break
+            half -= sg.length()
+        sg = max(segs, key=QLineF.length)
+        return sg.center(), -sg.angle()
 
     def boundingRect(self) -> QRectF:
         return self._path.boundingRect().adjusted(-32, -32, 120, 32)
@@ -441,10 +594,33 @@ class BranchItem(SchemaItem):
         if not (sch and sch.show_results and self.on("results") and sch.result):
             return []
         fl = sch.result.branch_flows.get(self.obj.id)
-        if not fl:
+        if not fl or self.obj.extra.get("symbol") == "wire" and not self.obj.extra.get("winding") == "hv":
             return []
         s = fl[0]
+        if sch.result_view == "current":
+            return [f"I={current_a(s, bus_u(sch, self.obj.from_bus)):.0f} А"]
         return [f"{s.real:.1f}{s.imag:+.1f}j МВА"]
+
+    def flow_arrow(self, painter, c) -> None:
+        """Стрелка направления перетока активной мощности на ветви, когда показаны результаты."""
+        sch = self.sch
+        if not (sch and sch.show_results and sch.result and self.on("results")) or self._path.length() < 40:
+            return
+        fl = sch.result.branch_flows.get(self.obj.id)
+        if not fl or abs(fl[0].real) < 1e-3:
+            return
+        L = self._path.length()
+        t = self._path.percentAtLength(min(L * 0.25, max(L * 0.5 - 28, 14)))
+        at, ang = self._path.pointAtPercent(t), -self._path.angleAtPercent(t)
+        if fl[0].real < 0:
+            ang += 180
+        painter.save()
+        painter.translate(at)
+        painter.rotate(ang)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(c)
+        painter.drawPolygon(QPolygonF([QPointF(5, 0), QPointF(-4, -4), QPointF(-4, 4)]))
+        painter.restore()
 
     def paint(self, painter, option, widget=None):
         if len(self._pts) < 2:
@@ -472,6 +648,7 @@ class BranchItem(SchemaItem):
                     painter.setPen(QPen(c1, 2, style))
                     painter.drawLine(seg)
                 rest -= seg.length()
+            self.flow_arrow(painter, c1)
             kind = symbols.branch_symbol(self.obj)
             if kind:
                 symbols.draw_branch_symbol(painter, kind, m, ang, c1, c2, off=not on)
@@ -555,7 +732,12 @@ class LeafItem(SchemaItem):
             return []
         if self.is_gen:
             q = sch.result.gen_q.get(o.id) if sch.result else None
+            s = complex(o.p, q or 0.0)
+            if sch.result_view == "current":
+                return [f"I={current_a(s, bus_u(sch, o.bus)):.0f} А"]
             return [f"P={o.p:.1f}" + (f" Q={q:.1f}" if q is not None else "")]
+        if sch.result_view == "current":
+            return [f"I={current_a(complex(o.p, o.q), bus_u(sch, o.bus)):.0f} А"]
         return [f"{o.p:.1f}{o.q:+.1f}j"]
 
     def paint(self, painter, option, widget=None):

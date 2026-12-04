@@ -5,8 +5,8 @@
 Значки стоят ровной сеткой по группам: узел и ветви, трансформаторы, объекты узла; клавиша подписана под значком.
 """
 
-from PySide6.QtCore import QPointF, QSize, Qt, Signal
-from PySide6.QtGui import QIcon, QPainter, QPen, QPixmap
+from PySide6.QtCore import QPointF, QRectF, QSize, Qt, Signal
+from PySide6.QtGui import QIcon, QImage, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QDialog, QGridLayout, QHBoxLayout, QLabel, QToolButton, QVBoxLayout
 
 from .. import theme
@@ -43,6 +43,32 @@ def grid_pos(key: str) -> tuple[int, int]:
 ICON = 40
 
 
+def _draw_symbol(p: QPainter, tool: str, c) -> None:
+    """Значок в начале координат: ветвь по вертикали, объект узла вниз от точки подключения."""
+    if tool in LEAF:
+        symbols.draw_leaf_symbol(p, tool, 90.0, c)
+    elif tool not in ("line", "bus"):
+        symbols.draw_branch_symbol(p, BRANCH_ICON.get(tool, tool), QPointF(0, 0), 90.0, c, c)
+
+
+def _symbol_box(tool: str, c) -> QRectF:
+    """Рамка значка по закрашенным точкам: значок любого размера потом вписывается в клетку целиком."""
+    import numpy as np
+    n = 200
+    img = QImage(n, n, QImage.Format_ARGB32)
+    img.fill(Qt.transparent)
+    p = QPainter(img)
+    p.setRenderHint(QPainter.Antialiasing)
+    p.translate(n / 2, n / 2)
+    _draw_symbol(p, tool, c)
+    p.end()
+    a = np.frombuffer(img.constBits(), dtype=np.uint8).reshape(n, img.bytesPerLine() // 4, 4)[:, :n, 3]
+    ys, xs = np.nonzero(a)
+    if not len(xs):
+        return QRectF()
+    return QRectF(xs.min() - n / 2, ys.min() - n / 2, xs.max() - xs.min() + 1, ys.max() - ys.min() + 1)
+
+
 def icon_for(tool: str) -> QIcon:
     pm = QPixmap(ICON, ICON)
     pm.fill(theme.canvas())
@@ -50,24 +76,26 @@ def icon_for(tool: str) -> QIcon:
     p.setRenderHint(QPainter.Antialiasing)
     c = theme.color("black")
     p.setPen(QPen(c, 1.6))
-    mid = QPointF(ICON / 2, ICON / 2)
     if tool == "bus":
         p.setPen(QPen(c, 4, Qt.SolidLine, Qt.FlatCap))
         p.drawLine(QPointF(5, ICON / 2), QPointF(ICON - 5, ICON / 2))
-    elif tool in LEAF:
-        machine = tool in ("gen", "sd", "ad")
-        stop = ICON / 2 + (2 if machine else 12 if tool == "load" else -8)
-        p.drawLine(QPointF(ICON / 2, 2), QPointF(ICON / 2, stop))
-        p.translate(QPointF(ICON / 2, stop))
-        symbols.draw_leaf_symbol(p, tool, 90.0, c)
+        p.end()
+        return QIcon(pm)
+    box = _symbol_box(tool, c) if tool != "line" else QRectF()
+    room = ICON - 14  # поле вокруг значка, чтобы был виден провод
+    f = min(1.0, room / max(box.width(), box.height(), 1.0))
+    cx, cy = (box.center().x(), box.center().y()) if not box.isEmpty() else (0.0, 0.0)
+    if tool in LEAF:  # провод от верха клетки до точки подключения
+        cy = cy if box.top() < 0 else box.center().y()
+    ox, oy = ICON / 2 - cx * f, ICON / 2 - cy * f  # куда попадает начало координат значка
+    p.setPen(QPen(c, 1.6))
+    if tool in LEAF:
+        p.drawLine(QPointF(ox, 0), QPointF(ox, oy))
     else:
-        p.drawLine(QPointF(ICON / 2, 2), QPointF(ICON / 2, ICON - 2))
-        if tool != "line":
-            if tool in ("split", "trafo3", "auto"):
-                p.translate(mid)
-                p.scale(0.62, 0.62)
-                p.translate(-mid)
-            symbols.draw_branch_symbol(p, BRANCH_ICON.get(tool, tool), mid, 90.0, c, c)
+        p.drawLine(QPointF(ox, 0), QPointF(ox, ICON))
+    p.translate(ox, oy)
+    p.scale(f, f)
+    _draw_symbol(p, tool, c)
     p.end()
     return QIcon(pm)
 
