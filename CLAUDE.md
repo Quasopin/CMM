@@ -20,7 +20,7 @@
 - `core/` — `model.py` `Network` и элементы, `results.py`, `io_json.py` формат `.ecs.json`, `calc_settings.py`, `io_energycs.py` заглушка обмена с EnergyCS.
 - `statics/` — `newton.py` режим, `weighting.py` утяжеление, `feeders.py` и `feeder_daily.py` фидеры.
 - `dynamics/` — `simulate` и `ybus.py` матрица Y и `Factor` на LU.
-- `shortcircuit/` — КЗ `ScModel`; `losses/` — потери ЭЭ и приказ 326; `db/` — SQLite, справочники `catalog_data.py`, `dynamics_data.py`, `ugo_data.py`; `catalog_xlsx.py` справочник одной книгой Excel, лист на вид элемента.
+- `shortcircuit/` — КЗ `ScModel`; `losses/` — потери ЭЭ и приказ 326; `db/` — SQLite, справочники `catalog_data.py`, `dynamics_data.py`, `ugo_data.py`; `catalog_xlsx.py` справочник одной книгой Excel, лист на вид элемента; `catalog_web.py` пополнение из ГОСТ и каталогов с источником у записи.
 - `ui/` — блоки подключаются через `register(app)`:
   - `shell` главное окно, вкладки, меню `menus.py`, `context.py` класс `App`;
   - `schema` редактор схемы: `scene.py`, `items.py`, `labels.py`, `symbols.py`, `ops.py` отмена и вставка, `editor.py` окно и клавиши `HOTKEYS`, `coloring.py` и `colors.py` раскраска;
