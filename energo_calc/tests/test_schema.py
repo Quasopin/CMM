@@ -156,6 +156,25 @@ class TestSchema(unittest.TestCase):
         QTest.keyClick(ed.view, Qt.Key_Escape)
         self.assertFalse(sc.selectedItems())
 
+    def test_fit_buses(self):
+        """Длинная шина с двумя присоединениями укорачивается до шести клеток, нагрузка смотрит вниз."""
+        from energo_calc.ui.schema import SchemaScene
+        from energo_calc.ui.schema.items import GRID
+        sc = SchemaScene(Network())
+        sc.add_bus(QPointF(0, 0), QPointF(300, 0), 110)
+        sc.add_bus(QPointF(250, 200), QPointF(550, 200), 110)
+        sc.add_branch(1, 2)
+        sc.add_leaf("load", 2)
+        self.assertEqual(sc.fit_all_buses(), 2)
+        b2 = sc.items_by_key["bus:2"]
+        self.assertEqual(b2.length(), 6 * GRID)
+        br = sc.items_by_key["branch:1"]
+        self.assertEqual(round(br._pts[0].x()), round(br._pts[-1].x()))  # линия прямая
+        lf = sc.items_by_key["load:1"]
+        self.assertNotEqual(round(lf.lay["ax"] * GRID), round(b2.mapFromScene(br._pts[-1]).x()))
+        sc.undo()
+        self.assertEqual(sc.net.layout["bus:2"]["size"], 30)
+
     def test_drag_line_segment(self):
         """Участок линии тянется мышью поперёк себя, конец скользит по шине; Ctrl+Z возвращает."""
         from PySide6.QtCore import Qt

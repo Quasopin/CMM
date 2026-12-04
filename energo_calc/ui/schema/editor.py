@@ -237,6 +237,8 @@ class SchemaEditor(QWidget):
         tb.addSeparator()
         tb.addAction(self._act("Удалить", self.delete_selected, None, tip="Удалить выделенное  Del"))
         tb.addAction(self._act("Нанести все узлы", self.place_all))
+        tb.addAction(self._act("Укоротить шины", self.fit_buses, None,
+                               tip="Укоротить шины по присоединениям, с краю одна свободная клетка"))
         tb.addAction(self._act("Показать всю схему", self.view.fit_all, None, tip="Показать всю схему  Alt+Z"))
         self.act_color = self._act("Цвет по Uном", self._toggle_color, None, True)
         self.act_color.setChecked(True)
@@ -505,10 +507,19 @@ class SchemaEditor(QWidget):
         self.lbl_msg.setText(f"Нанесено узлов: {n}")
         self.view.fit_all()
 
+    def fit_buses(self) -> None:
+        if self.scene.edit_mode:
+            self.lbl_msg.setText(f"Укорочено шин: {self.scene.fit_all_buses()}")
+
     def delete_selected(self) -> None:
         if not self.scene.edit_mode:
             return
         keys = [it.key for it in self.scene.selectedItems() if hasattr(it, "key")]
+        from .extras import FreeText, delete_texts
+        notes = [it for it in self.scene.selectedItems() if isinstance(it, FreeText)]
+        if notes and not keys:
+            self.lbl_msg.setText(f"Удалено заметок: {delete_texts(self.scene, notes)}.  Ctrl+Z — вернуть")
+            return
         if not keys:
             return
         ans = QMessageBox.question(self, "Удаление", f"Удалить из модели элементов: {len(keys)}? "

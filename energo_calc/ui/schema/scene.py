@@ -4,7 +4,7 @@ import copy
 
 from PySide6.QtCore import QLineF, QPointF, Qt, Signal
 from PySide6.QtGui import QPen
-from PySide6.QtWidgets import QGraphicsScene
+from PySide6.QtWidgets import QGraphicsItem, QGraphicsScene
 
 from energo_calc.core import Branch, Bus, Generator, Load, Network
 
@@ -57,6 +57,7 @@ class SchemaScene(QGraphicsScene):
         self.result_view = load_result_view()  # вид результатов: pq — P+jQ, current — ток в амперах
         self.show_results = False
         self.result = None
+        self._fit_after: set[int] = set()  # шины, которые укоротить после вставки
         self.notes: dict[str, int] = {}
         self.items_by_key: dict = {}
         self._bus_start: QPointF | None = None
@@ -66,6 +67,7 @@ class SchemaScene(QGraphicsScene):
         self._link_ghost = None  # узлы, уже указанные для ветви или трансформатора
         self.history = ops.History()
         self._press_layout = None  # layout до нажатия: перенос мышью попадает в историю
+        self.subscheme = ""  # показанная подсхема, пусто — вся схема
         self.selectionChanged.connect(self._on_selection)
         self.rebuild()
 
@@ -129,6 +131,8 @@ class SchemaScene(QGraphicsScene):
                     self._add(LeafItem(f"{prefix}:{o.id}", o, lay.setdefault(f"{prefix}:{o.id}", default), bi))
         self.apply_mode()
         self.declutter_labels()
+        from .extras import decorate
+        decorate(self)  # текстовые заметки, калька, показ одной подсхемы
 
     @property
     def color_by_voltage(self) -> bool:
@@ -457,6 +461,117 @@ class SchemaScene(QGraphicsScene):
             self.select_key(select)
         self.network_changed.emit()
 
+    FIT_MIN = 6  # шина короче не делается, клеток
+    FIT_STEP = 2  # шаг присоединений на шине, клеток
+
+    def fit_buses(self, bus_ids=None) -> int:
+        """Укоротить шины по числу присоединений: шаг присоединений две клетки, с краю одна свободная клетка,
+        не короче FIT_MIN клеток. Шина только укорачивается, ветви остаются на своих местах, генераторы и нагрузки
+        встают на свободные места. Возвращает число изменённых шин."""
+        changed = 0
+        for it in list(self.items_by_key.values()):
+            if not isinstance(it, BusItem) or it.star() or it.is_dot():
+                continue
+            if bus_ids is not None and it.obj.id not in bus_ids:
+                continue
+            if self._fit_bus(it):
+                changed += 1
+        if changed:
+            self.declutter_labels()
+        return changed
+
+    def _bus_links(self, it: BusItem):
+        bid = it.obj.id
+        brs = [o for o in self.items_by_key.values()
+               if isinstance(o, BranchItem) and bid in (o.obj.from_bus, o.obj.to_bus)]
+        leaves = [o for o in self.items_by_key.values() if isinstance(o, LeafItem) and o.bus_item is it]
+        return brs, leaves
+
+    def _branch_ts(self, it: BusItem, brs) -> list[float]:
+        ts = []
+        for o in brs:
+            pts = getattr(o, "_pts", None)
+            if not pts:
+                continue
+            for end, q in ((o.obj.from_bus, pts[0]), (o.obj.to_bus, pts[-1])):
+                if end == it.obj.id:
+                    loc = it.mapFromScene(q)
+                    ts.append(loc.y() if it.vertical() else loc.x())
+        return ts
+
+    def _set_bus_span(self, it: BusItem, start: float, n: int) -> None:
+        """Сдвинуть начало шины на start пикселей вдоль оси и задать длину n клеток; объекты узла стоят на месте."""
+        lay = self.net.layout[it.key]
+        axis = "y" if it.vertical() else "x"
+        lay[axis] = lay.get(axis, 0) + start / GRID
+        lay["size"] = n
+        _, leaves = self._bus_links(it)
+        for lf in leaves:
+            lf.lay["ax"] = lf.lay.get("ax", 0) - start / GRID
+        it.prepareGeometryChange()
+        it.setFlag(QGraphicsItem.ItemSendsGeometryChanges, False)
+        it.setPos(lay.get("x", 0) * GRID, lay.get("y", 0) * GRID)
+        it.setFlag(QGraphicsItem.ItemSendsGeometryChanges, True)
+        it.update()
+        self.bus_moved(it.obj.id)
+        it.label.place()
+
+    def _fit_bus(self, it: BusItem) -> bool:
+        brs, leaves = self._bus_links(it)
+        ts = self._branch_ts(it, brs)
+        if not ts and not leaves:
+            return False
+        cur = round(it.length() / GRID)
+        old_lay = dict(self.net.layout[it.key])
+        old_ax = {lf: lf.lay.get("ax", 0) for lf in leaves}
+        old_t = {lf: min(max(lf.lay.get("ax", 0) * GRID, it.free_span()[0]), it.free_span()[1]) for lf in leaves}
+        conns = len(ts) + len(leaves)
+        mid = (min(ts) + max(ts)) / 2 if ts else sum(old_t.values()) / len(old_t)
+        n = max(self.FIT_MIN, self.FIT_STEP * conns)
+        while n < cur:
+            start = snap(mid - n * GRID / 2)
+            self._set_bus_span(it, start, n)
+            if self._place_leaves(it, brs, leaves, {lf: t - start for lf, t in old_t.items()}):
+                return True
+            # не вошло: вернуть как было и попробовать длиннее
+            self.net.layout[it.key].clear()
+            self.net.layout[it.key].update(old_lay)
+            for lf, ax in old_ax.items():
+                lf.lay["ax"] = ax
+            self._set_bus_span(it, 0.0, cur)
+            for lf, ax in old_ax.items():
+                lf.lay["ax"] = ax
+                lf.follow_bus()
+            n += self.FIT_STEP
+        return False
+
+    def _place_leaves(self, it: BusItem, brs, leaves, want: dict) -> bool:
+        """Проверить, что ветви на шине не сошлись в одну точку, и поставить объекты узла на свободные места."""
+        ts = sorted(self._branch_ts(it, brs))
+        if any(b - a < self.FIT_STEP * GRID - 0.5 for a, b in zip(ts, ts[1:])):
+            return False
+        lo, hi = it.free_span()
+        slots = [lo + k * GRID for k in range(int(round((hi - lo) / GRID)) + 1)]
+        free = [t for t in slots if all(abs(t - b) >= self.FIT_STEP * GRID for b in ts)]
+        for lf in sorted(leaves, key=lambda x: want[x]):
+            if not free:
+                return False
+            t = min(free, key=lambda f: abs(f - want[lf]))
+            lf.lay["ax"] = t / GRID
+            lf.follow_bus()
+            free = [f for f in free if abs(f - t) >= self.FIT_STEP * GRID]
+        return True
+
+    def fit_all_buses(self) -> int:
+        """Команда: укоротить все шины схемы по присоединениям, одной отменой."""
+        self.push_undo()
+        n = self.fit_buses()
+        if n:
+            self.network_changed.emit()
+        else:
+            self.history.undo_stack.pop()
+        return n
+
     def bus_u_below(self, u: float) -> float:
         return LOWER_U.get(round(u) if u >= 1 else u, round(u / 10, 3) if u > 1 else u)
 
@@ -503,6 +618,9 @@ class SchemaScene(QGraphicsScene):
     def _finish(self, key: str, text: str) -> None:
         """Элемент поставлен: возврат в режим выбора, новый элемент выделен."""
         self.cancel_tool()
+        if self._fit_after:
+            self.fit_buses(self._fit_after)
+            self._fit_after = set()
         if key:
             self.select_key(key)
         self.tool_finished.emit()
@@ -559,6 +677,7 @@ class SchemaScene(QGraphicsScene):
         picks = self._picks
         # снимок уже сделан до нового узла: одна отмена убирает и узел, и ветвь
         self._no_snapshot = self._snapshot_taken
+        self._fit_after = set(picks)
         try:
             if self.tool in STAR_TOOLS:
                 star = self.add_trafo3(*picks, symbol=self.tool)
@@ -581,6 +700,7 @@ class SchemaScene(QGraphicsScene):
             self.message.emit(self.HINTS["leaf0"])
             return
         o = self.add_leaf(self.tool, bus_id, p)
+        self._fit_after = {bus_id}
         self._finish(f"{'gen' if self.tool == 'gen' else 'load'}:{o.id}", "Объект добавлен")
 
     def mousePressEvent(self, e):
