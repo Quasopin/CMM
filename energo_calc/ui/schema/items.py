@@ -682,9 +682,9 @@ class LeafItem(SchemaItem):
 
     def follow_bus(self) -> None:
         b = self.bus_item
-        base = b.scenePos() + QPointF(self.lay.get("ax", 0) * GRID, 0)
-        if b.vertical():
-            base = b.scenePos() + QPointF(0, self.lay.get("ax", 0) * GRID)
+        lo, hi = b.free_span()  # точка подключения не на свободном крае шины: провод идёт поперёк шины
+        t = min(max(self.lay.get("ax", 0) * GRID, lo), hi)
+        base = b.scenePos() + (QPointF(0, t) if b.vertical() else QPointF(t, 0))
         self.setFlag(QGraphicsItem.ItemSendsGeometryChanges, False)
         self.setPos(base + QPointF(self.lay.get("dx", 0) * GRID, self.lay.get("dy", 4) * GRID))
         self.setFlag(QGraphicsItem.ItemSendsGeometryChanges, True)

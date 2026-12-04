@@ -11,7 +11,7 @@ from energo_calc.core import Branch, Bus, Generator, Load, Network
 from .. import theme
 from .coloring import element_colors
 from . import ops
-from .items import GRID, BranchItem, BusItem, LeafItem, snap
+from .items import EDGE, GRID, BranchItem, BusItem, LeafItem, snap
 from .labels import TEXT_LAYERS, declutter, load_result_view, load_text_layers, save_result_view, save_text_layers
 
 # инструмент ветви: вид ветви в модели, значок, сколько узлов указать (3 у трёхобмоточных: ВН, СН, НН)
@@ -325,7 +325,7 @@ class SchemaScene(QGraphicsScene):
         bi = self.items_by_key.get(f"bus:{bus_id}")
         vert = bool(bi and bi.vertical())
         side = -4 if kind == "gen" else 4
-        lay = {"ax": 0, "dx": side if vert else 0, "dy": 0 if vert else side}
+        lay = {"ax": EDGE / GRID, "dx": side if vert else 0, "dy": 0 if vert else side}
         if at is not None and bi:
             a = bi.attach(at)
             loc = bi.mapFromScene(a)
