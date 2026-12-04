@@ -323,9 +323,6 @@ class SchemaEditor(QWidget):
         self.db, self.project = db, project
         self._reload_notes()
 
-    def refresh_notes(self) -> None:
-        self._reload_notes()
-
     def select(self, key: str) -> None:
         self.scene.select_key(key)
         if it := self.scene.items_by_key.get(key):

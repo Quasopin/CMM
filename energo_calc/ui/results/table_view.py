@@ -1,24 +1,12 @@
 """Табличный виджет для Table: цвет значений по классу Uном, отключённые серые."""
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QBrush, QColor
 from PySide6.QtWidgets import QAbstractItemView, QTableWidget, QTableWidgetItem
 
-from .. import theme
 from .export import fmt
 from .tables import Table
 
 # цвета классов напряжения по спецификации, названиями
-CLASS_COLORS = [(330, "darkMagenta"), (220, "darkMagenta"), (110, "red"), (35, "blue"), (10, "green"), (6, "darkYellow")]
-
-
-def class_color(u_nom) -> QColor:
-    if u_nom is None:
-        return theme.color("gray")
-    for level, name in CLASS_COLORS:
-        if u_nom >= level * 0.9:
-            return theme.color(name)
-    return theme.color("black")
 
 
 def _two_lines(title: str) -> str:

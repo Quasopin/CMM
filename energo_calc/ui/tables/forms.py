@@ -4,8 +4,7 @@ from PySide6.QtCore import QEvent, QItemSelection, QItemSelectionModel, QObject,
 from PySide6.QtGui import QAction, QGuiApplication, QKeySequence
 from PySide6.QtWidgets import (QAbstractItemDelegate, QAbstractItemView, QCheckBox, QComboBox, QFileDialog,
                                QHBoxLayout, QHeaderView, QInputDialog, QLabel, QLineEdit, QMenu, QMenuBar,
-                               QMessageBox, QStyledItemDelegate, QTableView, QTableWidget, QTableWidgetItem,
-                               QToolBar, QVBoxLayout, QWidget)
+                               QMessageBox, QStyledItemDelegate, QTableView, QTableWidget, QToolBar, QVBoxLayout, QWidget)
 
 from . import grid, logic
 from .qt_model import RecordModel

@@ -25,7 +25,7 @@ import math
 
 from ..core import DynamicResult, Event, Generator, Network, PowerFlowResult
 from ..core.calc_settings import params
-from .ybus import Factor, build_ybus, bus_index, invert, matvec
+from .ybus import Factor, build_ybus, bus_index, matvec
 
 Y_METAL = 1e6  # о.е., проводимость металлического КЗ
 EPS_T = 1e-12

@@ -77,26 +77,6 @@ class Factor:
         return self.solve(e)
 
 
-def invert(a: list[list[complex]]) -> list[list[complex]]:
-    """Обращение Гаусса-Жордана с выбором ведущего элемента, плотное, для малых матриц. В расчётах используется Factor."""
-    if sp.issparse(a):
-        a = a.toarray().tolist()
-    n = len(a)
-    m = [row[:] + [1 + 0j if i == k else 0j for k in range(n)] for i, row in enumerate(a)]
-    for c in range(n):
-        p = max(range(c, n), key=lambda r: abs(m[r][c]))
-        if abs(m[p][c]) < 1e-14:
-            raise ValueError("Матрица проводимостей вырождена: есть узел без связи с землёй или ЭДС")
-        m[c], m[p] = m[p], m[c]
-        piv = m[c][c]
-        m[c] = [v / piv for v in m[c]]
-        for r in range(n):
-            if r != c and m[r][c] != 0:
-                f = m[r][c]
-                m[r] = [vr - f * vc for vr, vc in zip(m[r], m[c])]
-    return [row[n:] for row in m]
-
-
 def matvec(a, x: list[complex]) -> list[complex]:
     if sp.issparse(a):
         return list(a @ np.asarray(x, dtype=np.complex128))

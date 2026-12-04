@@ -176,9 +176,6 @@ class SchemaItem(QGraphicsItem):
         painter.setFont(QFont("Arial", 6))
         painter.drawText(r, Qt.AlignCenter, str(n))
 
-    def note_rect(self) -> QRectF:
-        return QRectF()
-
     def result_lines(self) -> list[str]:
         return []
 

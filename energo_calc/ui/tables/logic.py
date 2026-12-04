@@ -478,7 +478,7 @@ def _apply_branch_type(ctx: Ctx, br: Branch) -> None:
     entry = ctx.db.catalog_get(ref) if ctx.db is not None and ref else None
     if entry is None:
         return
-    from ...db import line_rxb, trafo_rxgb
+    from ...db import line_rxb
     if entry["kind"] == "line":
         f = line_rxb(entry["params"], br.extra.get("length", 1.0) or 1.0, int(br.extra.get("circuits", 1) or 1))
         br.r, br.x, br.b, br.kind = f["r"], f["x"], f["b"], "line"

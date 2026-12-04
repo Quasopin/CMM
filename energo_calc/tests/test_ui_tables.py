@@ -2,7 +2,7 @@ import os
 import tempfile
 import unittest
 
-from energo_calc.core import Branch, Bus, Generator, Load, Network, network_from_dict, network_to_dict
+from energo_calc.core import Branch, Bus, Load, Network, network_from_dict, network_to_dict
 from energo_calc.db import Database
 from energo_calc.ui.tables import logic as L
 

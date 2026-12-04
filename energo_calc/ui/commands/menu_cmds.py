@@ -8,11 +8,11 @@ from pathlib import Path
 
 from PySide6.QtWidgets import (QCheckBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QInputDialog,
                                QLineEdit, QMessageBox, QSpinBox, QTextBrowser, QTreeWidget, QTreeWidgetItem,
-                               QVBoxLayout, QWidget)
+                               QWidget)
 
 from ...core.io_json import load_network, save_network
 from ...losses.settings import HOURS
-from ..results.tables import NO_REGION, Table, region
+from ..results.tables import NO_REGION, Table
 from . import model_ops
 from .widgets import RecordsEditor, ReportWindow
 

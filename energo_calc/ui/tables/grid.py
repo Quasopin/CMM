@@ -199,14 +199,6 @@ def import_known(ctx: logic.Ctx, path: str, keys=("buses", "branches"), base: di
     return total, errors
 
 
-def _text(v) -> str:
-    if v is None:
-        return ""
-    if isinstance(v, float):
-        return logic.fmt(v, 6)
-    return str(v)
-
-
 # ---------- импорт произвольного файла Excel ----------
 
 KEY = -1  # столбец ключа строки: номер узла или код ветви
@@ -419,7 +411,6 @@ def import_rows(spec: logic.TableSpec, ctx: logic.Ctx, rows: list[list], first: 
                 mapping: dict[int, int], base: list[list] | None = None) -> tuple[int, list[str]]:
     """Строки файла с first. Строка с ключом обновляет найденную запись, иначе добавляется новая.
     base: тот же лист в момент выгрузки, неизменённые ячейки не записываются."""
-    key_at = next((j for j, m in mapping.items() if m == KEY), None)
     factors = {j: unit_factor(spec.cols[m], ctx, heads[j] if j < len(heads) else "")
                for j, m in mapping.items() if m != KEY}
     errors, count = [], 0

@@ -93,12 +93,6 @@ def thermal_ok(bk: float, i_th: float, t_th: float) -> bool:
     return bk <= i_th**2 * t_th
 
 
-def _solve_inv(y: list[list[complex]]) -> list[list[complex]]:
-    """Плотная Z = Y⁻¹, для малых схем и проверок. В расчёте КЗ берутся только нужные столбцы через LU."""
-    from ..dynamics.ybus import invert
-    return invert(y)
-
-
 class ScModel:
     """Схемы прямой, обратной и нулевой последовательностей. Y разреженные, LU раскладывается один раз,
     столбцы Z = Y⁻¹ считаются по запросу для узла КЗ и кэшируются."""

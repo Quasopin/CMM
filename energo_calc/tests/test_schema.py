@@ -27,7 +27,7 @@ class TestSchema(unittest.TestCase):
         sc = ed.scene
         b1 = sc.add_bus(QPointF(0, 0), QPointF(60, 0), 110)
         b1.kind, b1.u_set = "SLACK", 115.0
-        b2 = sc.add_bus(QPointF(0, 100), QPointF(0, 160), 110)
+        sc.add_bus(QPointF(0, 100), QPointF(0, 160), 110)
         self.assertTrue(sc.net.layout["bus:2"]["vert"])
         sc.add_branch(1, 2)
         sc.add_leaf("load", 2)

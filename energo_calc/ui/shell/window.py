@@ -103,7 +103,6 @@ class MainWindow(QMainWindow):
 
     def _build_theme_menu(self) -> None:
         """Сервис → Тема: светлая или тёмная, выбор сохраняется между запусками."""
-        from PySide6.QtWidgets import QApplication
         m = self.menus["svc"]
         m.addSeparator()
         sub = m.addMenu("Тема")

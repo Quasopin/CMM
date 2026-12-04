@@ -2,6 +2,9 @@
 
 Запуск: `python -m energo_calc.ui.shell [файл.ecs.json]` из папки `Main project`. Нужен PySide6.
 
+## Блоки
+`shell` оболочка, `schema` схема, `tables` таблицы исходных данных, `results` результаты режима и динамики, `shortcircuit` КЗ, `losses` потери ЭЭ, `navigator` дерево модели, `export` экспорт схемы, `tools` утяжеление, справочник, заметки, фидеры и параметры расчёта, `commands` остальные пункты меню. Общие модули: `theme.py` темы, `compact.py` плотные таблицы.
+
 ## Как подключается блок
 Блок лежит в своей папке `energo_calc/ui/<блок>/`. Оболочка при старте импортирует каждый подпакет `energo_calc.ui.*`, кроме `shell`, и вызывает его функцию:
 
@@ -37,7 +40,7 @@ def register(app):  # app: energo_calc.ui.shell.App
 - `app.action(action_id)` сам `QAction`, например чтобы делать его серым.
 - `app.status(text)` сообщение в строке состояния.
 
-Пункт без обработчика показывает «в разработке».
+Все пункты меню имеют обработчики. Пункт без обработчика, например новый, показывает «в разработке».
 
 Сигналы: `network_replaced` новая модель после создать, открыть, закрыть; `network_changed` после `mark_modified`; `results_changed`; `selection_changed(str)`. Окна обязаны перечитывать данные по `network_replaced`, так как объект `Network` меняется.
 
@@ -67,7 +70,7 @@ def register(app):  # app: energo_calc.ui.shell.App
 ## Дерево модели, слои, раскраска, экспорт
 - `navigator`: панель «Дерево модели» слева, пункт `win.navigator`. Группы: районы по `bus.extra["region"]`, классы напряжения, подсхемы по связности, фидеры из окна фидеров или `network.extra["feeders"]`, выключатели. Щелчок вызывает `app.select`, двойной щелчок открывает схему.
 - `schema`: слои `scheme.layer_geometry`, `scheme.layer_labels`, `scheme.layer_results`; раскраска `scheme.color_voltage`, `scheme.color_loading` по Кз = I / `extra["i_dop"]`, `scheme.color_islands`, `scheme.color_switches`, `scheme.color_none`; `edit.coloring` Ctrl+F9 показывает их списком. Ветвь `kind="switch"` рисуется квадратом, инструмент «Выключатель». Расчёт цветов без Qt в `schema/coloring.py`.
-- `export`: `file.export` сохраняет схему в DXF через ezdxf со слоями Геометрия, Подписи, Результаты, а также в SVG и PDF. Нужен пакет ezdxf.
+- `export`: `file.export` сохраняет схему в DXF через ezdxf со слоями Геометрия, Подписи, Результаты, а также в SVG и PDF. Для DXF нужен пакет ezdxf, без него работают SVG и PDF.
 
 ## Таблицы исходных данных как в Excel
 - Все таблицы, включая генераторы, нагрузки, двигатели и реакторы, открываются строками; Ctrl+T переключает карточку записи.

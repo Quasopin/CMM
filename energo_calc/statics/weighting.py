@@ -15,13 +15,6 @@ from ..core.model import Load, Network
 from ..core.results import PowerFlowResult
 from .newton import solve_power_flow
 
-MAX_HALVINGS = 10  # значения по умолчанию, рабочие берутся из params(net, "weighting")
-SAFETY_STEPS = 1000  # предел числа шагов при «Максимальное число шагов» = 0
-
-BUS_PARAMS = ("p_load", "q_load", "p_gen", "q_gen", "u", "delta")
-BRANCH_PARAMS = ("p", "q", "dp", "dq", "i", "delta")
-
-
 @dataclass
 class Action:
     """Строка «Список воздействий»: приращения на один шаг. МВт, Мвар, кВ, град."""

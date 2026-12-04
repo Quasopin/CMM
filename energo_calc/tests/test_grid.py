@@ -23,7 +23,6 @@ class GridLogic(unittest.TestCase):
     def test_paste_block_adds_rows_without_dialog(self):
         spec = L.TABLES["generators"]
         c0 = idx(spec, "bus_name")
-        p = idx(spec, "p") if any(c.key == "p" for c in spec.cols) else None
         changed, errors = G.write_block(spec, self.c, 0, c0, [["2"], ["3"]])
         self.assertTrue(changed, errors)
         self.assertEqual([g.bus for g in self.n.generators], [2, 3])
@@ -203,7 +202,7 @@ class GridQt(unittest.TestCase):
         from PySide6.QtWidgets import QApplication
         from openpyxl import load_workbook
         from energo_calc.ui.tables import excel_link, open_form
-        app = QApplication.instance() or QApplication([])
+        app = QApplication.instance() or QApplication([])  # noqa: F841
         n = net()
         f = open_form("buses", n)
         name = idx(f.spec, "name")

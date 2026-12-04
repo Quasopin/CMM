@@ -22,7 +22,6 @@ BRANCH_TOOLS = {
 }
 # инструмент объекта узла: генератор или вид нагрузки Load.extra["object"]
 LEAF_TOOLS = ("gen", "load", "sd", "ad", "shunt_reactor", "bsk")
-TOOLS = ("select", "bus", *BRANCH_TOOLS, *LEAF_TOOLS)
 # ступень напряжения ниже: конец трансформатора, нарисованный на пустом месте
 # у двухобмоточного 110 → 10 кВ, у СН трёхобмоточного 110 → 35 кВ; НН трёхобмоточного 10 кВ
 LOWER_U = {1150: 500.0, 750: 330.0, 500: 220.0, 330: 110.0, 220: 110.0, 150: 35.0, 110: 10.0, 35: 10.0, 20: 0.4,
@@ -225,12 +224,6 @@ class SchemaScene(QGraphicsScene):
                                             "size": round(max(dx, dy) / GRID), "vert": vert}
         self._changed(f"bus:{bus.id}")
         return bus
-
-    def place_bus(self, bus_id: int, p: QPointF, size: int = 6) -> None:
-        """Нанести существующий узел модели на схему."""
-        self.push_undo()
-        self.net.layout[f"bus:{bus_id}"] = {"x": snap(p.x()) / GRID, "y": snap(p.y()) / GRID, "size": size, "vert": False}
-        self._changed(f"bus:{bus_id}")
 
     def place_all(self) -> int:
         """Нанести все ненарисованные узлы сеткой ниже схемы."""

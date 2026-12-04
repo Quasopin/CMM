@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QItemSelectionModel, Qt
 from PySide6.QtGui import QCursor, QGuiApplication
-from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox, QTableView, QTableWidget
+from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox, QTableView
 
 from ..results.tables import Table
 from .widgets import open_file, table_to_excel, table_to_word, temp_path

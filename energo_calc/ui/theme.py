@@ -49,11 +49,6 @@ def ink() -> QColor:
     return QColor("white") if is_dark() else QColor("black")
 
 
-def color_name(name: str) -> str:
-    """То же, что color, но строкой для мест, где цвет хранится словом."""
-    return color(name).name()
-
-
 def canvas() -> QColor:
     """Фон схемы и графиков."""
     return QColor(DARK_BASE) if is_dark() else QColor("white")

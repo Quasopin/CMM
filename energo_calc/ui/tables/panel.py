@@ -8,9 +8,6 @@ from PySide6.QtWidgets import (QDockWidget, QLabel, QStackedWidget, QVBoxLayout,
 from . import logic
 from .forms import TableForm
 
-SINGULAR = {"buses": "Узел", "branches": "Ветвь", "lines": "Линия", "trafos": "Трансформатор",
-            "generators": "Генератор", "loads": "Нагрузка", "sync_motors": "Синхронный двигатель",
-            "async_motors": "Асинхронный двигатель", "current_reactors": "Реактор", "shunt_reactors": "Шунтирующий реактор"}
 _KIND_TABLE = {"load": "loads", "sd": "sync_motors", "ad": "async_motors", "shunt_reactor": "shunt_reactors"}
 
 
