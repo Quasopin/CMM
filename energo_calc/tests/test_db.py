@@ -94,6 +94,18 @@ class TestDB(unittest.TestCase):
         with Database(p) as db:
             self.assertIsNone(db.catalog_get("load:const_z"))
 
+    def test_web_catalog_added_to_old_base(self):
+        p = Path(self.tmp.name) / "old_web.db"
+        with Database(p) as db:
+            db.catalog_delete("trafo:ТД-80000/220")
+            db.catalog_delete("load:const_z")
+            db.con.execute("PRAGMA user_version = 1")
+        with Database(p) as db:
+            e = db.catalog_get("trafo:ТД-80000/220")
+            self.assertIn("ГОСТ 17544-85", e["params"]["source"])
+            self.assertIsNone(db.catalog_get("load:const_z"))
+            self.assertTrue(all("source" in m["params"] for m in db.catalog_find("motor", "АЗМ")))
+
 
 if __name__ == "__main__":
     unittest.main()

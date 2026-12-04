@@ -4,7 +4,7 @@
 Справочник УГО: размеры условных обозначений по ГОСТ в мм, таблица ugo.
 Справочник: ref вида `line:АС-120/19-110`, `trafo:ТДН-16000/110`, `gen:ТВФ-63-2`; params — JSON с полями модели.
 Единицы справочника: Ом/км, мкСм/км, А, МВА, кВ, %, кВт, о.е. на s_nom, с.
-Выгрузка и загрузка справочника одной книгой Excel: catalog_xlsx.py.
+Выгрузка и загрузка справочника одной книгой Excel: catalog_xlsx.py. Пополнение из ГОСТ и каталогов: catalog_web.py.
 """
 
 import json
@@ -15,6 +15,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .catalog_data import TYPICAL_CATALOG
+from .catalog_web import WEB_CATALOG
 from .dynamics_data import DYNAMIC_CATALOG, GEN_DYNAMICS
 from .ugo_data import UGO
 
@@ -26,7 +27,7 @@ CREATE TABLE IF NOT EXISTS ugo(key TEXT PRIMARY KEY, name TEXT, gost TEXT, mm TE
 # Колонки, добавленные к notes после первой версии схемы; старые файлы дополняются при открытии
 _NOTE_COLUMNS = {"important": "INTEGER NOT NULL DEFAULT 0", "tag": "TEXT NOT NULL DEFAULT ''", "updated": "TEXT"}
 KINDS = ("line", "trafo", "gen", "exc", "gov", "load", "motor", "norm", "reactor", "bsk")
-DYNAMICS_VERSION = 1  # версия данных dynamics_data в PRAGMA user_version базы
+DYNAMICS_VERSION = 2  # версия дополнений справочника в PRAGMA user_version: 1 dynamics_data, 2 catalog_web
 PROJECT = "project"  # объект заметки для проекта в целом
 
 
@@ -221,7 +222,7 @@ class Database:
     def seed_catalog(self, overwrite: bool = False) -> int:
         """Заполняет справочник типовыми данными. Без overwrite правки пользователя не затираются."""
         n = 0
-        for ref, kind, name, params in TYPICAL_CATALOG + DYNAMIC_CATALOG:
+        for ref, kind, name, params in TYPICAL_CATALOG + DYNAMIC_CATALOG + WEB_CATALOG:
             params = {**GEN_DYNAMICS.get(ref, {}), **params}
             if overwrite or self.catalog_get(ref) is None:
                 self.catalog_put(ref, kind, name, params)
@@ -234,7 +235,8 @@ class Database:
         if self.con.execute("PRAGMA user_version").fetchone()[0] >= DYNAMICS_VERSION:
             return 0
         n = 0
-        for ref, kind, name, params in DYNAMIC_CATALOG:
+        added = DYNAMIC_CATALOG if self.con.execute("PRAGMA user_version").fetchone()[0] < 1 else []
+        for ref, kind, name, params in added + WEB_CATALOG:
             if self.catalog_get(ref) is None:
                 self.catalog_put(ref, kind, name, params)
                 n += 1
