@@ -21,7 +21,8 @@ from ..core.io_json import save_network
 from ..core.model import Branch, Bus, Generator, Load, Network
 from ..db import Database, gen_fields, line_rxb, trafo3_star, trafo_rxgb
 
-CW, CH = 22, 42  # шаг решётки ПС по горизонтали и вертикали в единицах сетки
+CW = 22  # шаг решётки ПС по горизонтали в единицах сетки
+ROW, ROW_HUB = 20, 42  # шаг строк: обычный и перед строкой узловых ПС, над которой блоки станций
 HUB = 4  # узловая ПС 220 кВ через столько ПС по строке и столбцу
 
 
@@ -108,11 +109,16 @@ def _make(rows: int, cols: int, seed: int, n: int) -> Network:
     B = _Builder(f"Демо-сеть {n} узлов", seed)
     rnd = B.rnd
     s110, s10, hubs = {}, {}, {}
+    hub_rc = [(r, c) for r in range(HUB // 2, rows, HUB) for c in range(HUB // 2, cols, HUB)] or [(0, 0)]
+    hub_rows = {r for r, _ in hub_rc}
+    ys = [0]  # строки без узловых ПС ставятся плотно, место сверху только под шину 220 кВ и станции
+    for r in range(1, rows):
+        ys.append(ys[-1] + (ROW_HUB if r in hub_rows else ROW))
     for r in range(rows):
         for c in range(cols):
             reg = f"Район {'С' if r < rows / 2 else 'Ю'}{'З' if c < cols / 2 else 'В'}"
             # ячейка ПС: шина 110 кВ x..x+10, под ней трансформатор по x+5 и шина 10 кВ, связь со строкой ниже по x+1
-            x, y = c * CW, r * CH
+            x, y = c * CW, ys[r]
             a = B.bus(f"ПС {r + 1}-{c + 1}", 110.0, x, y, 10, region=reg, subscheme=f"Строка {r + 1}")
             b = B.bus(f"ПС {r + 1}-{c + 1} 10", 10.0, x + 3, y + 10, 5, region=reg, subscheme=f"Строка {r + 1}")
             s110[r, c], s10[r, c] = a, b
@@ -133,14 +139,13 @@ def _make(rows: int, cols: int, seed: int, n: int) -> Network:
                 B.line(s110[r, c], s110[r, c + 1], "l110", rnd.uniform(8.0, 20.0))
             if r + 1 < rows and (c == 0 or rnd.random() < 0.3):
                 B.line(s110[r, c], s110[r + 1, c], "l110", rnd.uniform(8.0, 20.0),
-                       pts=[(c * CW + 1, r * CH + CH / 2)])
+                       pts=[(c * CW + 1, (ys[r] + ys[r + 1]) / 2)])
     # узловые ПС 220/110 кВ
-    hub_rc = [(r, c) for r in range(HUB // 2, rows, HUB) for c in range(HUB // 2, cols, HUB)] or [(0, 0)]
     for i, (r, c) in enumerate(hub_rc):
         a = s110[r, c]
         reg = a.extra["region"]
         # над шиной 110 кВ: шина 220 кВ с x+3, звезда АТ на вертикали x+5, вертикальная шина НН справа
-        x, y = c * CW, r * CH
+        x, y = c * CW, ys[r]
         h = B.bus(f"УПС {r + 1}-{c + 1} 220", 220.0, x + 3, y - 12, 7, region=reg)
         lv = B.bus(f"УПС {r + 1}-{c + 1} НН", 10.0, x + 9, y - 8, 4, vert=True, region=reg)
         B.trafo3(h, a, lv, "at", f"АТ УПС {r + 1}-{c + 1}", x + 5, y - 6,
@@ -155,7 +160,7 @@ def _make(rows: int, cols: int, seed: int, n: int) -> Network:
         for dr, dc in ((0, HUB), (HUB, 0)):
             if (r + dr, c + dc) in hubs:
                 km = HUB * 15.0 * rnd.uniform(0.9, 1.2)
-                x, y, y2 = c * CW, r * CH, (r + dr) * CH
+                x, y, y2 = c * CW, ys[r], ys[r + dr]
                 # по строке прямо от конца шины к началу соседней; по столбцу обходом слева, между столбцами ПС
                 pts = [] if dr == 0 else [(x + 4, y - 15), (x - 5, y - 15), (x - 5, y2 - 15), (x + 4, y2 - 15)]
                 B.line(hubs[r, c], hubs[r + dr, c + dc], "l220", km, pts=pts)
@@ -166,7 +171,7 @@ def _make(rows: int, cols: int, seed: int, n: int) -> Network:
     units = max(1, math.ceil(0.85 * load_p / 180.0 / len(plants)))
     for (r, c) in plants:
         h = hubs[r, c]
-        x, y = c * CW, r * CH
+        x, y = c * CW, ys[r]
         shift = 1 if (r, c) == hub_keys[0] else 0  # над первой узловой ПС место у ввода от системы 500 кВ
         B.net.layout[f"bus:{h.id}"]["size"] = 5 + 4 * (units + shift)  # блоки стоят над шиной 220 кВ через 4
         for j in range(units):
@@ -184,7 +189,7 @@ def _make(rows: int, cols: int, seed: int, n: int) -> Network:
     # энергосистема 500 кВ у первой узловой ПС
     r, c = hub_keys[0]
     h = hubs[r, c]
-    x, y = c * CW, r * CH
+    x, y = c * CW, ys[r]
     s500 = B.bus("Система 500", 500.0, x + 5, y - 24, 3, region=h.extra["region"])
     s500.kind, s500.u_set = "SLACK", 500.0
     B.trafo2(s500, h, "at500", "АТ связи 500/220", pts=[(x + 7, y - 18)])
