@@ -198,9 +198,9 @@ class TestSchema(unittest.TestCase):
         self.assertEqual(lb.lines(), ["1 ПС А"])
         sc.text_layers.update({"bus.num": False, "bus.unom": True})
         sc.refresh()
-        self.assertEqual(lb.lines(), ["ПС А", "Uн=110"])
+        self.assertEqual(lb.lines(), ["ПС А", "110 кВ"])
         self.assertEqual(_hits(lb), 0)
-        self.assertEqual(sc.items_by_key["bus:3"].label.lines(), ["ПС В", "Uн=110"])
+        self.assertEqual(sc.items_by_key["bus:3"].label.lines(), ["ПС В", "110 кВ"])
         # слой выключает параметр и там, где он задан в окне «Надпись»
         net.layout["bus:3"]["label"] = {"fields": ["num", "unom"]}
         sc.text_layers["bus.unom"] = False

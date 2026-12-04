@@ -94,13 +94,13 @@ def field_text(kind: str, field: str, o) -> str:
     if field == "name":
         return getattr(o, "name", "") or str(ex.get("name") or "")
     if field == "unom":
-        return f"Uн={o.u_nom:g}"
+        return f"{o.u_nom:g} кВ"
     if field == "type":
         return str(ex.get("type") or getattr(o, "catalog_ref", None) or "")
     if field == "z":
-        return f"Z={o.r:g}+j{o.x:g}"
+        return f"{o.r:g}+j{o.x:g} Ом"
     if field == "p":
-        return f"P={o.p:g}"
+        return f"{o.p:g} МВт"
     if field == "pq":
         return f"{o.p:g}{o.q:+g}j"
     return ""

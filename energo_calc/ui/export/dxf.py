@@ -99,7 +99,7 @@ def export_dxf(net: Network, path: str | Path, result: PowerFlowResult | None = 
             msp.add_text(f"{b.id} {b.name}".strip(), height=text_h,
                          dxfattribs=attrs("labels", c) | {"insert": pt((g.x + 2, g.y - 6))})
         if res and (st := result.buses.get(b.id)):
-            msp.add_text(f"U={st.u:.2f} кВ δ={st.angle:.2f}°", height=text_h,
+            msp.add_text(f"{st.u:.2f} кВ {st.angle:.2f}°", height=text_h,
                          dxfattribs=attrs("results", RGB["darkblue"]) | {"insert": pt((g.x + 2, g.y + 16))})
     for br in net.branches:
         a, z = buses.get(br.from_bus), buses.get(br.to_bus)
@@ -144,7 +144,7 @@ def export_dxf(net: Network, path: str | Path, result: PowerFlowResult | None = 
                 else:
                     msp.add_circle(pt(p), 2, dxfattribs=attrs("geometry", c))
             if res:
-                text = f"P={o.p:.1f}" if prefix == "gen" else f"{o.p:.1f}{o.q:+.1f}j"
+                text = f"{o.p:.1f} МВт" if prefix == "gen" else f"{o.p:.1f}{o.q:+.1f}j"
                 msp.add_text(text, height=text_h,
                              dxfattribs=attrs("results", RGB["darkblue"]) | {"insert": pt((p[0] + 14, p[1] + 4))})
     doc.saveas(str(path))

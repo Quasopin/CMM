@@ -327,7 +327,7 @@ class BusItem(SchemaItem):
         st = sch.result.buses.get(self.obj.id)
         if st is None:
             return []
-        return [f"U={st.u:.2f} кВ  δ={st.angle:.2f}°"]
+        return [f"{st.u:.2f} кВ  {st.angle:.2f}°"]
 
     def paint(self, painter, option, widget=None):
         c = self.color(self.obj.u_nom)
@@ -598,7 +598,7 @@ class BranchItem(SchemaItem):
             return []
         s = fl[0]
         if sch.result_view == "current":
-            return [f"I={current_a(s, bus_u(sch, self.obj.from_bus)):.0f} А"]
+            return [f"{current_a(s, bus_u(sch, self.obj.from_bus)):.0f} А"]
         return [f"{s.real:.1f}{s.imag:+.1f}j МВА"]
 
     def flow_arrow(self, painter, c) -> None:
@@ -734,10 +734,10 @@ class LeafItem(SchemaItem):
             q = sch.result.gen_q.get(o.id) if sch.result else None
             s = complex(o.p, q or 0.0)
             if sch.result_view == "current":
-                return [f"I={current_a(s, bus_u(sch, o.bus)):.0f} А"]
-            return [f"P={o.p:.1f}" + (f" Q={q:.1f}" if q is not None else "")]
+                return [f"{current_a(s, bus_u(sch, o.bus)):.0f} А"]
+            return [f"{o.p:.1f}" + (f"{q:+.1f}j" if q is not None else " МВт")]
         if sch.result_view == "current":
-            return [f"I={current_a(complex(o.p, o.q), bus_u(sch, o.bus)):.0f} А"]
+            return [f"{current_a(complex(o.p, o.q), bus_u(sch, o.bus)):.0f} А"]
         return [f"{o.p:.1f}{o.q:+.1f}j"]
 
     def paint(self, painter, option, widget=None):
