@@ -67,6 +67,95 @@ class TestSchema(unittest.TestCase):
             ed.grab()
             db.close()
 
+    def _click(self, ed, x, y, button=None):
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        QTest.mouseClick(ed.view.viewport(), button or Qt.LeftButton, Qt.NoModifier, ed.view.mapFromScene(QPointF(x, y)))
+
+    def test_draw_with_mouse_and_calc(self):
+        """Шина, линия, трансформатор, нагрузка мышью; после вставки снова выбор; режим считается."""
+        from PySide6.QtCore import Qt
+        from energo_calc.statics import solve_power_flow
+        from energo_calc.ui.schema import SchemaEditor
+        ed = SchemaEditor(Network(name="мышь"))
+        ed.resize(900, 700)
+        ed.show()
+        sc = ed.scene
+        ed.view.centerOn(200, 200)
+        ed.set_tool("bus")
+        self._click(ed, 100, 0)
+        self._click(ed, 300, 0)
+        self.assertEqual(sc.tool, "select")
+        self.assertEqual(sc.selected_key(), "bus:1")
+        sc.net.buses[0].kind, sc.net.buses[0].u_set = "SLACK", 115.0
+        ed.set_tool("line")  # узел начала уже выделен
+        self._click(ed, 200, 150)  # пустое место: новый узел конца
+        self.assertEqual(sc.tool, "select")
+        self.assertEqual([(b.kind, b.from_bus, b.to_bus) for b in sc.net.branches], [("line", 1, 2)])
+        sc.select_key("bus:2")
+        ed.set_tool("trafo")
+        self._click(ed, 400, 400, Qt.RightButton)  # правая кнопка отменяет вставку
+        self.assertEqual(sc.tool, "select")
+        self.assertEqual(len(sc.net.branches), 1)
+        sc.select_key("bus:2")
+        ed.set_tool("trafo")
+        self._click(ed, 200, 300)
+        self.assertEqual(sc.net.bus(3).u_nom, 10.0)
+        self.assertEqual(sc.net.branches[-1].kind, "trafo")
+        sc.clearSelection()
+        ed.set_tool("load")
+        self._click(ed, 210, 300)
+        self.assertEqual(sc.tool, "select")
+        sc.net.loads[0].p, sc.net.loads[0].q = 20.0, 8.0
+        res = solve_power_flow(sc.net)
+        self.assertTrue(res.converged)
+        self.assertLess(res.buses[3].u, 10.5)
+        # трёхобмоточный: звезда и три ветви, одна отмена убирает всё вместе с новыми узлами
+        n_bus, n_br = len(sc.net.buses), len(sc.net.branches)
+        sc.select_key("bus:1")
+        ed.set_tool("trafo3")
+        self._click(ed, 500, 150)
+        self._click(ed, 650, 150)
+        star = sc.net.buses[-1]
+        self.assertEqual(star.extra["star"], "trafo3")
+        self.assertEqual(len(sc.net.branches), n_br + 3)
+        self.assertTrue(solve_power_flow(sc.net).converged)
+        ed.run_command("undo")
+        self.assertEqual((len(sc.net.buses), len(sc.net.branches)), (n_bus, n_br))
+        ed.run_command("redo")
+        self.assertEqual(len(sc.net.branches), n_br + 3)
+        ed.grab()
+
+    def test_hotkeys_rotate_copy_undo(self):
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        from energo_calc.ui.schema import SchemaEditor
+        ed = SchemaEditor(Network())
+        sc = ed.scene
+        sc.add_bus(QPointF(0, 0), QPointF(60, 0), 110)
+        sc.add_leaf("load", 1)
+        sc.select_key("bus:1")
+        QTest.keyClick(ed.view, Qt.Key_R)  # шина поворачивается вокруг середины вместе с нагрузкой
+        self.assertEqual(sc.net.layout["bus:1"], {"x": 3, "y": -3, "size": 6, "vert": True})
+        self.assertEqual((sc.net.layout["load:1"]["dx"], sc.net.layout["load:1"]["dy"]), (-4, 0))
+        QTest.keyClick(ed.view, Qt.Key_Z, Qt.ControlModifier)
+        self.assertFalse(sc.net.layout["bus:1"]["vert"])
+        self.assertEqual(sc.net.layout["load:1"]["dy"], 4)
+        sc.select_key("load:1")
+        QTest.keyClick(ed.view, Qt.Key_H)
+        QTest.keyClick(ed.view, Qt.Key_V)
+        self.assertEqual(sc.net.layout["load:1"]["dy"], -4)
+        QTest.keyClick(ed.view, Qt.Key_A, Qt.ControlModifier)
+        QTest.keyClick(ed.view, Qt.Key_D, Qt.ControlModifier)  # копия рядом с новыми номерами
+        self.assertEqual((len(sc.net.buses), len(sc.net.loads)), (2, 2))
+        self.assertEqual(sc.net.layout["bus:2"]["x"], sc.net.layout["bus:1"]["x"] + 4)
+        sc.delete_keys(["bus:2"])
+        self.assertEqual(len(sc.net.loads), 1)
+        QTest.keyClick(ed.view, Qt.Key_Z, Qt.ControlModifier)
+        self.assertEqual(len(sc.net.loads), 2)
+        QTest.keyClick(ed.view, Qt.Key_Escape)
+        self.assertFalse(sc.selectedItems())
+
 
 if __name__ == "__main__":
     unittest.main()

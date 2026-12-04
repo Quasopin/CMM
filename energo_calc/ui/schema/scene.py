@@ -1,16 +1,33 @@
 """Сцена схемы: строит элементы из Network, собирает модель при рисовании, держит режимы и результаты."""
 
-from PySide6.QtCore import QPointF, Qt, Signal
-from PySide6.QtGui import QColor, QPen
+import copy
+
+from PySide6.QtCore import QLineF, QPointF, Qt, Signal
+from PySide6.QtGui import QPen
 from PySide6.QtWidgets import QGraphicsScene
 
 from energo_calc.core import Branch, Bus, Generator, Load, Network
 
 from .. import theme
 from .coloring import element_colors
+from . import ops
 from .items import GRID, BranchItem, BusItem, LeafItem, snap
 
-TOOLS = ("select", "bus", "line", "trafo", "switch", "gen", "load")
+# инструмент ветви: вид ветви в модели, значок, сколько узлов указать (3 у трёхобмоточных: ВН, СН, НН)
+BRANCH_TOOLS = {
+    "rx": ("line", "none", 2), "switch": ("switch", None, 2), "line": ("line", None, 2), "trafo": ("trafo", None, 2),
+    "split": ("trafo", "split", 3), "trafo3": ("trafo", "trafo3", 3), "auto": ("trafo", "auto", 3),
+    "reactor": ("reactor", None, 2),
+}
+# инструмент объекта узла: генератор или вид нагрузки Load.extra["object"]
+LEAF_TOOLS = ("gen", "load", "sd", "ad", "shunt_reactor", "bsk")
+TOOLS = ("select", "bus", *BRANCH_TOOLS, *LEAF_TOOLS)
+# ступень напряжения ниже: конец трансформатора, нарисованный на пустом месте
+# у двухобмоточного 110 → 10 кВ, у СН трёхобмоточного 110 → 35 кВ; НН трёхобмоточного 10 кВ
+LOWER_U = {1150: 500.0, 750: 330.0, 500: 220.0, 330: 110.0, 220: 110.0, 150: 35.0, 110: 10.0, 35: 10.0, 20: 0.4,
+           10: 0.4, 6: 0.4}
+MID_U = {**LOWER_U, 110: 35.0}
+STAR_TOOLS = {"split", "trafo3", "auto"}
 LAYERS = {"geometry": "Геометрия", "labels": "Подписи", "results": "Результаты"}
 
 
@@ -24,6 +41,7 @@ class SchemaScene(QGraphicsScene):
     properties_requested = Signal(str)
     note_requested = Signal(str)
     message = Signal(str)
+    tool_finished = Signal()  # элемент поставлен, инструмент сброшен в выбор
 
     def __init__(self, net: Network | None = None, parent=None):
         super().__init__(parent)
@@ -40,6 +58,11 @@ class SchemaScene(QGraphicsScene):
         self.items_by_key: dict = {}
         self._bus_start: QPointF | None = None
         self._ghost = None
+        self._picks: list[int] = []
+        self._snapshot_taken = self._no_snapshot = False
+        self._link_ghost = None  # узлы, уже указанные для ветви или трансформатора
+        self.history = ops.History()
+        self._press_layout = None  # layout до нажатия: перенос мышью попадает в историю
         self.selectionChanged.connect(self._on_selection)
         self.rebuild()
 
@@ -47,11 +70,34 @@ class SchemaScene(QGraphicsScene):
     def set_network(self, net: Network) -> None:
         self.net = net
         self.result = None
+        self.history.clear()
         self.rebuild()
+
+    # история
+    def push_undo(self) -> None:
+        """Снимок перед правкой: вызывается в начале каждой операции, меняющей сеть."""
+        if self._no_snapshot:
+            return
+        self.history.push(copy.deepcopy(self.net))
+
+    def undo(self) -> bool:
+        self.cancel_tool()
+        if self.history.undo(self.net):
+            self._changed("")
+            return True
+        return False
+
+    def redo(self) -> bool:
+        self.cancel_tool()
+        if self.history.redo(self.net):
+            self._changed("")
+            return True
+        return False
 
     def rebuild(self) -> None:
         self.clear()
         self._ghost = None
+        self._link_ghost = None
         self.items_by_key = {}
         self.mode_colors = element_colors(self.net, self.result, self.color_mode)
         lay = self.net.layout
@@ -132,6 +178,7 @@ class SchemaScene(QGraphicsScene):
 
     # сборка модели
     def add_bus(self, p1: QPointF, p2: QPointF, u_nom: float | None = None) -> Bus:
+        self.push_undo()
         if u_nom is None:
             u_nom = self.net.buses[-1].u_nom if self.net.buses else 110.0
         bus = Bus(_next_id(self.net.buses), u_nom=u_nom)
@@ -150,6 +197,7 @@ class SchemaScene(QGraphicsScene):
 
     def place_bus(self, bus_id: int, p: QPointF, size: int = 6) -> None:
         """Нанести существующий узел модели на схему."""
+        self.push_undo()
         self.net.layout[f"bus:{bus_id}"] = {"x": snap(p.x()) / GRID, "y": snap(p.y()) / GRID, "size": size, "vert": False}
         self._changed(f"bus:{bus_id}")
 
@@ -158,46 +206,114 @@ class SchemaScene(QGraphicsScene):
         missing = [b for b in self.net.buses if f"bus:{b.id}" not in self.net.layout]
         rect = self.itemsBoundingRect()
         y0 = (rect.bottom() if self.items_by_key else 0) / GRID + 8
-        for i, b in enumerate(missing):
-            self.net.layout[f"bus:{b.id}"] = {"x": (i % 6) * 14, "y": y0 + (i // 6) * 14, "size": 6, "vert": False}
         if missing:
+            self.push_undo()
+            for i, b in enumerate(missing):
+                self.net.layout[f"bus:{b.id}"] = {"x": (i % 6) * 14, "y": y0 + (i // 6) * 14, "size": 6, "vert": False}
             self._changed("")
         return len(missing)
 
-    def add_branch(self, from_bus: int, to_bus: int, kind: str = "line") -> Branch:
+    def add_branch(self, from_bus: int, to_bus: int, kind: str = "line", symbol: str | None = None) -> Branch:
+        """Ветвь между узлами. kind: line, trafo, switch, reactor; symbol — значок extra symbol, например none."""
+        self.push_undo()
+        br = self._new_branch(from_bus, to_bus, kind)
+        if symbol:
+            br.extra["symbol"] = symbol
+        self._changed(f"branch:{br.id}")
+        return br
+
+    def _new_branch(self, from_bus: int, to_bus: int, kind: str) -> Branch:
         u = self.net.bus(from_bus).u_nom
         if kind == "trafo":
             br = Branch(_next_id(self.net.branches), from_bus, to_bus, r=1.0, x=40.0, kind="trafo",
                         ratio=u / max(self.net.bus(to_bus).u_nom, 1e-6))
         elif kind == "switch":
             br = Branch(_next_id(self.net.branches), from_bus, to_bus, r=0.0, x=0.001, kind="switch")
+        elif kind == "reactor":
+            br = Branch(_next_id(self.net.branches), from_bus, to_bus, r=0.0, x=0.17 * u * u / 10.0, kind="reactor",
+                        extra={"object": "reactor"})
         else:
             br = Branch(_next_id(self.net.branches), from_bus, to_bus, r=5.0, x=20.0, b=140.0)
         self.net.branches.append(br)
         self.net.layout[f"branch:{br.id}"] = {"points": []}
-        self._changed(f"branch:{br.id}")
         return br
 
+    def add_trafo3(self, hv: int, mv: int, lv: int, symbol: str = "trafo3") -> Bus:
+        """Трёхобмоточный трансформатор, автотрансформатор или с расщеплённой обмоткой: схема замещения звездой.
+
+        Узел-звезда на напряжении ВН рисуется значком трансформатора, три ветви к шинам ВН, СН, НН без значков.
+        Сопротивления по умолчанию в омах, приведённых к ВН; правятся в свойствах ветвей.
+        """
+        self.push_undo()
+        n = self.net
+        u = n.bus(hv).u_nom
+        star = Bus(_next_id(n.buses), name=f"Звезда {n.bus(hv).name}".strip(), u_nom=u, extra={"star": symbol})
+        n.buses.append(star)
+        a, others = self.items_by_key.get(f"bus:{hv}"), [self.items_by_key.get(f"bus:{i}") for i in (mv, lv)]
+        p = self._star_point(a, [o for o in others if o is not None])
+        n.layout[f"bus:{star.id}"] = {"x": p.x() / GRID, "y": p.y() / GRID, "size": 0, "vert": False,
+                                      "label": {"hidden": True}}
+        x_hv, x_mv, x_lv = (30.0, 1.0, 60.0) if symbol == "auto" else (40.0, 1.0, 25.0)
+        for to, x in ((hv, x_hv), (mv, x_mv), (lv, x_lv)):
+            ut = n.bus(to).u_nom
+            br = Branch(_next_id(n.branches), star.id, to, r=x / 40.0, x=x, kind="trafo", ratio=u / max(ut, 1e-6),
+                        extra={"symbol": "wire", "trafo3": symbol})
+            if to == hv:  # к ВН: ветвь от шины к звезде, коэффициент 1
+                br.from_bus, br.to_bus, br.ratio = hv, star.id, 1.0
+            n.branches.append(br)
+            n.layout[f"branch:{br.id}"] = {"points": []}
+        self._changed(f"bus:{star.id}")
+        return star
+
+    @staticmethod
+    def _star_point(a, others) -> QPointF:
+        """Место звезды: под точкой подключения к шине ВН, посередине до шин СН и НН."""
+        if a is None:
+            return QPointF()
+        c = (sum((o.scenePos() + o.end_local() / 2 for o in others), QPointF()) / len(others)) if others \
+            else a.scenePos() + QPointF(0, 8 * GRID)
+        at = a.attach(c)
+        if a.vertical():
+            d = snap((c.x() - at.x()) / 2)
+            d = d if abs(d) >= 4 * GRID else (4 * GRID if d >= 0 else -4 * GRID)
+            return QPointF(at.x() + d, at.y())
+        d = snap((c.y() - at.y()) / 2)
+        d = d if abs(d) >= 4 * GRID else (4 * GRID if d >= 0 else -4 * GRID)
+        return QPointF(at.x(), at.y() + d)
+
     def add_leaf(self, kind: str, bus_id: int, at: QPointF | None = None):
+        """Генератор или нагрузка у узла. kind: gen, load, sd, ad, shunt_reactor, bsk; at — место значка на схеме."""
+        self.push_undo()
         if kind == "gen":
             o = Generator(_next_id(self.net.generators), bus_id, p=0.0)
             self.net.generators.append(o)
+            prefix = "gen"
         else:
-            o = Load(_next_id(self.net.loads), bus_id, p=0.0, q=0.0)
+            model = "const_z" if kind in ("shunt_reactor", "bsk") else "const_pq"
+            o = Load(_next_id(self.net.loads), bus_id, p=0.0, q=0.0, model=model)
+            if kind != "load":
+                o.extra["object"] = kind
             self.net.loads.append(o)
-        lay = {"ax": 0, "dx": 0, "dy": -4 if kind == "gen" else 4}
+            prefix = "load"
         bi = self.items_by_key.get(f"bus:{bus_id}")
+        vert = bool(bi and bi.vertical())
+        side = -4 if kind == "gen" else 4
+        lay = {"ax": 0, "dx": side if vert else 0, "dy": 0 if vert else side}
         if at is not None and bi:
             a = bi.attach(at)
             loc = bi.mapFromScene(a)
-            lay["ax"] = (loc.y() if bi.vertical() else loc.x()) / GRID
-        self.net.layout[f"{kind}:{o.id}"] = lay
-        self._changed(f"{kind}:{o.id}")
+            lay["ax"] = (loc.y() if vert else loc.x()) / GRID
+            d = QPointF(snap(at.x()), snap(at.y())) - a
+            if QLineF(QPointF(), d).length() >= 2 * GRID:  # значок там, где кликнули
+                lay["dx"], lay["dy"] = d.x() / GRID, d.y() / GRID
+        self.net.layout[f"{prefix}:{o.id}"] = lay
+        self._changed(f"{prefix}:{o.id}")
         return o
 
     def toggle(self, key: str) -> None:
         obj = self.items_by_key[key].obj
         if hasattr(obj, "in_service"):
+            self.push_undo()
             obj.in_service = not obj.in_service
             if key.startswith("branch:"):
                 obj.extra["off_from"] = obj.extra["off_to"] = not obj.in_service
@@ -206,6 +322,7 @@ class SchemaScene(QGraphicsScene):
 
     def unplace(self, key: str) -> None:
         """Убрать со схемы, запись в модели остаётся."""
+        self.push_undo()
         kind, _, sid = key.partition(":")
         drop = [key]
         if kind == "bus":
@@ -219,16 +336,38 @@ class SchemaScene(QGraphicsScene):
 
     def delete(self, key: str) -> None:
         """Удалить из модели вместе со связанными ветвями и объектами узла."""
+        self.delete_keys([key])
+
+    def delete_keys(self, keys: list[str]) -> int:
+        """Удалить несколько элементов одной правкой: одна отмена возвращает все. Возвращает число удалённых."""
+        n = self.net
+        known = {f"{p}:{o.id}" for p, objs in (("bus", n.buses), ("branch", n.branches), ("gen", n.generators),
+                                               ("load", n.loads)) for o in objs}
+        keys = [k for k in keys if k in known]
+        if not keys:
+            return 0
+        self.push_undo()
+        for k in keys:
+            self._delete(k)
+        # звезда трансформатора без ветвей не нужна, ветвь звезды без звезды тоже
+        stars = [b for b in n.buses if b.extra.get("star")]
+        for b in stars:
+            if sum(b.id in (br.from_bus, br.to_bus) for br in n.branches) < 3:
+                self._delete(f"bus:{b.id}")
+        self._changed("")
+        return len(keys)
+
+    def _delete(self, key: str) -> None:
         kind, _, sid = key.partition(":")
         i = int(sid)
         n = self.net
         if kind == "bus":
             for b in [b for b in n.branches if i in (b.from_bus, b.to_bus)]:
-                self.delete(f"branch:{b.id}")
+                self._delete(f"branch:{b.id}")
             for g in [g for g in n.generators if g.bus == i]:
-                self.delete(f"gen:{g.id}")
+                self._delete(f"gen:{g.id}")
             for x in [x for x in n.loads if x.bus == i]:
-                self.delete(f"load:{x.id}")
+                self._delete(f"load:{x.id}")
             n.buses = [b for b in n.buses if b.id != i]
         elif kind == "branch":
             n.branches = [b for b in n.branches if b.id != i]
@@ -237,13 +376,62 @@ class SchemaScene(QGraphicsScene):
         elif kind == "load":
             n.loads = [x for x in n.loads if x.id != i]
         n.layout.pop(key, None)
+
+    # выделение, буфер, поворот
+    def selected_keys(self) -> list[str]:
+        return [it.key for it in self.selectedItems() if hasattr(it, "key")]
+
+    def select_keys(self, keys) -> None:
+        self.blockSignals(True)
+        self.clearSelection()
+        for k in keys:
+            if it := self.items_by_key.get(k):
+                it.setSelected(True)
+        self.blockSignals(False)
+        self._on_selection()
+
+    def select_all(self) -> None:
+        self.select_keys(list(self.items_by_key))
+
+    def copy_selection(self) -> dict | None:
+        return ops.copy_fragment(self.net, self.selected_keys())
+
+    def paste(self, frag: dict, at: QPointF | None = None) -> list[str]:
+        """Вставить фрагмент: левый верхний угол в точку at, иначе со сдвигом на 4 клетки."""
+        if not frag or not frag["buses"]:
+            return []
+        self.push_undo()
+        dx = dy = 4
+        if at is not None:
+            pts = [(v["x"], v["y"]) for k, v in frag["layout"].items() if k.startswith("bus:")]
+            dx = round(at.x() / GRID - min(p[0] for p in pts))
+            dy = round(at.y() / GRID - min(p[1] for p in pts))
+        keys = ops.paste_fragment(self.net, frag, dx, dy)
         self._changed("")
+        self.select_keys(keys)
+        return keys
+
+    def transform_selection(self, op: str) -> bool:
+        """Поворот rot_cw, rot_ccw или отражение flip_h, flip_v выделенного."""
+        keys = self.selected_keys()
+        if not keys:
+            return False
+        snap_net = copy.deepcopy(self.net)
+        if not ops.transform(self.net, keys, op):
+            return False
+        self.history.push(snap_net)
+        self._changed("")
+        self.select_keys(keys)
+        return True
 
     def _changed(self, select: str) -> None:
         self.rebuild()
         if select:
             self.select_key(select)
         self.network_changed.emit()
+
+    def bus_u_below(self, u: float) -> float:
+        return LOWER_U.get(round(u) if u >= 1 else u, round(u / 10, 3) if u > 1 else u)
 
     # мышь
     def _bus_at(self, p: QPointF):
@@ -252,37 +440,165 @@ class SchemaScene(QGraphicsScene):
                 return it
         return None
 
+    HINTS = {
+        "bus": "Кликните первый и второй край узла",
+        "pick0": "Кликните узел начала",
+        "pick": "Кликните узел конца или пустое место для нового узла",
+        "pick_mv": "Кликните узел СН или пустое место для нового узла",
+        "pick_lv": "Кликните узел НН или пустое место для нового узла",
+        "leaf": "Кликните место значка у выделенного узла",
+        "leaf0": "Кликните узел подключения",
+    }
+
+    def start_tool(self, tool: str) -> str:
+        """Включить инструмент. Выделенный узел становится узлом начала. Возвращает подсказку."""
+        self.cancel_tool()
+        self.tool = tool
+        sel = self.selected_key()
+        if tool in BRANCH_TOOLS and sel.startswith("bus:"):
+            self._picks = [int(sel[4:])]
+        return self.hint()
+
+    def hint(self) -> str:
+        t = self.tool
+        if t == "bus":
+            return "Укажите второй край узла" if self._bus_start is not None else self.HINTS["bus"]
+        if t in BRANCH_TOOLS:
+            if not self._picks:
+                return self.HINTS["pick0"]
+            if t in STAR_TOOLS:
+                return self.HINTS["pick_mv" if len(self._picks) == 1 else "pick_lv"]
+            return self.HINTS["pick"]
+        if t in LEAF_TOOLS:
+            return self.HINTS["leaf" if self.selected_key().startswith("bus:") else "leaf0"]
+        return ""
+
+    def _finish(self, key: str, text: str) -> None:
+        """Элемент поставлен: возврат в режим выбора, новый элемент выделен."""
+        self.cancel_tool()
+        if key:
+            self.select_key(key)
+        self.tool_finished.emit()
+        self.message.emit(text)
+
+    def _end_bus(self, p: QPointF, u: float, like) -> int:
+        """Новый узел конца на пустом месте: шина в 6 клеток серединой в точке клика, ориентация как у начала."""
+        vert = bool(like and like.vertical())
+        x, y = snap(p.x()), snap(p.y())
+        bus = Bus(_next_id(self.net.buses), u_nom=u)
+        self.net.buses.append(bus)
+        self.net.layout[f"bus:{bus.id}"] = {"x": x / GRID - (0 if vert else 3), "y": y / GRID - (3 if vert else 0),
+                                            "size": 6, "vert": vert}
+        self.rebuild()
+        return bus.id
+
+    def _pick_bus(self, p: QPointF) -> None:
+        kind, symbol, need = BRANCH_TOOLS[self.tool]
+        target = self._bus_at(p)
+        if not self._picks:
+            if target is None:
+                self.message.emit("Сначала кликните узел начала: ветвь начинается от существующего узла")
+                return
+            self._picks = [target.obj.id]
+            self.select_key(target.key)
+            self.message.emit(self.hint())
+            return
+        if target is not None and target.obj.id in self._picks:
+            self.message.emit("Этот узел уже указан")
+            return
+        first = self.items_by_key.get(f"bus:{self._picks[0]}")
+        if target is None:  # узел конца рисуется на месте клика
+            u = self.net.bus(self._picks[0]).u_nom
+            if kind == "trafo":
+                if self.tool not in STAR_TOOLS:
+                    u = self.bus_u_below(u)
+                elif self.tool == "split":  # обе НН одного напряжения
+                    u = self.net.bus(self._picks[1]).u_nom if len(self._picks) == 2 else self.bus_u_below(u)
+                elif len(self._picks) == 1:  # СН
+                    u = MID_U.get(round(u), self.bus_u_below(u))
+                else:  # НН
+                    u = 10.0 if u >= 35 else 0.4
+            if not self._snapshot_taken:
+                self.push_undo()
+                self._snapshot_taken = True
+            bid = self._end_bus(p, u, first)
+        else:
+            bid = target.obj.id
+        self._picks.append(bid)
+        if len(self._picks) < need:
+            self._update_link_ghost(p)
+            self.message.emit(self.hint())
+            return
+        picks = self._picks
+        # снимок уже сделан до нового узла: одна отмена убирает и узел, и ветвь
+        self._no_snapshot = self._snapshot_taken
+        try:
+            if self.tool in STAR_TOOLS:
+                star = self.add_trafo3(*picks, symbol=self.tool)
+                key, text = f"bus:{star.id}", "Трансформатор добавлен"
+            else:
+                br = self.add_branch(picks[0], picks[1], kind, symbol)
+                key, text = f"branch:{br.id}", "Ветвь добавлена"
+        finally:
+            self._no_snapshot = False
+        self._finish(key, text)
+
+    def _place_leaf(self, p: QPointF) -> None:
+        sel = self.selected_key()
+        target = self._bus_at(p)
+        if sel.startswith("bus:") and (target is None or target.key == sel):
+            bus_id = int(sel[4:])
+        elif target is not None:
+            bus_id = target.obj.id
+        else:
+            self.message.emit(self.HINTS["leaf0"])
+            return
+        o = self.add_leaf(self.tool, bus_id, p)
+        self._finish(f"{'gen' if self.tool == 'gen' else 'load'}:{o.id}", "Объект добавлен")
+
     def mousePressEvent(self, e):
+        if e.button() == Qt.LeftButton and self.tool == "select" and self.edit_mode:
+            self._press_layout = copy.deepcopy(self.net.layout)
         if e.button() != Qt.LeftButton or self.tool == "select" or not self.edit_mode:
             return super().mousePressEvent(e)
+        e.accept()  # иначе вид после возврата в выбор начнёт рамку и снимет выделение нового элемента
         p = e.scenePos()
         if self.tool == "bus":
             if self._bus_start is None:
                 self._bus_start = QPointF(snap(p.x()), snap(p.y()))
                 self._ghost = self.addLine(p.x(), p.y(), p.x(), p.y(), QPen(theme.color("gray"), 4, Qt.DashLine))
-                self.message.emit("Укажите второй край узла")
+                self.message.emit(self.hint())
             else:
                 start, self._bus_start = self._bus_start, None
-                self.add_bus(start, p)
-                self.message.emit("Узел добавлен")
+                bus = self.add_bus(start, p)
+                self._finish(f"bus:{bus.id}", "Узел добавлен")
             return
-        sel = self.selected_key()
-        if not sel.startswith("bus:"):
-            self.message.emit("Сначала выделите узел подключения")
-            return super().mousePressEvent(e)
-        from_bus = int(sel[4:])
-        if self.tool in ("line", "trafo", "switch"):
-            target = self._bus_at(p)
-            if target is None or target.obj.id == from_bus:
-                self.message.emit("Укажите узел конца ветви")
-                return
-            self.add_branch(from_bus, target.obj.id, self.tool)
-            self.tool = "select"
-            self.message.emit("Ветвь добавлена")
-        elif self.tool in ("gen", "load"):
-            self.add_leaf(self.tool, from_bus, p)
-            self.tool = "select"
-            self.message.emit("Объект добавлен")
+        if self.tool in BRANCH_TOOLS:
+            self._pick_bus(p)
+        elif self.tool in LEAF_TOOLS:
+            self._place_leaf(p)
+
+    def mouseReleaseEvent(self, e):
+        super().mouseReleaseEvent(e)
+        old, self._press_layout = self._press_layout, None
+        if old is not None and old != self.net.layout:  # перенос мышью: снимок с прежним положением
+            snap_net = copy.deepcopy(self.net)
+            snap_net.layout = old
+            self.history.push(snap_net)
+            self.network_changed.emit()
+
+    def _update_link_ghost(self, p: QPointF) -> None:
+        if not self._picks:
+            return
+        it = self.items_by_key.get(f"bus:{self._picks[-1]}")
+        if it is None:
+            return
+        a = it.attach(p)
+        if self._link_ghost is None:
+            self._link_ghost = self.addLine(QLineF(a, p), QPen(theme.color("gray"), 1.5, Qt.DashLine))
+            self._link_ghost.setZValue(10)
+        else:
+            self._link_ghost.setLine(QLineF(a, p))
 
     def mouseMoveEvent(self, e):
         if self._bus_start is not None and self._ghost is not None:
@@ -291,18 +607,29 @@ class SchemaScene(QGraphicsScene):
                 self._ghost.setLine(s.x(), s.y(), snap(p.x()), s.y())
             else:
                 self._ghost.setLine(s.x(), s.y(), s.x(), snap(p.y()))
+        if self.tool in BRANCH_TOOLS and self._picks:
+            self._update_link_ghost(e.scenePos())
         super().mouseMoveEvent(e)
 
     def mouseDoubleClickEvent(self, e):
+        if self.tool != "select":
+            return
         for it in self.items(e.scenePos()):
             if hasattr(it, "key"):
                 self.properties_requested.emit(it.key)
                 return
         super().mouseDoubleClickEvent(e)
 
-    def cancel_tool(self) -> None:
+    def cancel_tool(self) -> bool:
+        """Сбросить инструмент в выбор. Возвращает True, если был не выбор."""
+        was = self.tool != "select" or self._bus_start is not None
         self.tool = "select"
         self._bus_start = None
-        if self._ghost is not None:
-            self.removeItem(self._ghost)
-            self._ghost = None
+        self._picks = []
+        self._snapshot_taken = False
+        for name in ("_ghost", "_link_ghost"):
+            g = getattr(self, name, None)
+            if g is not None and g.scene() is self:
+                self.removeItem(g)
+            setattr(self, name, None)
+        return was

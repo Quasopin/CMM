@@ -198,6 +198,7 @@ def end_breaker(painter, at: QPointF, toward: QPointF, c, off: bool) -> None:
 BRANCH_SYMBOLS = {
     "trafo": trafo2, "trafo2": trafo2, "auto": autotrafo, "trafo3": trafo3, "split": trafo_split,
     "reactor": reactor, "switch": breaker, "none": resistor, "shunt": resistor, "load": resistor, "emf": emf,
+    "wire": None,  # ветвь звезды трёхобмоточного трансформатора: значок рисует узел-звезда
 }
 
 

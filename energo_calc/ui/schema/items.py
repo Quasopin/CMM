@@ -160,6 +160,32 @@ class BusItem(SchemaItem):
     def is_dot(self) -> bool:
         return self.length() == 0
 
+    def star(self) -> str:
+        """Узел-звезда трёхобмоточного трансформатора: вид значка trafo3, split, auto или пусто."""
+        return str(self.obj.extra.get("star") or "") if self.is_dot() else ""
+
+    def star_geometry(self) -> tuple[float, QColor, QColor]:
+        """Угол значка от шины ВН к звезде и цвета обмоток ВН и самой низкой стороны."""
+        sch, ang = self.sch, 90.0
+        c1 = c2 = self.color(self.obj.u_nom)
+        if sch is None:
+            return ang, c1, c2
+        ends = []
+        for br in sch.net.branches:
+            if self.obj.id in (br.from_bus, br.to_bus):
+                other = br.from_bus if br.to_bus == self.obj.id else br.to_bus
+                if (it := sch.items_by_key.get(f"bus:{other}")) is not None:
+                    ends.append((br, it))
+        hv = next((it for br, it in ends if br.to_bus == self.obj.id), None)
+        if hv is not None:
+            a = hv.attach(self.scenePos())
+            if QLineF(a, self.scenePos()).length() > 0.5:
+                ang = -QLineF(a, self.scenePos()).angle()
+        low = min((it for _, it in ends), key=lambda it: it.obj.u_nom, default=None)
+        if low is not None:
+            c2 = self.color(low.obj.u_nom)
+        return ang, c1, c2
+
     def label_box(self) -> QRectF:
         if self.is_dot():
             return QRectF(-5, -5, 10, 10)
@@ -167,11 +193,15 @@ class BusItem(SchemaItem):
 
     def boundingRect(self) -> QRectF:
         e = self.end_local()
+        if self.star():
+            return QRectF(-40, -40, 130, 80)
         return QRectF(QPointF(0, 0), e).normalized().adjusted(-8, -34, 90, 34)
 
     def shape(self) -> QPainterPath:
         p = QPainterPath()
-        if self.is_dot():
+        if self.star():
+            p.addEllipse(QPointF(0, 0), 20, 20)
+        elif self.is_dot():
             p.addEllipse(QPointF(0, 0), 7, 7)
         else:
             p.addRect(QRectF(QPointF(0, 0), self.end_local()).normalized().adjusted(-4, -4, 4, 4))
@@ -201,7 +231,7 @@ class BusItem(SchemaItem):
 
     def result_lines(self) -> list[str]:
         sch = self.sch
-        if not (sch and sch.show_results and self.on("results") and sch.result):
+        if not (sch and sch.show_results and self.on("results") and sch.result) or self.star():
             return []
         st = sch.result.buses.get(self.obj.id)
         if st is None:
@@ -212,7 +242,12 @@ class BusItem(SchemaItem):
         c = self.color(self.obj.u_nom)
         painter.setFont(FONT)
         if self.on("geometry"):
-            if self.is_dot():
+            if self.star():
+                ang, c1, c2 = self.star_geometry()
+                if self.isSelected():
+                    c1 = c2 = c
+                symbols.draw_branch_symbol(painter, self.star(), QPointF(0, 0), ang, c1, c2)
+            elif self.is_dot():
                 painter.setPen(QPen(c, 2))
                 painter.setBrush(QBrush(c))
                 painter.drawEllipse(QPointF(0, 0), 4, 4)
@@ -245,6 +280,7 @@ class BranchItem(SchemaItem):
         pts = orthogonal([a.attach(first), *bends, b.attach(last)], not a.vertical(), not b.vertical())
         self._pts = pts
         self._u = (a.obj.u_nom, b.obj.u_nom)
+        self._star_end = (bool(a.star()), bool(b.star()))  # у звезды трансформатора выключателя нет
         path = QPainterPath(pts[0])
         for p in pts[1:]:
             path.lineTo(p)
@@ -323,7 +359,9 @@ class BranchItem(SchemaItem):
             # выключатели присоединения у обеих шин: пустой включён, залитый отключён
             ex = self.obj.extra
             ends = ((self._pts[0], self._pts[1], "off_from", c1), (self._pts[-1], self._pts[-2], "off_to", c2))
-            for p, q, side, col in ends:
+            for (p, q, side, col), star in zip(ends, getattr(self, "_star_end", (False, False))):
+                if star:
+                    continue
                 off = bool(ex.get(side)) or (not on and not ex.get("off_from") and not ex.get("off_to"))
                 symbols.end_breaker(painter, p, q, col, off)
         self.paint_note(painter, m + QPointF(-16, -8))

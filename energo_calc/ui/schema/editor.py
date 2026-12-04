@@ -1,20 +1,55 @@
 """Окно «Схема»: панель инструментов, холст с масштабом и строка состояния."""
 
 from PySide6.QtCore import QEasingCurve, QEvent, QPointF, Qt, QTimer, QVariantAnimation, Signal
-from PySide6.QtGui import QAction, QActionGroup, QBrush, QGuiApplication, QKeySequence, QPainter, QPixmap
+from PySide6.QtGui import QAction, QActionGroup, QBrush, QCursor, QGuiApplication, QKeySequence, QPainter, QPixmap
 from PySide6.QtWidgets import (QGraphicsView, QHBoxLayout, QLabel, QMenu, QMessageBox, QToolBar, QVBoxLayout,
                                QWidget)
 
 from energo_calc.core import Network, PowerFlowResult
 
 from .. import theme
-from .connect_menu import ConnectMenu
+from .connect_menu import ITEMS as CONNECT_ITEMS, ConnectMenu
 from .labels import LabelDialog
 from .items import GRID, BranchItem, ortho_enabled, set_ortho
 from .props import PropertiesDialog
 from .scene import SchemaScene
 
 ZOOM_MIN, ZOOM_MAX = 0.05, 3.0
+
+# горячие клавиши окна схемы: клавиша → команда редактора. Буквы по месту клавиши, при русской раскладке тоже.
+HOTKEYS = {
+    "R": "rotate_cw", "Shift+R": "rotate_ccw", "H": "flip_h", "V": "flip_v",
+    "Del": "delete", "Ins": "connect", "Esc": "escape",
+    "Ctrl+Z": "undo", "Ctrl+Y": "redo", "Ctrl+Shift+Z": "redo",
+    "Ctrl+C": "copy", "Ctrl+V": "paste", "Ctrl+D": "duplicate", "Ctrl+A": "select_all", "Ctrl+E": "properties",
+    "Ctrl+R": "frame", "Ctrl+=": "zoom_in", "Ctrl++": "zoom_in", "Ctrl+-": "zoom_out", "Alt+Z": "fit",
+    "Ctrl+Space": "add_bus",
+}
+# подписи клавиш для меню
+KEY_HINT = {cmd: key for key, cmd in reversed(list(HOTKEYS.items()))}
+_clipboard: dict = {}  # общий буфер фрагмента для всех окон схемы
+
+
+def key_name(e) -> str:
+    """Клавиша события как в HOTKEYS: модификаторы и латинская буква по месту клавиши."""
+    k = e.key()
+    vk = e.nativeVirtualKey()
+    names = {Qt.Key_Delete: "Del", Qt.Key_Insert: "Ins", Qt.Key_Escape: "Esc", Qt.Key_Space: "Space",
+             Qt.Key_Plus: "+", Qt.Key_Equal: "=", Qt.Key_Minus: "-"}
+    if k in names:
+        base = names[k]
+    elif 65 <= vk <= 90:  # Windows: код клавиши латинской буквы независимо от раскладки
+        base = chr(vk)
+    elif Qt.Key_A <= k <= Qt.Key_Z:
+        base = chr(k)
+    else:
+        base = e.text().upper() if e.text().isprintable() else ""
+    m = e.modifiers()
+    mods = "".join(n + "+" for flag, n in ((Qt.ControlModifier, "Ctrl"), (Qt.AltModifier, "Alt"),
+                                          (Qt.ShiftModifier, "Shift")) if m & flag)
+    if base == "+" and mods.endswith("Shift+"):  # Ctrl+Shift+= на основной клавиатуре
+        mods = mods[:-6]
+    return mods + base if base else ""
 ZOOM_ANIM_MS = 120  # длительность плавного масштаба колесом, мс
 STATUS_HEIGHT = 18  # высота строки состояния под схемой, пикселей
 
@@ -84,6 +119,20 @@ class SchemaView(QGraphicsView):
         self.cursor_moved.emit(self.mapToScene(e.position().toPoint()))
         super().mouseMoveEvent(e)
 
+    def event(self, e):
+        # клавиши схемы важнее одноимённых пунктов главного меню, пока фокус на схеме
+        if e.type() == QEvent.ShortcutOverride and key_name(e) in HOTKEYS:
+            e.accept()
+            return True
+        return super().event(e)
+
+    def keyPressEvent(self, e):
+        ed = self.parent()
+        if isinstance(ed, SchemaEditor) and ed.run_command(HOTKEYS.get(key_name(e), "")):
+            e.accept()
+            return
+        super().keyPressEvent(e)
+
     def drawBackground(self, painter, rect):
         painter.fillRect(rect, theme.canvas())
         if self.zoom < 0.5:
@@ -152,6 +201,7 @@ class SchemaEditor(QWidget):
         self.scene.network_changed.connect(self._on_changed)
         self.scene.note_requested.connect(self.note_requested)
         self.scene.properties_requested.connect(self.edit_properties)
+        self.scene.tool_finished.connect(self._tool_finished)
         self.view.setContextMenuPolicy(Qt.CustomContextMenu)
         self.view.customContextMenuRequested.connect(self._context_menu)
         self._press = None
@@ -179,18 +229,15 @@ class SchemaEditor(QWidget):
         tb.addAction(self.act_results)
         self.tool_group = QActionGroup(self)
         self.tool_actions = {}
-        for tool, text, key in (("select", "Выбор", "Esc"), ("bus", "Узел", "Ctrl+Space"), ("line", "Линия", None),
-                                ("trafo", "Трансформатор", None), ("switch", "Выключатель", None), ("gen", "Генератор", None),
-                                ("load", "Нагрузка", None)):
+        for tool, text, key in (("select", "Выбор", None), *((t, n, None) for t, n, _k in CONNECT_ITEMS)):
             a = self._act(text, lambda _=False, t=tool: self.set_tool(t), key, True)
             self.tool_group.addAction(a)
             self.tool_actions[tool] = a  # на панели нет: элементы добавляются через окно «Подключить»
         self.tool_actions["select"].setChecked(True)
-        self._act("Подключить", lambda: self.open_connect(), "Ins")
         tb.addSeparator()
-        tb.addAction(self._act("Удалить", self.delete_selected, "Del"))
+        tb.addAction(self._act("Удалить", self.delete_selected, None, tip="Удалить выделенное  Del"))
         tb.addAction(self._act("Нанести все узлы", self.place_all))
-        tb.addAction(self._act("Показать всю схему", self.view.fit_all, "Alt+Z"))
+        tb.addAction(self._act("Показать всю схему", self.view.fit_all, None, tip="Показать всю схему  Alt+Z"))
         self.act_color = self._act("Цвет по Uном", self._toggle_color, None, True)
         self.act_color.setChecked(True)
         tb.addAction(self.act_color)
@@ -213,12 +260,14 @@ class SchemaEditor(QWidget):
         it = self.scene.items_by_key[key]
         dlg = LabelDialog(it, self)
         if dlg.exec():
+            self.scene.push_undo()
             dlg.apply()
             it.refresh_label()
             self.network_changed.emit()
 
     def set_label_hidden(self, key: str, hidden: bool) -> None:
         it = self.scene.items_by_key[key]
+        self.scene.push_undo()
         it.lay.setdefault("label", {})["hidden"] = hidden
         it.refresh_label()
         self.network_changed.emit()
@@ -245,6 +294,7 @@ class SchemaEditor(QWidget):
     def open_connect(self, global_pos=None, bus_key: str = "") -> None:
         """Окно «Подключить»: выбор элемента для добавления от выделенного узла."""
         bus_key = bus_key or (self.scene.selected_key() if self.scene.selected_key().startswith("bus:") else "")
+        self.scene.cancel_tool()
         if not self.scene.edit_mode:
             self.lbl_msg.setText("Включите режим редактирования")
             return
@@ -261,32 +311,120 @@ class SchemaEditor(QWidget):
         dlg.exec()
 
     def eventFilter(self, obj, e):
-        """Клик по пустому месту схемы в режиме редактирования открывает «Подключить»."""
+        """Клик по пустому месту схемы без выделения открывает «Подключить»; при выделении клик его снимает.
+        Правая кнопка во время вставки элемента отменяет вставку."""
+        if obj is self.view.viewport() and e.type() == QEvent.MouseButtonPress and e.button() == Qt.RightButton \
+                and self.scene.tool != "select":
+            self.run_command("escape")
+            return True
         if obj is self.view.viewport() and e.type() in (QEvent.MouseButtonPress, QEvent.MouseButtonRelease) \
                 and e.button() == Qt.LeftButton:
             if e.type() == QEvent.MouseButtonPress:
-                sel = self.scene.selected_key()
-                self._press = (e.position(), sel if sel.startswith("bus:") else "", self.scene.tool)
+                self._press = (e.position(), bool(self.scene.selectedItems()), self.scene.tool, e.modifiers())
             elif self._press is not None:
-                start, bus_key, tool = self._press
+                start, had_sel, tool, mods = self._press
                 self._press = None
                 moved = (e.position() - start).manhattanLength() > 4
                 sp = self.view.mapToScene(e.position().toPoint())
-                empty = not any(hasattr(it, "key") for it in self.scene.items(sp))
-                if not moved and empty and self.scene.edit_mode and tool == "select":
+                empty = not any(hasattr(it, "key") or hasattr(it, "owner") for it in self.scene.items(sp))
+                if not moved and empty and not had_sel and not mods and self.scene.edit_mode and tool == "select":
                     gp = self.view.viewport().mapToGlobal(e.position().toPoint())
-                    QTimer.singleShot(0, lambda: self.open_connect(gp, bus_key))
+                    QTimer.singleShot(0, lambda: self.open_connect(gp))
         return super().eventFilter(obj, e)
 
     def set_tool(self, tool: str) -> None:
-        self.scene.cancel_tool()
-        self.scene.tool = tool
+        """Инструмент вставки: после постановки элемента редактор сам возвращается в выбор; Esc и правая кнопка отменяют."""
+        if tool != "select" and not self.scene.edit_mode:
+            self.lbl_msg.setText("Включите режим редактирования")
+            return
+        hint = self.scene.start_tool(tool)
         self.tool_actions[tool].setChecked(True)
-        hints = {"bus": "Кликните первый и второй край узла", "line": "Кликните узел конца ветви",
-                 "trafo": "Кликните узел конца трансформатора", "gen": "Кликните место генератора у выделенного узла",
-                 "load": "Кликните место нагрузки у выделенного узла"}
-        self.lbl_msg.setText(hints.get(tool, ""))
+        if tool != "select":
+            hint += ".  Esc или правая кнопка — отмена"
+        self.lbl_msg.setText(hint)
         self.view.setDragMode(QGraphicsView.RubberBandDrag if tool == "select" else QGraphicsView.NoDrag)
+        self.view.viewport().setCursor(Qt.ArrowCursor if tool == "select" else Qt.CrossCursor)
+        self.view.setFocus()
+
+    def _tool_finished(self) -> None:
+        self.tool_actions["select"].setChecked(True)
+        self.view.setDragMode(QGraphicsView.RubberBandDrag)
+        self.view.viewport().setCursor(Qt.ArrowCursor)
+
+    # команды клавиш и меню
+    def run_command(self, cmd: str) -> bool:
+        """Выполнить команду из HOTKEYS. Возвращает False, если такой команды нет."""
+        sc, edit = self.scene, self.scene.edit_mode
+        if not cmd:
+            return False
+        if cmd == "escape":
+            if sc.cancel_tool():
+                self._tool_finished()
+                self.lbl_msg.setText("Вставка отменена")
+            else:
+                sc.clearSelection()
+                sc.refresh()
+            return True
+        if cmd in ("rotate_cw", "rotate_ccw", "flip_h", "flip_v"):
+            if edit and sc.transform_selection({"rotate_cw": "rot_cw", "rotate_ccw": "rot_ccw"}.get(cmd, cmd)):
+                self.lbl_msg.setText({"rotate_cw": "Повёрнуто по часовой", "rotate_ccw": "Повёрнуто против часовой",
+                                      "flip_h": "Отражено по горизонтали", "flip_v": "Отражено по вертикали"}[cmd])
+            elif edit:
+                self.lbl_msg.setText("Выделите узел, объект или группу")
+            return True
+        actions = {
+            "delete": self.delete_selected, "connect": lambda: self.open_connect(),
+            "undo": self.undo, "redo": self.redo, "copy": self.copy_selected, "paste": self.paste,
+            "duplicate": self.duplicate, "select_all": self.scene.select_all, "properties": self.edit_selected,
+            "frame": lambda: self.set_tool("select"), "zoom_in": lambda: self.view.set_zoom(self.view.zoom * 1.25),
+            "zoom_out": lambda: self.view.set_zoom(self.view.zoom / 1.25), "fit": self.view.fit_all,
+            "add_bus": lambda: self.set_tool("bus"),
+        }
+        fn = actions.get(cmd)
+        if fn is None:
+            return False
+        fn()
+        return True
+
+    def undo(self) -> None:
+        if not self.scene.edit_mode:
+            return
+        self.lbl_msg.setText("Отменено" if self.scene.undo() else "Нечего отменять")
+
+    def redo(self) -> None:
+        if not self.scene.edit_mode:
+            return
+        self.lbl_msg.setText("Повторено" if self.scene.redo() else "Нечего повторять")
+
+    def copy_selected(self) -> None:
+        frag = self.scene.copy_selection()
+        if frag is None:
+            self.lbl_msg.setText("Выделите узлы: копируются узлы, их объекты и ветви между ними")
+            return
+        _clipboard["frag"] = frag
+        self.lbl_msg.setText(f"Скопировано узлов: {len(frag['buses'])}, ветвей: {len(frag['branches'])}")
+
+    def paste(self) -> None:
+        if not self.scene.edit_mode or not _clipboard.get("frag"):
+            return
+        pos = self.view.mapFromGlobal(QCursor.pos())
+        at = self.view.mapToScene(pos) if self.view.viewport().rect().contains(pos) else None
+        keys = self.scene.paste(_clipboard["frag"], at)
+        self.lbl_msg.setText(f"Вставлено узлов: {len(keys)}")
+
+    def duplicate(self) -> None:
+        if not self.scene.edit_mode:
+            return
+        frag = self.scene.copy_selection()
+        if frag is None:
+            self.lbl_msg.setText("Выделите узлы для копии")
+            return
+        keys = self.scene.paste(frag)
+        self.lbl_msg.setText(f"Копия рядом, узлов: {len(keys)}")
+
+    def edit_selected(self) -> None:
+        if key := self.scene.selected_key():
+            self.edit_properties(key)
 
     # действия
     def _reload_notes(self) -> None:
@@ -338,11 +476,8 @@ class SchemaEditor(QWidget):
         ans = QMessageBox.question(self, "Удаление", f"Удалить из модели элементов: {len(keys)}? "
                                    "Связанные ветви и объекты узлов тоже удаляются.")
         if ans == QMessageBox.Yes:
-            for k in keys:
-                if any(k == f"{p}:{o.id}" for p, objs in (("bus", self.scene.net.buses),
-                       ("branch", self.scene.net.branches), ("gen", self.scene.net.generators),
-                       ("load", self.scene.net.loads)) for o in objs):
-                    self.scene.delete(k)
+            n = self.scene.delete_keys(keys)
+            self.lbl_msg.setText(f"Удалено элементов: {n}.  Ctrl+Z — вернуть")
 
     def edit_properties(self, key: str) -> None:
         it = self.scene.items_by_key.get(key)
@@ -353,12 +488,21 @@ class SchemaEditor(QWidget):
             for name, w in dlg.editors.items():
                 w.setEnabled(name == "in_service")
         if dlg.exec():
+            self.scene.push_undo()
             dlg.apply()
             self.scene.rebuild()
             self.scene.select_key(key)
             self.network_changed.emit()
 
+    def _menu_act(self, m: QMenu, text: str, fn, cmd: str = "") -> QAction:
+        """Пункт меню с подсказкой клавиши справа."""
+        key = KEY_HINT.get(cmd, cmd if cmd and not cmd.isidentifier() else "")
+        return m.addAction(f"{text}\t{key}" if key else text, fn)
+
     def _context_menu(self, pos) -> None:
+        if self.scene.tool != "select":  # правая кнопка во время вставки только отменяет её
+            self.run_command("escape")
+            return
         sp = self.view.mapToScene(pos)
         # правый клик по надписи относится к её элементу
         key = next((it.key if hasattr(it, "key") else it.owner.key for it in self.scene.items(sp)
@@ -367,8 +511,9 @@ class SchemaEditor(QWidget):
             self.scene.select_key(key)
         m = QMenu(self)
         edit = self.scene.edit_mode
+        a = self._menu_act
         if key:
-            m.addAction("Свойства", lambda: self.edit_properties(key))
+            a(m, "Свойства", lambda: self.edit_properties(key), "properties")
             m.addAction("Заметки", lambda: self.note_requested.emit(key))
             it = self.scene.items_by_key[key]
             m.addAction("Надпись...", lambda: self.edit_label(key))
@@ -377,25 +522,41 @@ class SchemaEditor(QWidget):
             obj = self.scene.items_by_key[key].obj
             if hasattr(obj, "in_service"):
                 m.addAction("Отключить" if obj.in_service else "Включить", lambda: self.scene.toggle(key))
-            if key.startswith("bus:") and edit:
-                m.addSeparator()
-                m.addAction("Подключить...", lambda: self.open_connect())
             if edit:
                 m.addSeparator()
+                if key.startswith("bus:"):
+                    a(m, "Подключить...", lambda: self.open_connect(), "connect")
+                a(m, "Повернуть по часовой", lambda: self.run_command("rotate_cw"), "rotate_cw")
+                a(m, "Повернуть против часовой", lambda: self.run_command("rotate_ccw"), "rotate_ccw")
+                a(m, "Отразить по горизонтали", lambda: self.run_command("flip_h"), "flip_h")
+                a(m, "Отразить по вертикали", lambda: self.run_command("flip_v"), "flip_v")
+                m.addSeparator()
+                a(m, "Копировать", self.copy_selected, "copy")
+                a(m, "Дублировать", self.duplicate, "duplicate")
                 if isinstance(self.scene.items_by_key[key], BranchItem):
                     m.addAction("Добавить излом", lambda: self._add_bend(key, sp))
                     m.addAction("Убрать изломы", lambda: self._clear_bends(key))
                 m.addAction("Убрать со схемы", lambda: self.scene.unplace(key))
-                m.addAction("Удалить", self.delete_selected)
+                a(m, "Удалить", self.delete_selected, "delete")
         elif edit:
-            m.addAction("Подключить...", lambda: self.open_connect(self.view.mapToGlobal(pos)))
+            a(m, "Подключить...", lambda: self.open_connect(self.view.mapToGlobal(pos)), "connect")
+            a(m, "Добавить узел", lambda: self.set_tool("bus"), "add_bus")
+            if _clipboard.get("frag"):
+                a(m, "Вставить", lambda: (self.scene.paste(_clipboard["frag"], sp)), "paste")
             m.addAction("Нанести все узлы", self.place_all)
+        if edit:
+            m.addSeparator()
+            a(m, "Отменить", self.undo, "undo").setEnabled(bool(self.scene.history.undo_stack))
+            a(m, "Повторить", self.redo, "redo").setEnabled(bool(self.scene.history.redo_stack))
         m.addSeparator()
-        m.addAction("Показать всю схему", self.view.fit_all)
+        a(m, "Выделить всё", self.scene.select_all, "select_all")
+        a(m, "Показать всю схему", self.view.fit_all, "fit")
+        m.addAction("Отмена вставки\tEsc, правая кнопка").setEnabled(False)
         m.exec(self.view.mapToGlobal(pos))
 
     def _add_bend(self, key: str, p: QPointF) -> None:
         it = self.scene.items_by_key[key]
+        self.scene.push_undo()
         pts = it.lay.setdefault("points", [])
         # вставка излома в ближайший сегмент
         best, idx = None, len(pts)
@@ -408,5 +569,6 @@ class SchemaEditor(QWidget):
         self.scene._changed(key)
 
     def _clear_bends(self, key: str) -> None:
+        self.scene.push_undo()
         self.scene.items_by_key[key].lay["points"] = []
         self.scene._changed(key)

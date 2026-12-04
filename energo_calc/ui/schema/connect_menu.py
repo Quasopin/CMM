@@ -1,7 +1,8 @@
 """Графическое меню «Подключить», как в EnergyCS: сетка значков, подсказка снизу, выбор кликом или клавишей.
 
-Открывается кликом по пустому месту схемы в режиме редактирования или из контекстного меню узла.
-Сейчас в сетке те элементы, которые умеет создавать схема; клавиши совпадают с раскладкой EnergyCS.
+Открывается кликом по пустому месту схемы в режиме редактирования, клавишей Ins или из контекстного меню.
+Значки стоят как клавиши клавиатуры, по справке EnergyCS рис. 73: ряд 1–6, ряд Q–Y, ряд A–H, ряд Z–V.
+Узел, которого в меню EnergyCS нет, на клавише 0.
 """
 
 from PySide6.QtCore import QPointF, QSize, Qt, Signal
@@ -11,15 +12,33 @@ from PySide6.QtWidgets import QDialog, QGridLayout, QHBoxLayout, QLabel, QToolBu
 from .. import theme
 from . import symbols
 
-# инструмент схемы, название, клавиша, ряд, столбец, нужен ли выделенный узел начала
+# инструмент схемы, название, клавиша; место в сетке по клавише из KEY_ROWS
 ITEMS = [
-    ("bus", "Узел", "0", 0, 0, False),
-    ("switch", "Выключатель", "2", 0, 1, True),
-    ("line", "Линия", "3", 0, 2, True),
-    ("trafo", "Трансформатор", "4", 0, 3, True),
-    ("gen", "Генератор", "D", 1, 0, True),
-    ("load", "Нагрузка", "V", 1, 1, True),
+    ("rx", "Ветвь R+jX, G+jB, Кт", "1"),
+    ("switch", "Выключатель", "2"),
+    ("line", "Линия", "3"),
+    ("trafo", "Трансформатор двухобмоточный", "4"),
+    ("split", "Трансформатор с расщеплённой обмоткой", "5"),
+    ("trafo3", "Трансформатор трёхобмоточный", "6"),
+    ("bus", "Узел", "0"),
+    ("auto", "Автотрансформатор", "W"),
+    ("reactor", "Реактор токоограничивающий", "R"),
+    ("shunt_reactor", "Реактор шунтирующий", "Y"),
+    ("gen", "Генератор", "D"),
+    ("sd", "Синхронный двигатель", "F"),
+    ("ad", "Асинхронный двигатель", "G"),
+    ("bsk", "Батарея конденсаторов", "Z"),
+    ("load", "Нагрузка", "V"),
 ]
+KEY_ROWS = ("1234560", "QWERTY", "ASDFGH", "ZXCV")
+LEAF = {"gen", "load", "sd", "ad", "shunt_reactor", "bsk"}
+BRANCH_ICON = {"trafo": "trafo2", "rx": "none"}
+
+
+def grid_pos(key: str) -> tuple[int, int]:
+    return next((r, row.index(key)) for r, row in enumerate(KEY_ROWS) if key in row)
+
+
 ICON = 40
 
 
@@ -34,14 +53,20 @@ def icon_for(tool: str) -> QIcon:
     if tool == "bus":
         p.setPen(QPen(c, 4, Qt.SolidLine, Qt.FlatCap))
         p.drawLine(QPointF(5, ICON / 2), QPointF(ICON - 5, ICON / 2))
-    elif tool in ("gen", "load"):
-        p.drawLine(QPointF(ICON / 2, 2), mid if tool == "gen" else QPointF(ICON / 2, ICON - 6))
-        p.translate(QPointF(ICON / 2, ICON / 2 + (2 if tool == "gen" else 12)))
+    elif tool in LEAF:
+        machine = tool in ("gen", "sd", "ad")
+        stop = ICON / 2 + (2 if machine else 12 if tool == "load" else -8)
+        p.drawLine(QPointF(ICON / 2, 2), QPointF(ICON / 2, stop))
+        p.translate(QPointF(ICON / 2, stop))
         symbols.draw_leaf_symbol(p, tool, 90.0, c)
     else:
         p.drawLine(QPointF(ICON / 2, 2), QPointF(ICON / 2, ICON - 2))
         if tool != "line":
-            symbols.draw_branch_symbol(p, "trafo2" if tool == "trafo" else tool, mid, 90.0, c, c)
+            if tool in ("split", "trafo3", "auto"):
+                p.translate(mid)
+                p.scale(0.62, 0.62)
+                p.translate(-mid)
+            symbols.draw_branch_symbol(p, BRANCH_ICON.get(tool, tool), mid, 90.0, c, c)
     p.end()
     return QIcon(pm)
 
@@ -51,7 +76,7 @@ class ConnectMenu(QDialog):
 
     chosen = Signal(str)
 
-    def __init__(self, has_bus: bool, parent=None):
+    def __init__(self, has_bus: bool = False, parent=None):
         super().__init__(parent, Qt.Tool)
         self.setWindowTitle("Подключить")
         self.setMinimumWidth(230)
@@ -59,19 +84,18 @@ class ConnectMenu(QDialog):
         grid = QGridLayout()
         grid.setSpacing(2)
         self.hint, self.key_hint = QLabel(), QLabel()
-        for tool, name, key, row, col, need_bus in ITEMS:
+        self.buttons: dict[str, QToolButton] = {}
+        for tool, name, key in ITEMS:
             b = QToolButton()
             b.setIcon(icon_for(tool))
             b.setIconSize(QSize(ICON, ICON))
             b.setAutoRaise(True)
-            ok = has_bus or not need_bus
-            b.setEnabled(ok)
-            b.setToolTip(name if ok else f"{name}: сначала выделите узел начала")
+            b.setToolTip(f"{name}  клавиша {key}")
             b.clicked.connect(lambda _=False, t=tool: self._pick(t))
-            b.enterEvent = lambda e, n=name, k=key, ok=ok: self._show_hint(n if ok else f"{n}: выделите узел", k)
-            grid.addWidget(b, row, col)
-            if ok:
-                self._keys[key] = tool
+            b.enterEvent = lambda e, n=name, k=key: self._show_hint(n, k)
+            grid.addWidget(b, *grid_pos(key))
+            self._keys[key] = tool
+            self.buttons[tool] = b
         bottom = QHBoxLayout()
         bottom.addWidget(self.hint)
         bottom.addStretch()
@@ -80,7 +104,8 @@ class ConnectMenu(QDialog):
         lay.setContentsMargins(4, 4, 4, 2)
         lay.addLayout(grid)
         lay.addLayout(bottom)
-        self._show_hint("Узел" if not has_bus else "Выберите элемент", "")
+        self._show_hint("Выберите элемент: ветвь от выделенного узла" if has_bus
+                        else "Выберите элемент, затем кликните узлы на схеме", "")
 
     def _show_hint(self, name: str, key: str) -> None:
         self.hint.setText(name)

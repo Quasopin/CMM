@@ -61,7 +61,27 @@ def register(app):
 
     app.register_window("scheme", "Схема", factory)
     app.set_handler("scheme.add_node", lambda: (ed := editor()) and ed.set_tool("bus"))
-    app.set_handler("scheme.add_branch", lambda: (ed := editor()) and ed.set_tool("line"))
+    app.set_handler("scheme.add_branch", lambda: (ed := editor()) and ed.open_connect())
+
+    # команды Правки для активного окна схемы; в другом окне прежний обработчик
+    def active_editor():
+        sub = app.area.activeSubWindow()
+        w = sub.widget() if sub else None
+        return w if isinstance(w, SchemaEditor) else None
+
+    for action_id, cmd in (("edit.undo", "undo"), ("edit.redo", "redo"), ("edit.delete", "delete"),
+                           ("edit.change", "properties"), ("edit.copy", "copy"), ("edit.paste", "paste"),
+                           ("edit.duplicate", "duplicate"), ("edit.select_all", "select_all"),
+                           ("edit.frame", "frame"), ("edit.refresh", "escape"), ("edit.rotate_cw", "rotate_cw"),
+                           ("edit.rotate_ccw", "rotate_ccw"), ("edit.flip_h", "flip_h"), ("edit.flip_v", "flip_v")):
+        prev = app._handlers.get(action_id)
+
+        def run(cmd=cmd, prev=prev):
+            if ed := active_editor():
+                ed.run_command(cmd)
+            elif prev:
+                prev()
+        app.set_handler(action_id, run)
     app.set_handler("scheme.show_all", lambda: (ed := editor()) and ed.view.fit_all())
     app.set_handler("scheme.edit_mode", lambda: toggle("act_edit", "scheme.edit_mode"))
     app.set_handler("scheme.results", lambda: toggle("act_results", "scheme.results"))
