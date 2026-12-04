@@ -2,108 +2,146 @@
  "format": "energo_calc",
  "version": 1,
  "network": {
-  "name": "Пример МУСТАНГ: расчёт УР и ПП",
+  "name": "Модель",
   "f_nom": 50.0,
   "s_base": 100.0,
   "buses": [
    {
     "id": 1,
-    "name": "Генератор",
+    "name": "Узел 1",
     "u_nom": 15.75,
     "kind": "PV",
     "u_set": 15.75,
     "angle_set": 0.0,
     "extra": {
-     "region": "Пример"
+     "region": "Район 1"
     }
    },
    {
     "id": 2,
-    "name": "Шины 220",
+    "name": "Узел 2",
     "u_nom": 220.0,
     "kind": "PQ",
     "u_set": null,
     "angle_set": 0.0,
     "extra": {
-     "region": "Пример"
+     "region": "Район 1"
     }
    },
    {
     "id": 3,
-    "name": "ПС1",
+    "name": "Узел 3",
     "u_nom": 220.0,
     "kind": "PQ",
     "u_set": null,
     "angle_set": 0.0,
     "extra": {
-     "region": "Пример"
+     "region": "Район 1"
     }
    },
    {
     "id": 4,
-    "name": "ПС2",
+    "name": "Узел 4",
     "u_nom": 220.0,
     "kind": "PQ",
     "u_set": null,
     "angle_set": 0.0,
     "extra": {
-     "region": "Пример"
+     "region": "Район 1"
     }
    },
    {
     "id": 5,
-    "name": "Отпайка Т2",
+    "name": "Узел 5",
     "u_nom": 15.75,
     "kind": "PQ",
     "u_set": null,
     "angle_set": 0.0,
     "extra": {
-     "region": "Пример"
+     "region": "Район 1"
     }
    },
    {
     "id": 6,
-    "name": "Соб. нужды 1",
+    "name": "Узел 6",
     "u_nom": 6.3,
     "kind": "PQ",
     "u_set": null,
     "angle_set": 0.0,
     "extra": {
-     "region": "Пример"
+     "region": "Район 1"
     }
    },
    {
     "id": 7,
-    "name": "Соб. нужды 2",
+    "name": "Узел 7",
     "u_nom": 6.3,
     "kind": "PQ",
     "u_set": null,
     "angle_set": 0.0,
     "extra": {
-     "region": "Пример"
+     "region": "Район 1"
     }
    },
    {
     "id": 8,
-    "name": "Нагрузка S3",
+    "name": "Узел 8",
     "u_nom": 10.5,
     "kind": "PQ",
     "u_set": null,
     "angle_set": 0.0,
     "extra": {
-     "region": "Пример"
+     "region": "Район 1"
     }
    },
    {
     "id": 9,
-    "name": "Система 500",
+    "name": "Узел 9",
     "u_nom": 500.0,
     "kind": "SLACK",
     "u_set": 500.0,
     "angle_set": 0.0,
     "extra": {
-     "region": "Пример"
+     "region": "Район 1"
     }
+   },
+   {
+    "id": 10,
+    "name": "",
+    "u_nom": 110.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {}
+   },
+   {
+    "id": 11,
+    "name": "",
+    "u_nom": 110.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {}
+   },
+   {
+    "id": 12,
+    "name": "Узел 12",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "star": "split"
+    }
+   },
+   {
+    "id": 13,
+    "name": "Узел 13",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {}
    }
   ],
   "branches": [
@@ -120,7 +158,7 @@
     "in_service": true,
     "catalog_ref": null,
     "extra": {
-     "label": "Т1 ТДЦ-250000/220"
+     "label": "Л1"
     }
    },
    {
@@ -136,7 +174,7 @@
     "in_service": true,
     "catalog_ref": null,
     "extra": {
-     "label": "Т2 ВН ТРДНС-25000/35"
+     "label": "Л2"
     }
    },
    {
@@ -152,7 +190,7 @@
     "in_service": true,
     "catalog_ref": null,
     "extra": {
-     "label": "Т2 НН1"
+     "label": "Л3"
     }
    },
    {
@@ -168,7 +206,7 @@
     "in_service": true,
     "catalog_ref": null,
     "extra": {
-     "label": "Т2 НН2"
+     "label": "Л4"
     }
    },
    {
@@ -184,7 +222,7 @@
     "in_service": true,
     "catalog_ref": null,
     "extra": {
-     "label": "Л1 цепь 1 АС-500 50 км"
+     "label": "Л5"
     }
    },
    {
@@ -200,7 +238,7 @@
     "in_service": true,
     "catalog_ref": null,
     "extra": {
-     "label": "Л1 цепь 2"
+     "label": "Л6"
     }
    },
    {
@@ -216,7 +254,7 @@
     "in_service": true,
     "catalog_ref": null,
     "extra": {
-     "label": "Л2 цепь 1 АС-500 90 км"
+     "label": "Л7"
     }
    },
    {
@@ -232,7 +270,7 @@
     "in_service": true,
     "catalog_ref": null,
     "extra": {
-     "label": "Л2 цепь 2"
+     "label": "Л8"
     }
    },
    {
@@ -248,7 +286,7 @@
     "in_service": true,
     "catalog_ref": null,
     "extra": {
-     "label": "Т3 ТДЦ-250000/220"
+     "label": "Л9"
     }
    },
    {
@@ -264,7 +302,74 @@
     "in_service": true,
     "catalog_ref": null,
     "extra": {
-     "label": "Т4 АТДЦН-500000/500/220"
+     "label": "Л10"
+    }
+   },
+   {
+    "id": 11,
+    "from_bus": 2,
+    "to_bus": 12,
+    "r": 1.0,
+    "x": 40.0,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "symbol": "wire",
+     "trafo3": "split"
+    }
+   },
+   {
+    "id": 12,
+    "from_bus": 12,
+    "to_bus": 10,
+    "r": 0.025,
+    "x": 1.0,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 2.0,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "symbol": "wire",
+     "trafo3": "split"
+    }
+   },
+   {
+    "id": 13,
+    "from_bus": 12,
+    "to_bus": 11,
+    "r": 0.625,
+    "x": 25.0,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 2.0,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "symbol": "wire",
+     "trafo3": "split"
+    }
+   },
+   {
+    "id": 14,
+    "from_bus": 4,
+    "to_bus": 13,
+    "r": 0.0,
+    "x": 822.8000000000002,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "reactor",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "object": "reactor"
     }
    }
   ],
@@ -287,7 +392,7 @@
       "efd_max": 2.0,
       "efd_min": -1.6
      },
-     "label": "Г ТГВ-200-2У3",
+     "label": "Л1",
      "xd": 1.84,
      "xd2": 0.19,
      "xq": 1.8,
@@ -306,7 +411,7 @@
     "q": 5.0,
     "model": "const_pq",
     "extra": {
-     "label": "S1",
+     "label": "Л1",
      "object": "load"
     },
     "in_service": true
@@ -318,7 +423,7 @@
     "q": 5.0,
     "model": "const_pq",
     "extra": {
-     "label": "S2",
+     "label": "Л2",
      "object": "load"
     },
     "in_service": true
@@ -330,7 +435,7 @@
     "q": 75.0,
     "model": "const_pq",
     "extra": {
-     "label": "S3",
+     "label": "Л3",
      "object": "load"
     },
     "in_service": true
@@ -344,63 +449,105 @@
       "x_r": 10.0
      }
     }
+   },
+   "feeders": {
+    "1": {
+     "name": "Ф1",
+     "color": "red",
+     "p": 10.0,
+     "q": 5.0,
+     "u": 220.0
+    }
+   },
+   "scheme_texts": [
+    {
+     "x": 1.0,
+     "y": 1.0,
+     "text": "Заметка",
+     "layer": "Основной",
+     "size": 12
+    }
+   ],
+   "tracing": {
+    "on": false
+   },
+   "areas": [
+    {
+     "num": 1,
+     "name": "Пример",
+     "parent": "",
+     "comment": "",
+     "nodes": 0,
+     "p_load": 0
+    },
+    {
+     "num": 2,
+     "name": "Район 1",
+     "parent": "",
+     "comment": "",
+     "nodes": 9,
+     "p_load": 136.0
+    }
+   ],
+   "periods": [],
+   "trends": [],
+   "losses": {
+    "period_days": 365,
+    "method": "curves",
+    "t_max": 5000.0,
+    "curves": {},
+    "feeders": {},
+    "weather_hours": {
+     "good": 8760.0,
+     "snow": 0.0,
+     "wet": 0.0,
+     "frost": 0.0
+    },
+    "leak": {},
+    "own_needs": {},
+    "meter": {
+     "tt": 0.5,
+     "tn": 0.5,
+     "line": 0.25,
+     "meter": 1.0
+    }
+   },
+   "line_sections": [],
+   "feeder_settings": {},
+   "feeder_daily": {
+    "1": [
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527,
+     0.02664090911455527
+    ]
+   },
+   "measurements": {
+    "date": "2026-12-04",
+    "items": []
    }
   },
   "layout": {
-   "bus:2": {
-    "x": 0,
-    "y": 0,
-    "size": 12,
-    "vert": false
-   },
-   "bus:3": {
-    "x": 22,
-    "y": 0,
-    "size": 12,
-    "vert": false
-   },
-   "bus:4": {
-    "x": 44,
-    "y": 0,
-    "size": 12,
-    "vert": false
-   },
-   "bus:1": {
-    "x": 0,
-    "y": 26,
-    "size": 12,
-    "vert": false
-   },
-   "bus:8": {
-    "x": 22,
-    "y": 26,
-    "size": 12,
-    "vert": false
-   },
-   "bus:9": {
-    "x": 44,
-    "y": 26,
-    "size": 12,
-    "vert": false
-   },
-   "bus:5": {
-    "x": 6,
-    "y": 40,
-    "size": 10,
-    "vert": false
-   },
-   "bus:6": {
-    "x": 2,
-    "y": 58,
-    "size": 8,
-    "vert": false
-   },
-   "bus:7": {
-    "x": 12,
-    "y": 58,
-    "size": 8,
-    "vert": false
-   },
    "branch:1": {
     "points": [
      [
@@ -434,40 +581,58 @@
     ]
    },
    "branch:5": {
-    "points": []
+    "points": [
+     [
+      7.0,
+      6.0
+     ],
+     [
+      27.0,
+      6.0
+     ]
+    ]
    },
    "branch:6": {
     "points": [
      [
-      12,
-      2
+      10.0,
+      4.0
      ],
      [
-      22,
-      2
+      24.0,
+      4.0
      ]
     ]
    },
    "branch:7": {
-    "points": []
+    "points": [
+     [
+      34.0,
+      3.0
+     ],
+     [
+      44.0,
+      3.0
+     ]
+    ]
    },
    "branch:8": {
     "points": [
      [
-      34,
-      2
+      32.0,
+      5.0
      ],
      [
-      44,
-      2
+      48.0,
+      5.0
      ]
     ]
    },
    "branch:9": {
     "points": [
      [
-      26,
-      13
+      30.0,
+      13.0
      ]
     ]
    },
@@ -495,9 +660,125 @@
     "dy": 5
    },
    "load:3": {
-    "ax": 4,
-    "dx": 0,
-    "dy": 5
+    "ax": 4.0,
+    "dx": 0.0,
+    "dy": 4.0
+   },
+   "branch:11": {
+    "points": []
+   },
+   "branch:12": {
+    "points": [
+     [
+      15.0,
+      -6.0
+     ]
+    ]
+   },
+   "branch:13": {
+    "points": [
+     [
+      10.0,
+      -6.0
+     ],
+     [
+      10.0,
+      -9.0
+     ],
+     [
+      17.0,
+      -9.0
+     ]
+    ]
+   },
+   "branch:14": {
+    "points": []
+   },
+   "bus:1": {
+    "x": 1.0,
+    "y": 14.0,
+    "size": 12,
+    "vert": false
+   },
+   "bus:2": {
+    "x": 0,
+    "y": 0,
+    "size": 12,
+    "vert": false,
+    "label": {
+     "pos": "custom",
+     "dx": -31.9,
+     "dy": -26.0
+    }
+   },
+   "bus:3": {
+    "x": 22.0,
+    "y": 0.0,
+    "size": 12,
+    "vert": false
+   },
+   "bus:4": {
+    "x": 44.0,
+    "y": 0.0,
+    "size": 12,
+    "vert": false
+   },
+   "bus:5": {
+    "x": 7.0,
+    "y": 28.0,
+    "size": 10,
+    "vert": false
+   },
+   "bus:6": {
+    "x": 3.0,
+    "y": 46.0,
+    "size": 8,
+    "vert": false
+   },
+   "bus:7": {
+    "x": 13.0,
+    "y": 46.0,
+    "size": 8,
+    "vert": false
+   },
+   "bus:8": {
+    "x": 23.0,
+    "y": 14.0,
+    "size": 12,
+    "vert": false
+   },
+   "bus:9": {
+    "x": 45.0,
+    "y": 14.0,
+    "size": 12,
+    "vert": false
+   },
+   "bus:10": {
+    "x": 16.0,
+    "y": -16.0,
+    "size": 6,
+    "vert": false
+   },
+   "bus:11": {
+    "x": 2.0,
+    "y": -15.0,
+    "size": 6,
+    "vert": false
+   },
+   "bus:12": {
+    "x": 12.0,
+    "y": -6.0,
+    "size": 0,
+    "vert": false,
+    "label": {
+     "hidden": true
+    }
+   },
+   "bus:13": {
+    "x": 56.0,
+    "y": 11.0,
+    "size": 6,
+    "vert": false
    }
   }
  }

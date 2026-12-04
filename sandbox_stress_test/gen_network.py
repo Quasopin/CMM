@@ -10,6 +10,7 @@
 """
 
 import math
+import os
 import random
 import sys
 from pathlib import Path
@@ -21,6 +22,8 @@ from energo_calc.db import Database, line_rxb  # noqa: E402
 
 U_NOM = 110.0
 WIRE = "АС-240/32"
+# доля нагрузки, которую покрывают PV-генераторы; остальное и потери идут через балансирующий узел
+GEN_SHARE = float(os.environ.get("STRESS_GEN_SHARE", "0.9"))
 
 
 def line_params() -> dict:
@@ -68,7 +71,7 @@ def make_network(n: int, seed: int = 1, radial: bool = False) -> Network:
     for i in pv:
         b = net.buses[i]
         b.kind, b.u_set = "PV", 114.0
-        net.generators.append(Generator(id=len(net.generators) + 1, bus=b.id, p=0.9 * load_total / max(len(pv), 1),
+        net.generators.append(Generator(id=len(net.generators) + 1, bus=b.id, p=GEN_SHARE * load_total / max(len(pv), 1),
                                         q_min=-60.0, q_max=60.0, s_nom=125.0))
     return net
 
