@@ -8,7 +8,7 @@ REFERENCE — ответы пособия, рис. 11, 12 и 13 раздела 2
 
 from ..core.model import Branch, Bus, Generator, Load, Network
 
-# узел: имя, Uном, вид, Uзад, x, y на схеме
+# узел: имя, Uном, вид, Uзад, x, y прежней раскладки; схема по _BUS_XY
 _BUSES = {
     1: ("Генератор", 15.75, "PV", 15.75, 0, 0), 2: ("Шины 220", 220.0, "PQ", None, 200, 0),
     3: ("ПС1", 220.0, "PQ", None, 450, 0), 4: ("ПС2", 220.0, "PQ", None, 700, 0),
@@ -53,13 +53,31 @@ REFERENCE = {
 GEN = {"s_nom": 200 / 0.85, "tj": 7.4, "xd1": 0.29, "xd": 1.84, "xd2": 0.19, "xq": 1.80, "td01": 6.85}
 
 
+# схема по образцу рис. 1: шины горизонтально, трансформаторы и отпайки вертикально и без изломов, единицы сетки
+_BUS_XY = {2: (0, 0, 12), 3: (22, 0, 12), 4: (44, 0, 12), 1: (0, 26, 12), 8: (22, 26, 12), 9: (44, 26, 12),
+           5: (6, 40, 10), 6: (2, 58, 8), 7: (12, 58, 8)}
+# изломы ветвей: одна точка на вертикали — прямая ветвь; вторые цепи ВЛ обходят первые ниже шин
+_BRANCH_PTS = {1: [(4, 13)], 2: [(9, 33)], 3: [(8, 49)], 4: [(14, 49)], 6: [(11, 4), (23, 4)], 8: [(33, 4), (45, 4)],
+               9: [(26, 13)], 10: [(50, 13)]}
+
+
+def _layout(net: Network) -> None:
+    for bid, (x, y, size) in _BUS_XY.items():
+        net.layout[f"bus:{bid}"] = {"x": x, "y": y, "size": size, "vert": False}
+    for br in net.branches:
+        net.layout[f"branch:{br.id}"] = {"points": [list(p) for p in _BRANCH_PTS.get(br.id, [])]}
+    net.layout["gen:1"] = {"ax": 4, "dx": 0, "dy": 5}
+    for lid, ax in ((1, 2), (2, 2), (3, 4)):
+        net.layout[f"load:{lid}"] = {"ax": ax, "dx": 0, "dy": 5}
+
+
 def build() -> Network:
     net = Network(name="Пример МУСТАНГ: расчёт УР и ПП")
     for bid, (name, u, kind, us, x, y) in _BUSES.items():
         net.buses.append(Bus(bid, name, u, kind, us, extra={"region": "Пример"}))
-        net.layout[f"bus:{bid}"] = {"x": x / 10, "y": y / 10, "size": 6, "vert": False}
     for i, (f, t, r, x, b, k, kind, label) in enumerate(_BRANCHES, 1):
         net.branches.append(Branch(i, f, t, r, x, b, 0.0, k, kind, extra={"label": label}))
+    _layout(net)
     g = GEN
     # полная модель машины с АРВ: таблицы РВ и возбудителя пособия, рис. 3 г, д: Ku 50, Te 0,044 с, потолки 2 и −1,6
     net.generators.append(Generator(1, 1, 190.0, q_min=-12.0, q_max=124.0, s_nom=g["s_nom"], xd1=g["xd1"],

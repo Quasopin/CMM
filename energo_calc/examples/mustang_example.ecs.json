@@ -347,59 +347,157 @@
    }
   },
   "layout": {
-   "bus:1": {
-    "x": 0.0,
-    "y": 0.0,
-    "size": 6,
-    "vert": false
-   },
    "bus:2": {
-    "x": 20.0,
-    "y": 0.0,
-    "size": 6,
+    "x": 0,
+    "y": 0,
+    "size": 12,
     "vert": false
    },
    "bus:3": {
-    "x": 45.0,
-    "y": 0.0,
-    "size": 6,
+    "x": 22,
+    "y": 0,
+    "size": 12,
     "vert": false
    },
    "bus:4": {
-    "x": 70.0,
-    "y": 0.0,
-    "size": 6,
+    "x": 44,
+    "y": 0,
+    "size": 12,
     "vert": false
    },
-   "bus:5": {
-    "x": 0.0,
-    "y": 15.0,
-    "size": 6,
-    "vert": false
-   },
-   "bus:6": {
-    "x": -8.0,
-    "y": 28.0,
-    "size": 6,
-    "vert": false
-   },
-   "bus:7": {
-    "x": 8.0,
-    "y": 28.0,
-    "size": 6,
+   "bus:1": {
+    "x": 0,
+    "y": 26,
+    "size": 12,
     "vert": false
    },
    "bus:8": {
-    "x": 45.0,
-    "y": 20.0,
-    "size": 6,
+    "x": 22,
+    "y": 26,
+    "size": 12,
     "vert": false
    },
    "bus:9": {
-    "x": 90.0,
-    "y": 0.0,
-    "size": 6,
+    "x": 44,
+    "y": 26,
+    "size": 12,
     "vert": false
+   },
+   "bus:5": {
+    "x": 6,
+    "y": 40,
+    "size": 10,
+    "vert": false
+   },
+   "bus:6": {
+    "x": 2,
+    "y": 58,
+    "size": 8,
+    "vert": false
+   },
+   "bus:7": {
+    "x": 12,
+    "y": 58,
+    "size": 8,
+    "vert": false
+   },
+   "branch:1": {
+    "points": [
+     [
+      4,
+      13
+     ]
+    ]
+   },
+   "branch:2": {
+    "points": [
+     [
+      9,
+      33
+     ]
+    ]
+   },
+   "branch:3": {
+    "points": [
+     [
+      8,
+      49
+     ]
+    ]
+   },
+   "branch:4": {
+    "points": [
+     [
+      14,
+      49
+     ]
+    ]
+   },
+   "branch:5": {
+    "points": []
+   },
+   "branch:6": {
+    "points": [
+     [
+      11,
+      4
+     ],
+     [
+      23,
+      4
+     ]
+    ]
+   },
+   "branch:7": {
+    "points": []
+   },
+   "branch:8": {
+    "points": [
+     [
+      33,
+      4
+     ],
+     [
+      45,
+      4
+     ]
+    ]
+   },
+   "branch:9": {
+    "points": [
+     [
+      26,
+      13
+     ]
+    ]
+   },
+   "branch:10": {
+    "points": [
+     [
+      50,
+      13
+     ]
+    ]
+   },
+   "gen:1": {
+    "ax": 4,
+    "dx": 0,
+    "dy": 5
+   },
+   "load:1": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 5
+   },
+   "load:2": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 5
+   },
+   "load:3": {
+    "ax": 4,
+    "dx": 0,
+    "dy": 5
    }
   }
  }

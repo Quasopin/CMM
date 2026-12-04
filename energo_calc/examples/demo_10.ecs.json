@@ -555,90 +555,140 @@
    "bus:1": {
     "x": 0,
     "y": 0,
-    "size": 8,
+    "size": 10,
     "vert": false
    },
    "bus:2": {
-    "x": -14,
+    "x": 3,
     "y": 14,
     "size": 5,
     "vert": false
    },
    "branch:1": {
-    "points": []
+    "points": [
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "load:1": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 4
    },
    "bus:3": {
     "x": 40,
     "y": 0,
-    "size": 8,
+    "size": 10,
     "vert": false
    },
    "bus:4": {
-    "x": 26,
+    "x": 43,
     "y": 14,
     "size": 5,
     "vert": false
    },
    "branch:2": {
-    "points": []
+    "points": [
+     [
+      45,
+      7
+     ]
+    ]
+   },
+   "load:2": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 4
    },
    "bus:5": {
     "x": 0,
-    "y": 40,
-    "size": 8,
+    "y": 64,
+    "size": 10,
     "vert": false
    },
    "bus:6": {
-    "x": -14,
-    "y": 54,
+    "x": 3,
+    "y": 78,
     "size": 5,
     "vert": false
    },
    "branch:3": {
-    "points": []
+    "points": [
+     [
+      5,
+      71
+     ]
+    ]
+   },
+   "load:3": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 4
    },
    "bus:7": {
     "x": 40,
-    "y": 40,
-    "size": 8,
+    "y": 64,
+    "size": 10,
     "vert": false
    },
    "bus:8": {
-    "x": 26,
-    "y": 54,
+    "x": 43,
+    "y": 78,
     "size": 5,
     "vert": false
    },
    "branch:4": {
-    "points": []
+    "points": [
+     [
+      45,
+      71
+     ]
+    ]
+   },
+   "load:4": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 4
    },
    "branch:5": {
     "points": []
    },
    "branch:6": {
-    "points": []
+    "points": [
+     [
+      1,
+      32.0
+     ]
+    ]
    },
    "branch:7": {
-    "points": []
+    "points": [
+     [
+      41,
+      32.0
+     ]
+    ]
    },
    "branch:8": {
     "points": []
    },
    "bus:9": {
-    "x": 18,
+    "x": 3,
     "y": -16,
-    "size": 8,
+    "size": 13,
     "vert": false
    },
    "bus:10": {
-    "x": 30,
-    "y": -6,
+    "x": 9,
+    "y": -10,
     "size": 4,
-    "vert": false
+    "vert": true
    },
    "bus:11": {
-    "x": 20,
-    "y": -6,
+    "x": 5,
+    "y": -8,
     "size": 0,
     "vert": false,
     "label": {
@@ -646,31 +696,61 @@
     }
    },
    "branch:9": {
-    "points": []
+    "points": [
+     [
+      5,
+      -12
+     ]
+    ]
    },
    "branch:10": {
-    "points": []
+    "points": [
+     [
+      5,
+      -4
+     ]
+    ]
    },
    "branch:11": {
     "points": []
    },
+   "load:5": {
+    "ax": 2,
+    "dx": 3,
+    "dy": 0
+   },
    "bus:12": {
-    "x": 6,
-    "y": -30,
+    "x": 9,
+    "y": -34,
     "size": 4,
     "vert": false
    },
    "branch:12": {
-    "points": []
+    "points": [
+     [
+      11,
+      -25
+     ]
+    ]
+   },
+   "gen:1": {
+    "ax": 2,
+    "dx": 0,
+    "dy": -4
    },
    "bus:13": {
-    "x": 18,
-    "y": -40,
-    "size": 8,
+    "x": 5,
+    "y": -34,
+    "size": 3,
     "vert": false
    },
    "branch:13": {
-    "points": []
+    "points": [
+     [
+      7,
+      -25
+     ]
+    ]
    }
   }
  }
