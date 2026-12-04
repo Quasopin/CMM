@@ -332,6 +332,8 @@ def renumber_bus(net: Network, old: int, new: int) -> None:
     for obj in (*net.generators, *net.loads):
         if obj.bus == old:
             obj.bus = new
+    if f"bus:{old}" in net.layout:  # узел остаётся на своём месте схемы
+        net.layout[f"bus:{new}"] = net.layout.pop(f"bus:{old}")
 
 
 def power(attr_get):

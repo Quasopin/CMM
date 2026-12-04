@@ -207,7 +207,8 @@ class MainWindow(QMainWindow):
     def load_blocks(self) -> None:
         """Импорт energo_calc.ui.<блок> и вызов register(app) у каждого, кроме shell. Ошибка блока не роняет окно."""
         import energo_calc.ui as ui_pkg
-        for info in pkgutil.iter_modules(ui_pkg.__path__):
+        # commands дополняет пункты, которые не взяли другие блоки, поэтому идёт последним
+        for info in sorted(pkgutil.iter_modules(ui_pkg.__path__), key=lambda i: i.name == "commands"):
             if not info.ispkg or info.name == "shell":
                 continue
             try:
@@ -276,6 +277,9 @@ class MainWindow(QMainWindow):
 
     def _write(self, path: Path) -> bool:
         try:
+            if path.exists() and str(self.app.settings.value("options/backup", "true")).lower() != "false":
+                import shutil  # предыдущая версия для Файл, Восстановить
+                shutil.copyfile(path, path.with_name(path.name + ".bak"))
             save_network(self.app.network, path)
         except OSError as e:
             QMessageBox.warning(self, "ЭнергоРасчёт", f"Не удалось сохранить {path}:\n{e}")

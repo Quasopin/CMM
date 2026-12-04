@@ -117,9 +117,6 @@ DATA = [
     ("data.weight_general", "Утяжеление. Общие данные", "Shift+Ctrl+A", ""),
     ("data.weight_actions", "Утяжеление. Список воздействий", "Shift+Ctrl+B", ""),
     ("data.weight_control", "Утяжеление. Контролируемые параметры", "Shift+Ctrl+C", ""),
-    "-",
-    ("data.dt_to_tp", "Преобразовать ДТ в ТП", "", ""),
-    ("data.tp_to_dt", "Преобразовать ТП в ДТ", "", ""),
 ]
 
 RESULTS = [

@@ -36,7 +36,7 @@ class Navigator(QWidget):
         sub = self.app.subwindow("feeders")
         if sub is not None and hasattr(sub.widget(), "feeders"):
             return sub.widget().feeders
-        return self.app.network.extra.get("feeders", {})
+        return {int(k): v for k, v in (self.app.network.extra.get("feeders") or {}).items()}
 
     def refresh(self) -> None:
         opened = {self._path(it) for it in self._items() if it.isExpanded()}

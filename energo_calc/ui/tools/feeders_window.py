@@ -1,7 +1,7 @@
 """Фидеры по спецификации 5, раздел 12: схемные параметры, установившийся режим, дерево фидера.
 
 Описание фидеров хранится в self.feeders: id головной ветви → {"name", "color", "u", "p", "q"};
-главное окно сохраняет его вместе с проектом.
+это тот же словарь, что Network.extra["feeders"], поэтому фидеры сохраняются вместе с моделью.
 """
 
 from PySide6.QtCore import Qt
@@ -17,6 +17,18 @@ REGIME_COLS = ["Номера узлов", "Имена узлов", "Обозна
                "cos Ф", "dP, МВт", "dQ, Мвар", "dPп, МВт", "dQп, Мвар", "dPн, МВт", "dQн, Мвар", "dUmax, %"]
 TREE_COLS = ["№", "Номера узлов", "Вид объекта", "Тип", "Pр, МВт", "Qр, Мвар", "R, Ом", "X, Ом", "dP, МВт",
              "dQ, Мвар", "Iр, А", "Uр, кВ", "Потери U, %"]
+
+
+def feeders_of(net) -> dict[int, dict]:
+    """Фидеры модели в Network.extra["feeders"]; ключи из файла JSON строками приводятся к числам."""
+    raw = net.extra.get("feeders")
+    if not isinstance(raw, dict):
+        raw = net.extra["feeders"] = {}
+    if any(not isinstance(k, int) for k in raw):
+        fixed = {int(k): v for k, v in raw.items()}
+        raw.clear()
+        raw.update(fixed)
+    return raw
 
 
 class FeedersWindow(QWidget):
@@ -59,6 +71,9 @@ class FeedersWindow(QWidget):
 
     def reload(self) -> None:
         net = self.ctx.get_network()
+        if self.feeders is not net.extra.get("feeders"):
+            self.feeders = feeders_of(net)
+            self.results = {}
         names = self._names()
         self.scheme.blockSignals(True)
         self.scheme.setRowCount(len(net.branches))
