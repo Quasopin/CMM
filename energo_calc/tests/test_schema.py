@@ -156,6 +156,33 @@ class TestSchema(unittest.TestCase):
         QTest.keyClick(ed.view, Qt.Key_Escape)
         self.assertFalse(sc.selectedItems())
 
+    def test_drag_line_segment(self):
+        """Участок линии тянется мышью поперёк себя, конец скользит по шине; Ctrl+Z возвращает."""
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        from energo_calc.ui.schema import SchemaEditor
+        ed = SchemaEditor(Network())
+        ed.resize(900, 700)
+        ed.show()
+        sc = ed.scene
+        sc.add_bus(QPointF(0, 0), QPointF(200, 0), 110)
+        sc.add_bus(QPointF(0, 200), QPointF(200, 200), 110)
+        sc.add_branch(1, 2)
+        ed.view.centerOn(100, 100)
+        br = sc.items_by_key["branch:1"]
+        x0 = br._pts[0].x()
+        vp = ed.view.viewport()
+        at = lambda x, y: ed.view.mapFromScene(QPointF(x, y))  # noqa: E731
+        QTest.mousePress(vp, Qt.LeftButton, Qt.NoModifier, at(x0, 60))
+        QTest.mouseMove(vp, at(x0 + 30, 60))
+        QTest.mouseMove(vp, at(x0 + 60, 60))
+        QTest.mouseRelease(vp, Qt.LeftButton, Qt.NoModifier, at(x0 + 60, 60))
+        br = sc.items_by_key["branch:1"]
+        self.assertEqual({round(p.x()) for p in br._pts}, {round(x0 + 60)})  # линия сдвинута целиком
+        self.assertEqual(len(sc.net.buses), 2)
+        ed.run_command("undo")
+        self.assertEqual(round(sc.items_by_key["branch:1"]._pts[0].x()), round(x0))
+
 
 if __name__ == "__main__":
     unittest.main()

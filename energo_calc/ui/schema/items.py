@@ -79,6 +79,26 @@ def orthogonal(pts: list[QPointF], start_vertical: bool, end_vertical: bool | No
     return out
 
 
+def simplify_bends(pts: list[QPointF]) -> list[list[float]]:
+    """Изломы ломаной без концов у шин: повторы и точки на одной прямой с соседями убираются."""
+    out: list[QPointF] = []
+    for p in pts:
+        if out and QLineF(out[-1], p).length() < 0.5:
+            continue
+        out.append(p)
+    i = 1
+    while i < len(out) - 1:
+        a, b, c = out[i - 1], out[i], out[i + 1]
+        if (_vertical(a, b) and _vertical(b, c)) or (abs(a.y() - b.y()) < 0.5 and abs(b.y() - c.y()) < 0.5):
+            out.pop(i)
+        else:
+            i += 1
+    inner = out[1:-1]
+    if not inner and len(out) == 2:  # прямая: середина держит её на месте, иначе трасса вернётся к середине шин
+        inner = [QLineF(out[0], out[1]).center()]
+    return [[round(p.x() / GRID, 3), round(p.y() / GRID, 3)] for p in inner]
+
+
 class SchemaItem(QGraphicsItem):
     """Общая часть: ключ объекта как у заметок, доступ к сцене, значок заметки."""
 
@@ -290,6 +310,105 @@ class BranchItem(SchemaItem):
 
     def label_base(self) -> QPointF:
         return self.mid()[0]
+
+    # перенос участка мышью, как в EnergyCS: участок двигается поперёк себя, соседние участки тянутся за ним,
+    # конец у шины скользит по шине; изломы пишутся в lay["points"]
+    SEG_PICK = 6.0  # насколько близко к участку нужно нажать, пикселей сцены
+
+    def _ends(self):
+        sch = self.sch
+        if sch is None:
+            return None, None
+        return sch.items_by_key.get(f"bus:{self.obj.from_bus}"), sch.items_by_key.get(f"bus:{self.obj.to_bus}")
+
+    def _editable(self) -> bool:
+        sch = self.sch
+        return bool(sch and sch.edit_mode and sch.tool == "select")
+
+    def segment_at(self, p: QPointF) -> int:
+        """Номер участка ломаной под точкой p или -1."""
+        best, idx = self.SEG_PICK, -1
+        for i, (a, b) in enumerate(zip(self._pts, self._pts[1:])):
+            seg = QLineF(a, b)
+            if seg.length() < 0.5:
+                continue
+            if abs(a.x() - b.x()) < 0.5:  # вертикальный
+                lo, hi = sorted((a.y(), b.y()))
+                d = abs(p.x() - a.x()) if lo - 2 <= p.y() <= hi + 2 else 1e9
+            elif abs(a.y() - b.y()) < 0.5:
+                lo, hi = sorted((a.x(), b.x()))
+                d = abs(p.y() - a.y()) if lo - 2 <= p.x() <= hi + 2 else 1e9
+            else:
+                continue
+            if d <= best:
+                best, idx = d, i
+        return idx
+
+    def hoverMoveEvent(self, e):
+        i = self.segment_at(e.pos()) if self._editable() else -1
+        if i < 0:
+            self.unsetCursor()
+        else:
+            a, b = self._pts[i], self._pts[i + 1]
+            self.setCursor(Qt.SizeHorCursor if abs(a.x() - b.x()) < 0.5 else Qt.SizeVerCursor)
+        super().hoverMoveEvent(e)
+
+    def mousePressEvent(self, e):
+        super().mousePressEvent(e)
+        self._drag = None
+        if e.button() != Qt.LeftButton or not self._editable() or e.modifiers() & (Qt.ControlModifier | Qt.ShiftModifier):
+            return
+        i = self.segment_at(e.pos())
+        if i < 0:
+            return
+        pts = [QPointF(p) for p in self._pts]
+        # участок у шины: точка у шины удваивается, чтобы сдвинутый участок соединился с шиной новым отрезком
+        if i == len(pts) - 2:
+            pts.append(QPointF(pts[-1]))
+        if i == 0:
+            pts.insert(0, QPointF(pts[0]))
+            i += 1
+        vertical = abs(pts[i].x() - pts[i + 1].x()) < 0.5
+        self._drag = (i, pts, e.scenePos(), vertical)
+        e.accept()
+
+    def mouseMoveEvent(self, e):
+        drag = getattr(self, "_drag", None)
+        if not drag:
+            return super().mouseMoveEvent(e)
+        i, pts, start, vertical = drag
+        d = e.scenePos() - start
+        moved = [QPointF(p) for p in pts]
+        for k in (i, i + 1):
+            if vertical:
+                moved[k].setX(snap(pts[k].x() + d.x()))
+            else:
+                moved[k].setY(snap(pts[k].y() + d.y()))
+        a, b = self._ends()
+        # конец сошёл с шины вдоль её оси: отступ на 2 клетки, чтобы провод входил в шину поперёк, а не лежал на ней
+        for k, nb, bus in ((1, 2, a), (len(moved) - 2, len(moved) - 3, b)):
+            if bus is None or not 0 <= nb < len(moved) or bus.is_dot():
+                continue
+            q = moved[k]
+            at = bus.attach(q)
+            if QLineF(at, q).length() < 0.5:
+                continue
+            if bus.vertical() and abs(q.x() - at.x()) < 0.5:
+                q.setX(at.x() + (2 * GRID if moved[nb].x() >= at.x() else -2 * GRID))
+            elif not bus.vertical() and abs(q.y() - at.y()) < 0.5:
+                q.setY(at.y() + (2 * GRID if moved[nb].y() >= at.y() else -2 * GRID))
+        self.lay["points"] = [[round(p.x() / GRID, 3), round(p.y() / GRID, 3)] for p in moved[1:-1]]
+        if a and b:
+            self.update_geometry(a, b)
+
+    def mouseReleaseEvent(self, e):
+        if getattr(self, "_drag", None):
+            self._drag = None
+            self.lay["points"] = simplify_bends(self._pts)
+            a, b = self._ends()
+            if a and b:
+                self.update_geometry(a, b)
+        super().mouseReleaseEvent(e)
 
     def label_box(self) -> QRectF:
         m = self.mid()[0]
