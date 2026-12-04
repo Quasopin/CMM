@@ -4,6 +4,7 @@
 Справочник УГО: размеры условных обозначений по ГОСТ в мм, таблица ugo.
 Справочник: ref вида `line:АС-120/19-110`, `trafo:ТДН-16000/110`, `gen:ТВФ-63-2`; params — JSON с полями модели.
 Единицы справочника: Ом/км, мкСм/км, А, МВА, кВ, %, кВт, о.е. на s_nom, с.
+Выгрузка и загрузка справочника одной книгой Excel: catalog_xlsx.py.
 """
 
 import json
@@ -24,7 +25,7 @@ CREATE TABLE IF NOT EXISTS ugo(key TEXT PRIMARY KEY, name TEXT, gost TEXT, mm TE
 """
 # Колонки, добавленные к notes после первой версии схемы; старые файлы дополняются при открытии
 _NOTE_COLUMNS = {"important": "INTEGER NOT NULL DEFAULT 0", "tag": "TEXT NOT NULL DEFAULT ''", "updated": "TEXT"}
-KINDS = ("line", "trafo", "gen", "exc", "gov", "load", "motor", "norm")
+KINDS = ("line", "trafo", "gen", "exc", "gov", "load", "motor", "norm", "reactor", "bsk")
 DYNAMICS_VERSION = 1  # версия данных dynamics_data в PRAGMA user_version базы
 PROJECT = "project"  # объект заметки для проекта в целом
 
@@ -80,7 +81,7 @@ class Database:
             params = json.loads(r["params"])
             if params.get("code"):
                 continue
-            base = CODE_GROUPS.get(r["kind"], 9) * 1000
+            base = CODE_GROUPS.get(r["kind"], 15) * 1000
             n = base + 1
             while n in used:
                 n += 1
@@ -253,7 +254,7 @@ class Database:
                 "code": product_code(r["ref"], r["kind"], params)}
 
 
-CODE_GROUPS = {"line": 1, "trafo": 2, "gen": 3, "exc": 4, "gov": 5, "load": 6, "motor": 7, "norm": 8}
+CODE_GROUPS = {"line": 1, "trafo": 2, "gen": 3, "exc": 4, "gov": 5, "load": 6, "motor": 7, "norm": 8, "reactor": 9, "bsk": 10}
 
 
 def product_code(ref: str, kind: str, params: dict) -> int:

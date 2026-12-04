@@ -914,6 +914,104 @@ def catalog_save_as(app) -> None:
     app.status(f"Справочник сохранён: {path}")
 
 
+def _catalog_refresh(app) -> None:
+    sub = app.subwindow("catalog")
+    w = sub.widget() if sub is not None else None
+    if w is not None and hasattr(w, "refresh"):
+        w.refresh()
+
+
+def _xlsx_remember(app, path: str) -> None:
+    app.settings.setValue("catalog/xlsx", path)
+    app.settings.setValue("catalog/xlsx_mtime", Path(path).stat().st_mtime)
+
+
+def catalog_xlsx_export(app) -> None:
+    """Весь справочник в одну книгу Excel, лист на каждый вид элемента."""
+    from ...db.catalog_xlsx import export_xlsx
+    last = str(app.settings.value("catalog/xlsx", "") or "") or "Справочник оборудования.xlsx"
+    path, _ = QFileDialog.getSaveFileName(app.window, "Выгрузить справочник в Excel", last, "Книга Excel *.xlsx")
+    if not path:
+        return
+    try:
+        n = export_xlsx(app.database, path)
+    except Exception as e:  # noqa: BLE001
+        QMessageBox.warning(app.window, "Выгрузка справочника", f"Файл не записан: {e}")
+        return
+    _xlsx_remember(app, path)
+    app.status(f"Справочник выгружен в Excel, записей {n}: {path}")
+
+
+def _xlsx_errors(app, title: str, errors: list[str]) -> None:
+    more = f"\nи ещё ошибок: {len(errors) - 40}" if len(errors) > 40 else ""
+    QMessageBox.warning(app.window, title, "\n".join(errors[:40]) + more)
+
+
+def catalog_xlsx_import(app, path: str = "") -> None:
+    """Загрузка книги Excel с проверкой. При ошибках спрашивает, загружать ли верные строки."""
+    from ...db.catalog_xlsx import apply_entries, read_xlsx
+    title = "Загрузка справочника"
+    if not path:
+        last = str(app.settings.value("catalog/xlsx", "") or "")
+        path, _ = QFileDialog.getOpenFileName(app.window, "Загрузить справочник из Excel", last, "Книга Excel *.xlsx")
+    if not path:
+        return
+    try:
+        entries, errors = read_xlsx(path)
+    except Exception as e:  # noqa: BLE001
+        QMessageBox.warning(app.window, title, f"Файл не прочитан: {e}")
+        return
+    if errors and not entries:
+        _xlsx_errors(app, title, errors)
+        return
+    if errors:
+        more = f"\nи ещё ошибок: {len(errors) - 30}" if len(errors) > 30 else ""
+        if not ask(app, title, "Найдены ошибки, эти строки не будут загружены:\n" + "\n".join(errors[:30]) + more
+                   + f"\n\nЗагрузить верные строки, {len(entries)}?"):
+            return
+    n = apply_entries(app.database, entries)
+    _xlsx_remember(app, path)
+    _catalog_refresh(app)
+    app.status(f"Справочник загружен из Excel, записей {n}" + (f", строк с ошибками {len(errors)}" if errors else ""))
+
+
+def catalog_xlsx_auto(app) -> None:
+    on = app.action("cat.xlsx_auto").isChecked()
+    app.settings.setValue("catalog/xlsx_auto", on)
+    if on and not str(app.settings.value("catalog/xlsx", "") or ""):
+        catalog_xlsx_import(app)
+    app.status("Справочник из Excel при запуске: " + ("читается" if on else "не читается"))
+
+
+def catalog_xlsx_startup(app) -> None:
+    """При запуске читает связанную книгу, если она изменилась после последней загрузки. Нет файла или в нём
+    ошибки: остаётся справочник базы, заполненный встроенными типовыми данными."""
+    on = str(app.settings.value("catalog/xlsx_auto", "false")).lower() == "true"
+    if "cat.xlsx_auto" in app._actions:
+        app.action("cat.xlsx_auto").setChecked(on)
+    path = str(app.settings.value("catalog/xlsx", "") or "")
+    if not on or not path:
+        return
+    p = Path(path)
+    if not p.exists():
+        app.status(f"Файл справочника не найден, используется встроенный: {path}", 10000)
+        return
+    if float(app.settings.value("catalog/xlsx_mtime", 0) or 0) == p.stat().st_mtime:
+        return
+    from ...db.catalog_xlsx import import_xlsx
+    try:
+        n, errors = import_xlsx(app.database, p, partial=False)
+    except Exception as e:  # noqa: BLE001
+        app.status(f"Справочник Excel не прочитан, используется встроенный: {e}", 10000)
+        return
+    if errors:
+        app.status(f"В справочнике Excel ошибок {len(errors)}, он не загружен. Справочник, Загрузить из Excel "
+                   "покажет ошибки", 15000)
+        return
+    _xlsx_remember(app, path)
+    app.status(f"Справочник обновлён из Excel, записей {n}", 10000)
+
+
 # ---------- Справка ----------
 
 NORMS = [

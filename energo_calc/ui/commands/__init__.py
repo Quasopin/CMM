@@ -4,6 +4,8 @@
 
 
 def register(app) -> None:
+    from PySide6.QtCore import QTimer
+
     from . import data_specs, edit_cmds as ed, menu_cmds as mc, scheme_cmds as sc
 
     def put(aid, fn):
@@ -119,6 +121,10 @@ def register(app) -> None:
     put("cat.export", lambda: mc.catalog_export(app))
     put("cat.open", lambda: mc.open_external(app))
     put("cat.save_as", lambda: mc.catalog_save_as(app))
+    put("cat.xlsx_export", lambda: mc.catalog_xlsx_export(app))
+    put("cat.xlsx_import", lambda: mc.catalog_xlsx_import(app))
+    put("cat.xlsx_auto", lambda: mc.catalog_xlsx_auto(app))
+    QTimer.singleShot(0, lambda: mc.catalog_xlsx_startup(app))  # после показа окна: сообщения в строке состояния
 
     # Справка
     put("help.manual", lambda: mc.help_window(app, "help_manual", "Справка", mc.manual_html(app)))
