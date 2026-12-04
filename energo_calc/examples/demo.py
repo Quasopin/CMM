@@ -159,7 +159,7 @@ def _make(rows: int, cols: int, seed: int, n: int) -> Network:
             B.trafo2(h, gb, "tg", f"Т{j + 1} блока ЭС {r + 1}-{c + 1}")
             f = gen_fields(ge["params"])
             g = Generator(len(B.net.generators) + 1, gb.id, round(0.85 * load_p / len(plants) / units, 1),
-                          q_min=-60.0, q_max=124.0, s_nom=f["s_nom"], xd1=f["xd1"], h=f["h"], d=2.0,
+                          q_min=-60.0, q_max=124.0, s_nom=f["s_nom"], xd1=f["xd1"], h=f["h"], d=2.0, model="avr",
                           extra={**f["extra"], "label": f"Г{j + 1} ЭС {r + 1}-{c + 1}", "u_nom": 15.75})
             g.catalog_ref = str(ge["code"])
             B.net.generators.append(g)

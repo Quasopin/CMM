@@ -740,9 +740,11 @@ GEN_COLS = obj_common_head(Col("type", "Тип генератора", get_type_n
         shown=lambda v: "график" if v else ""),
 ] + obj_common_tail() + [
     # динамика: те же объекты, без переноса данных
-    Col("model", "Модель динамики", lambda c, g: {"classic": "Классическая", "avr": "С АРВ"}.get(g.model, g.model),
-        lambda c, g, v: setattr(g, "model", {"Классическая": "classic", "С АРВ": "avr"}.get(v, v)), "choice",
-        choices=lambda c, o: [("Классическая", "Классическая"), ("С АРВ", "С АРВ")]),
+    # Классическая: E' за x'd; Полная: E'' за x''d с затуханием, нужны Xd и Xd''; С АРВ: полная и регулятор возбуждения
+    Col("model", "Модель динамики",
+        lambda c, g: {"classic": "Классическая", "detail": "Полная", "avr": "С АРВ"}.get(g.model, g.model),
+        lambda c, g, v: setattr(g, "model", {"Классическая": "classic", "Полная": "detail", "С АРВ": "avr"}.get(v, v)),
+        "choice", choices=lambda c, o: [("Классическая", "Классическая"), ("Полная", "Полная"), ("С АРВ", "С АРВ")]),
     Col("s_nom", "Sном, МВА", lambda c, g: g.s_nom, lambda c, g, v: setattr(g, "s_nom", num(v))),
     Col("xd", "Xd, о.е.", ext_get("xd", None), ext_set("xd", "float")),
     Col("xd1", "Xd', о.е.", lambda c, g: g.xd1, lambda c, g, v: setattr(g, "xd1", num(v))),

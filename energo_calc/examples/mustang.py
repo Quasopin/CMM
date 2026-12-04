@@ -44,7 +44,9 @@ REFERENCE = {
     "dp_total": 1.8,
     # ПП: КЗ через шунт x = 10 Ом в узле 2 при t = 0,2 с, отключение шунта и Л1 цепь 1 через 0,08 с
     "dyn": {"u2_before": 226.82, "u2_fault": 58.56, "i21_before": 0.446, "i21_fault": 1.647,
-            "u2_fault_002": 56.04, "i21_fault_002": 1.504},
+            "u2_fault_002": 56.04, "i21_fault_002": 1.504,
+            # таблица рис. 13: t, U2 кВ, Iт1 кА; t = 0,23 с по рисунку читается как 54,9 и 1,452
+            "table": [(0.21, 57.22, 1.569), (0.22, 56.04, 1.504), (0.23, 54.9, 1.452)]},
 }
 
 # ТГВ-200: Pном 200 МВт, cosφ 0,85, Tj 7,4 с, x'd 0,29, xd 1,84, x"d 0,19, xq 1,80, T'd0 6,85 с
@@ -59,8 +61,10 @@ def build() -> Network:
     for i, (f, t, r, x, b, k, kind, label) in enumerate(_BRANCHES, 1):
         net.branches.append(Branch(i, f, t, r, x, b, 0.0, k, kind, extra={"label": label}))
     g = GEN
+    # полная модель машины с АРВ: таблицы РВ и возбудителя пособия, рис. 3 г, д: Ku 50, Te 0,044 с, потолки 2 и −1,6
     net.generators.append(Generator(1, 1, 190.0, q_min=-12.0, q_max=124.0, s_nom=g["s_nom"], xd1=g["xd1"],
-                                    h=g["tj"] / 2, extra={"label": "Г ТГВ-200-2У3", "xd": g["xd"], "xd2": g["xd2"],
+                                    h=g["tj"] / 2, model="avr", extra={"avr": {"ku": 50.0, "te": 0.044, "efd_max": 2.0,
+                                                                                "efd_min": -1.6},"label": "Г ТГВ-200-2У3", "xd": g["xd"], "xd2": g["xd2"],
                                                           "xq": g["xq"], "td01": g["td01"], "u_nom": 15.75}))
     for i, (bus, p, q, lab) in enumerate([(6, 8, 5, "S1"), (7, 8, 5, "S2"), (8, 120, 75, "S3")], 1):
         net.loads.append(Load(i, bus, float(p), float(q), extra={"label": lab, "object": "load"}))

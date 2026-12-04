@@ -54,28 +54,51 @@ def test_flows_currents_losses(pf_net):
     assert pf.losses.real == pytest.approx(R["dp_total"], abs=0.01)
 
 
-def test_fault_moment_matches_with_subtransient():
-    """В МУСТАНГ в момент КЗ машина представлена E'' за x''d, система бесконечной мощности.
-    Классическая модель с xd1 = x''d даёт те же U и ток Т1 в начальный момент."""
-    net = build()
-    net.generators[0].xd1 = net.generators[0].extra["xd2"]
-    net.extra["sc"]["systems"]["9"]["sk"] = 1e7
-    pf = solve_power_flow(net)
-    n2 = D.with_systems(net)
-    st = D.init_state(n2, pf)
-    grid = D._Grid(n2, st)
-    v, _ = grid.solve(st["delta"])
-    assert _current(n2, v, 1, 0, grid.idx) == pytest.approx(R["dyn"]["i21_before"], abs=0.001)
-    grid.apply(Event(0.2, "short_circuit", 2, {"x": 10.0}))
-    v, _ = grid.solve(st["delta"])
-    assert abs(v[grid.idx[2]]) * 220 == pytest.approx(R["dyn"]["u2_fault"], abs=0.05)
-    assert _current(n2, v, 1, 0, grid.idx) == pytest.approx(R["dyn"]["i21_fault"], abs=0.002)
+_EVENTS = [Event(0.2, "short_circuit", 2, {"x": 10.0}), Event(0.28, "clear_short", 2), Event(0.28, "trip_branch", 5)]
 
 
-def test_transient_stays_stable():
+def _at(res, t, last=True):
+    ids = [j for j, x in enumerate(res.t) if abs(x - t) < 1e-9]
+    return ids[-1 if last else 0]
+
+
+@pytest.fixture(scope="module")
+def transient():
+    """Полная модель машины с АРВ, как в примере: E'' за x''d, затухание по T''d0 и T''q0, АРВ."""
     net = build()
     pf = solve_power_flow(net)
-    ev = [Event(0.2, "short_circuit", 2, {"x": 10.0}), Event(0.28, "clear_short", 2), Event(0.28, "trip_branch", 5)]
-    res = D.simulate(net, pf, ev, t_end=3.0, dt=0.01)
-    assert res.stable
-    assert 200 < res.series["bus:2:u"][-1] < 240
+    return D.simulate(net, pf, _EVENTS, t_end=3.0, dt=0.01, branches=[1])
+
+
+def test_fault_moment(transient):
+    u, i = transient.series["bus:2:u"], transient.series["branch:1:i"]
+    assert u[_at(transient, 0.2, False)] == pytest.approx(R["dyn"]["u2_before"], abs=0.01)
+    assert i[_at(transient, 0.2, False)] == pytest.approx(R["dyn"]["i21_before"], abs=0.001)
+    assert u[_at(transient, 0.2)] == pytest.approx(R["dyn"]["u2_fault"], abs=0.05)
+    assert i[_at(transient, 0.2)] == pytest.approx(R["dyn"]["i21_fault"], abs=0.002)
+
+
+def test_fault_decay(transient):
+    """Затухание сверхпереходной составляющей за время КЗ, таблица рис. 13 пособия."""
+    u, i = transient.series["bus:2:u"], transient.series["branch:1:i"]
+    for t, u_ref, i_ref in R["dyn"]["table"]:
+        assert u[_at(transient, t)] == pytest.approx(u_ref, abs=0.3)
+        assert i[_at(transient, t)] == pytest.approx(i_ref, abs=0.015)
+
+
+def test_swing_after_clearing(transient):
+    """Качания после отключения по рис. 14: ток около 0,25 кА в минимуме около 0,9 с, устойчиво."""
+    assert transient.stable
+    i, t = transient.series["branch:1:i"], transient.t
+    j0 = _at(transient, 0.28)
+    jmin = min(range(j0, len(t)), key=lambda j: i[j])
+    assert 0.7 < t[jmin] < 1.0 and 0.15 < i[jmin] < 0.35
+    assert 220 < transient.series["bus:2:u"][-1] < 232
+
+
+def test_classic_model_still_available():
+    net = build()
+    net.generators[0].model = "classic"
+    pf = solve_power_flow(net)
+    res = D.simulate(net, pf, _EVENTS, t_end=1.0, dt=0.01, branches=[1])
+    assert res.series["branch:1:i"][_at(res, 0.2)] == pytest.approx(1.307, abs=0.01)  # E' за x'd без затухания
