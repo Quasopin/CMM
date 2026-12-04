@@ -25,6 +25,44 @@ FIELDS = {
     "gen": [("num", "Номер", False), ("name", "Обозначение", False), ("type", "Тип", False), ("p", "Мощность P", False)],
     "load": [("num", "Номер", False), ("pq", "Мощность P+jQ", False)],
 }
+# слои текста: каждый параметр надписи включается и выключается на всей схеме разом.
+# Ключ вид.параметр; по умолчанию включены те же, что показываются в надписи без настройки.
+TEXT_LAYERS = {
+    "bus.num": "Номер узла", "bus.name": "Название узла", "bus.unom": "Напряжение узла",
+    "branch.num": "Номер ветви", "branch.name": "Обозначение ветви", "branch.type": "Марка ветви",
+    "branch.z": "Сопротивление ветви",
+    "gen.num": "Номер генератора", "gen.name": "Обозначение генератора", "gen.type": "Тип генератора",
+    "gen.p": "Мощность генератора",
+    "load.num": "Номер нагрузки", "load.pq": "Мощность нагрузки",
+    "text": "Свой текст надписей", "results": "Результаты расчёта",
+}
+TEXT_LAYER_KEY = "schema/text_layers"
+
+
+def default_text_layers() -> dict[str, bool]:
+    out = {f"{kind}.{f}": on for kind, items in FIELDS.items() for f, _, on in items}
+    out.update(text=True, results=True)
+    return out
+
+
+def load_text_layers() -> dict[str, bool]:
+    """Слои текста из QSettings: выбор сохраняется между запусками."""
+    from PySide6.QtCore import QSettings
+    import json
+    out = default_text_layers()
+    try:
+        out.update(json.loads(QSettings("EnergoCalc", "EnergoCalc").value(TEXT_LAYER_KEY, "{}", type=str)))
+    except (ValueError, TypeError):
+        pass
+    return out
+
+
+def save_text_layers(layers: dict[str, bool]) -> None:
+    from PySide6.QtCore import QSettings
+    import json
+    QSettings("EnergoCalc", "EnergoCalc").setValue(TEXT_LAYER_KEY, json.dumps(layers))
+
+
 # параметры, которые вводятся прямо в окне «Надпись»
 EDITABLE = {"name", "type"}
 DEFAULT_POS = {"bus": "corner", "branch": "right", "gen": "right", "load": "right"}
@@ -82,18 +120,35 @@ class LabelItem(QGraphicsItem):
     def cfg(self) -> dict:
         return settings(self.owner.lay, self.kind)
 
+    def text_layer(self, name: str) -> bool:
+        sch = self.owner.sch
+        layers = getattr(sch, "text_layers", None) or {}
+        return layers.get(name, True)
+
+    def shown_fields(self) -> list[str]:
+        """Параметры надписи: заданные в окне «Надпись», иначе все включённые слоем текста; выключенный слой
+        скрывает параметр везде."""
+        explicit = (self.owner.lay.get("label") or {}).get("fields")
+        names = explicit if explicit is not None else [f for f, _, _ in FIELDS.get(self.kind, [])]
+        sch = self.owner.sch
+        if sch is None or not getattr(sch, "text_layers", None):
+            return list(self.cfg()["fields"])
+        return [f for f in names if self.text_layer(f"{self.kind}.{f}")]
+
     def lines(self) -> list[str]:
         s, o = self.cfg(), self.owner.obj
         out: list[str] = []
         if not s["hidden"] and self.owner.on("labels"):
             # номер и обозначение в одной строке, остальные параметры каждый своей строкой
-            vals = {f: field_text(self.kind, f, o) for f in s["fields"]}
+            vals = {f: field_text(self.kind, f, o) for f in self.shown_fields()}
             head = " ".join(t for f in ("num", "name") if (t := vals.get(f)))
             if head:
                 out.append(head)
             out += [t for f, t in vals.items() if f not in ("num", "name") and t]
-            out += [t for t in s["text"].splitlines() if t.strip()]
-        out += self.owner.result_lines()
+            if self.text_layer("text"):
+                out += [t for t in s["text"].splitlines() if t.strip()]
+        if self.text_layer("results"):
+            out += self.owner.result_lines()
         return out
 
     def refresh(self) -> None:
@@ -105,9 +160,13 @@ class LabelItem(QGraphicsItem):
         self.place()
         self.update()
 
-    def place(self) -> None:
-        """Поставить надпись по выбранному положению относительно рамки элемента."""
+    def place(self, pos=None) -> None:
+        """Поставить надпись по выбранному положению относительно рамки элемента.
+        pos — другое место при раздвижке: сторона или пара сторона и отступ в шагах AWAY_STEP от элемента."""
         s = self.cfg()
+        if pos is None:
+            pos = getattr(self, "_auto_pos", None) or s["pos"]
+        pos, away = pos if isinstance(pos, tuple) else (pos, 0)
         self._placing = True
         if s["pos"] == "custom":
             self.setPos(self.owner.mapToScene(QPointF(s.get("dx", 0.0), s.get("dy", 0.0)) + self.owner.label_base()))
@@ -118,7 +177,10 @@ class LabelItem(QGraphicsItem):
                  "top": QPointF(box.left(), box.top() - GAP - h),
                  # у правого конца шины над ней: не мешает присоединениям посередине и линии справа
                  "corner": QPointF(box.right() - w, box.top() - GAP / 2 - h), "bottom": QPointF(box.left(), box.bottom() + GAP)}
-            pos = s["pos"]
+            if away:
+                step = AWAY_STEP * away
+                shift = {"right": QPointF(step, 0), "left": QPointF(-step, 0), "bottom": QPointF(0, step)}
+                p = {k: v + shift.get(k, QPointF(0, -step)) for k, v in p.items()}
             if pos == "corner" and box.width() < 20:  # узел-точка: угла нет, надпись справа
                 pos = "right"
             self.setPos(self.owner.mapToScene(p.get(pos, p["right"])))
@@ -150,6 +212,66 @@ class LabelItem(QGraphicsItem):
         sch = self.scene()
         if sch is not None and self.cfg()["pos"] == "custom":
             sch.network_changed.emit()
+
+
+# порядок мест при раздвижке надписей: сначала выбранное, затем остальные
+AUTO_POSITIONS = ("corner", "right", "top", "left", "bottom")
+AWAY_STEP = 12.0  # шаг отступа надписи от элемента при раздвижке, пикселей сцены
+DECLUTTER_LIMIT = 4000  # на очень больших схемах раздвижка не делается, чтобы не тормозить
+
+
+def _hits(label: "LabelItem") -> int:
+    """Сколько элементов и надписей задевает рамка надписи, свой провод тоже; надпись на надписи считается дважды."""
+    sch = label.scene()
+    if sch is None:
+        return 0
+    r = label.sceneBoundingRect().adjusted(1, 1, -1, -1)
+    if r.isEmpty():
+        return 0
+    n = 0
+    for it in sch.items(r):
+        if it is label or not it.isVisible():
+            continue
+        if isinstance(it, LabelItem):
+            if it._lines and it.sceneBoundingRect().adjusted(1, 1, -1, -1).intersects(r):
+                n += 2
+        elif hasattr(it, "key"):
+            n += 1
+    return n
+
+
+def declutter(labels) -> int:
+    """Раздвинуть надписи: у каждой автоматической надписи, которая налезает на чужой элемент или надпись,
+    подбирается место вокруг элемента, где наложений нет или меньше всего: пять сторон и два отступа дальше.
+    Надписи, перенесённые мышью, не двигаются. Возвращает число сдвинутых."""
+    labels = [lb for lb in labels if lb._lines and lb.cfg()["pos"] != "custom"]
+    if len(labels) > DECLUTTER_LIMIT:
+        return 0
+    moved = 0
+    for lb in labels:
+        lb._auto_pos = None
+        lb.place()
+        best = _hits(lb)
+        if not best:
+            continue
+        first = lb.cfg()["pos"]
+        choice = None
+        for away in (0, 1, 2):
+            for pos in AUTO_POSITIONS:
+                if away == 0 and pos == first:
+                    continue
+                lb.place((pos, away))
+                h = _hits(lb)
+                if h < best:
+                    best, choice = h, (pos, away)
+                if not h:
+                    break
+            if not best:
+                break
+        lb._auto_pos = choice
+        lb.place()
+        moved += choice is not None
+    return moved
 
 
 class LabelDialog(QDialog):

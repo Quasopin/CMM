@@ -2,14 +2,14 @@
 
 from PySide6.QtCore import QEasingCurve, QEvent, QPointF, Qt, QTimer, QVariantAnimation, Signal
 from PySide6.QtGui import QAction, QActionGroup, QBrush, QCursor, QGuiApplication, QKeySequence, QPainter, QPixmap
-from PySide6.QtWidgets import (QGraphicsView, QHBoxLayout, QLabel, QMenu, QMessageBox, QToolBar, QVBoxLayout,
-                               QWidget)
+from PySide6.QtWidgets import (QGraphicsView, QHBoxLayout, QLabel, QMenu, QMessageBox, QToolBar, QToolButton,
+                               QVBoxLayout, QWidget)
 
 from energo_calc.core import Network, PowerFlowResult
 
 from .. import theme
 from .connect_menu import ITEMS as CONNECT_ITEMS, ConnectMenu
-from .labels import LabelDialog
+from .labels import TEXT_LAYERS, LabelDialog
 from .items import GRID, BranchItem, ortho_enabled, set_ortho
 from .props import PropertiesDialog
 from .scene import SchemaScene
@@ -245,6 +245,34 @@ class SchemaEditor(QWidget):
                                    "Линии только по горизонтали и вертикали, без косых участков")
         self.act_ortho.setChecked(ortho_enabled())
         tb.addAction(self.act_ortho)
+        tb.addSeparator()
+        tb.addWidget(self._text_layers_button())
+
+    def _text_layers_button(self) -> QToolButton:
+        """Кнопка «Текст»: слои подписей, каждый параметр включается и выключается на всей схеме."""
+        b = QToolButton(self)
+        b.setText("Текст")
+        b.setToolTip("Слои текста: номер узла, название, напряжение, параметры ветвей и объектов, результаты")
+        b.setPopupMode(QToolButton.InstantPopup)
+        m = QMenu(b)
+        self.text_layer_actions = {}
+        group = None
+        for name, text in TEXT_LAYERS.items():
+            kind = name.partition(".")[0]
+            if group is not None and kind != group:
+                m.addSeparator()
+            group = kind
+            a = m.addAction(text)
+            a.setCheckable(True)
+            a.setChecked(self.scene.text_layers.get(name, True))
+            a.toggled.connect(lambda on, n=name: self.scene.set_text_layer(n, on))
+            self.text_layer_actions[name] = a
+        m.addSeparator()
+        m.addAction("Раздвинуть надписи", lambda: self.lbl_msg.setText(
+            f"Сдвинуто надписей: {self.scene.declutter_labels()}"))
+        b.setMenu(m)
+        self.text_menu = m
+        return b
 
     # публичный интерфейс
     def set_network(self, net: Network) -> None:

@@ -183,6 +183,29 @@ class TestSchema(unittest.TestCase):
         ed.run_command("undo")
         self.assertEqual(round(sc.items_by_key["branch:1"]._pts[0].x()), round(x0))
 
+    def test_text_layers_and_declutter(self):
+        """Слои текста включают параметр на всей схеме; надписи раздвигаются, чтобы не лежать на чужих элементах."""
+        from energo_calc.ui.schema import SchemaScene
+        from energo_calc.ui.schema.labels import _hits
+        net = Network(buses=[Bus(1, name="ПС А"), Bus(2, name="ПС Б"), Bus(3, name="ПС В")])
+        # шины вплотную: надпись над правым концом шины 1 ложится на шину 2
+        net.layout = {"bus:1": {"x": 0, "y": 2, "size": 6}, "bus:2": {"x": 0, "y": 0, "size": 6},
+                      "bus:3": {"x": 30, "y": 0, "size": 6}}
+        sc = SchemaScene(net)
+        sc.text_layers = {k: v for k, v in sc.text_layers.items()}
+        lb = sc.items_by_key["bus:1"].label
+        self.assertEqual(lb.lines(), ["1 ПС А"])
+        sc.text_layers.update({"bus.num": False, "bus.unom": True})
+        sc.refresh()
+        self.assertEqual(lb.lines(), ["ПС А", "Uн=110"])
+        self.assertEqual(_hits(lb), 0)
+        self.assertEqual(sc.items_by_key["bus:3"].label.lines(), ["ПС В", "Uн=110"])
+        # слой выключает параметр и там, где он задан в окне «Надпись»
+        net.layout["bus:3"]["label"] = {"fields": ["num", "unom"]}
+        sc.text_layers["bus.unom"] = False
+        sc.refresh()
+        self.assertEqual(sc.items_by_key["bus:3"].label.lines(), [])
+
 
 if __name__ == "__main__":
     unittest.main()

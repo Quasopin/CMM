@@ -12,6 +12,7 @@ from .. import theme
 from .coloring import element_colors
 from . import ops
 from .items import GRID, BranchItem, BusItem, LeafItem, snap
+from .labels import TEXT_LAYERS, declutter, load_text_layers, save_text_layers
 
 # инструмент ветви: вид ветви в модели, значок, сколько узлов указать (3 у трёхобмоточных: ВН, СН, НН)
 BRANCH_TOOLS = {
@@ -52,6 +53,7 @@ class SchemaScene(QGraphicsScene):
         self.color_mode = "voltage"  # режимы в coloring.MODES
         self.mode_colors: dict[str, str] = {}
         self.layers = dict.fromkeys(LAYERS, True)
+        self.text_layers = load_text_layers()  # слои текста: номер узла, название, напряжение и другие
         self.show_results = False
         self.result = None
         self.notes: dict[str, int] = {}
@@ -119,6 +121,7 @@ class SchemaScene(QGraphicsScene):
                     default = {"ax": 0, "dx": 0, "dy": -4 if prefix == "gen" else 4}
                     self._add(LeafItem(f"{prefix}:{o.id}", o, lay.setdefault(f"{prefix}:{o.id}", default), bi))
         self.apply_mode()
+        self.declutter_labels()
 
     @property
     def color_by_voltage(self) -> bool:
@@ -135,6 +138,16 @@ class SchemaScene(QGraphicsScene):
     def set_layer(self, layer: str, on: bool) -> None:
         self.layers[layer] = on
         self.refresh()
+
+    def set_text_layer(self, name: str, on: bool) -> None:
+        """Включить или выключить слой текста из TEXT_LAYERS на всей схеме."""
+        if name in TEXT_LAYERS:
+            self.text_layers[name] = on
+            save_text_layers(self.text_layers)
+            self.refresh()
+
+    def declutter_labels(self) -> int:
+        return declutter([it.label for it in self.items_by_key.values()])
 
     def _add(self, item) -> None:
         self.addItem(item)
@@ -163,6 +176,7 @@ class SchemaScene(QGraphicsScene):
             it.prepareGeometryChange()
             it.update()
             it.refresh_label()
+        self.declutter_labels()
 
     def selected_key(self) -> str:
         sel = self.selectedItems()
@@ -585,6 +599,7 @@ class SchemaScene(QGraphicsScene):
             snap_net = copy.deepcopy(self.net)
             snap_net.layout = old
             self.history.push(snap_net)
+            self.declutter_labels()
             self.network_changed.emit()
 
     def _update_link_ghost(self, p: QPointF) -> None:
