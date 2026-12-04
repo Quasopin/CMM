@@ -354,6 +354,8 @@ BUS_COLS = [
     Col("q_gen", "Q ген.\n{Q}", power(lambda c, b: sum(get_gen_q(g) for g in bus_gens(c.net, b.id))),
         set_bus_gen("q"), power=True),
     Col("u_set", "|U|\nкВ", lambda c, b: b.u_set if b.kind.upper() in ("PV", "SLACK") else None, set_u_fix),
+    Col("angle_set", "δ БУ\nград", lambda c, b: b.angle_set if b.kind.upper() == "SLACK" else None,
+        lambda c, b, v: setattr(b, "angle_set", num(v))),
     Col("q_min", "Q min\n{Q}", lambda c, b: sum(g.q_min for g in bus_gens(c.net, b.id)) * scale(c)
         if bus_gens(c.net, b.id) else None, set_bus_gen("q_min"), power=True),
     Col("q_max", "Q max\n{Q}", lambda c, b: sum(g.q_max for g in bus_gens(c.net, b.id)) * scale(c)
@@ -362,6 +364,7 @@ BUS_COLS = [
     Col("graph", "График\nнагрузки", ext_get("graph", False), toggle("graph"), "bool",
         shown=lambda v: "график" if v else ""),
     Col("code", "Код\n", ext_get("code"), ext_set("code"), "str"),
+    Col("subscheme", "Подсхема\n", ext_get("subscheme"), ext_set("subscheme"), "str"),
 ]
 
 
@@ -743,6 +746,7 @@ GEN_COLS = obj_common_head(Col("type", "Тип генератора", get_type_n
     Col("s_nom", "Sном, МВА", lambda c, g: g.s_nom, lambda c, g, v: setattr(g, "s_nom", num(v))),
     Col("xd", "Xd, о.е.", ext_get("xd", None), ext_set("xd", "float")),
     Col("xd1", "Xd', о.е.", lambda c, g: g.xd1, lambda c, g, v: setattr(g, "xd1", num(v))),
+    Col("xd2", "Xd'', о.е.", ext_get("xd2", None), ext_set("xd2", "float")),
     Col("td01", "T'd0, с", ext_get("td01", None), ext_set("td01", "float")),
     Col("h", "H, с", lambda c, g: g.h, lambda c, g, v: setattr(g, "h", num(v))),
     Col("d", "D, о.е.", lambda c, g: g.d, lambda c, g, v: setattr(g, "d", num(v))),

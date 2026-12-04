@@ -294,3 +294,24 @@ def gen_fields(params: dict) -> dict:
     main = {"s_nom": params["s_nom"], "xd1": params["xd1"], "h": params["h"]}
     extra = {k: v for k, v in params.items() if k not in main and k not in ("p_nom", "cos_phi", "u_nom", "type")}
     return {**main, "p": params["p_nom"], "extra": extra}
+
+
+def trafo3_star(params: dict) -> dict:
+    """Трёхобмоточный трансформатор или автотрансформатор схемой звезды, приведение к стороне ВН.
+
+    Лучи hv, mv, lv: r, x в Ом и ratio. uk лучей из uk пар ВН-СН, ВН-НН, СН-НН на Sном; Pк по паре ВН-СН делится
+    поровну на лучи ВН и СН, НН берёт столько же. Шунт намагничивания g, b ставится на луч ВН, его начало — шина ВН.
+    Луч ВН идёт от шины ВН к звезде с ratio 1, лучи СН и НН — от звезды к шинам, ratio = Uвн/Uсн и Uвн/Uнн.
+    Отрицательное x луча СН у автотрансформаторов сохраняется, как в справочниках.
+    """
+    s, u = params["s_nom"], params["u_hv"]
+    hm, hl, ml = params["uk_hm"], params["uk_hl"], params["uk_ml"]
+    uk = {"hv": (hm + hl - ml) / 2, "mv": (hm + ml - hl) / 2, "lv": (hl + ml - hm) / 2}
+    r = params["pk"] * u**2 / (2 * s**2) / 1000
+    out = {}
+    for k, ratio in (("hv", 1.0), ("mv", u / params["u_mv"]), ("lv", u / params["u_lv"])):
+        x = uk[k] * u**2 / (100 * s)
+        out[k] = {"r": r, "x": x if abs(x) > 0.01 else 0.01, "ratio": ratio}
+    out["hv"]["g"] = params["px"] / u**2 * 1000
+    out["hv"]["b"] = params["ix"] * s / (100 * u**2) * 1e6
+    return out

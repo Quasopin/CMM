@@ -1,0 +1,400 @@
+{
+ "format": "energo_calc",
+ "version": 1,
+ "network": {
+  "name": "Пример МУСТАНГ: расчёт УР и ПП",
+  "f_nom": 50.0,
+  "s_base": 100.0,
+  "buses": [
+   {
+    "id": 1,
+    "name": "Генератор",
+    "u_nom": 15.75,
+    "kind": "PV",
+    "u_set": 15.75,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Пример"
+    }
+   },
+   {
+    "id": 2,
+    "name": "Шины 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Пример"
+    }
+   },
+   {
+    "id": 3,
+    "name": "ПС1",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Пример"
+    }
+   },
+   {
+    "id": 4,
+    "name": "ПС2",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Пример"
+    }
+   },
+   {
+    "id": 5,
+    "name": "Отпайка Т2",
+    "u_nom": 15.75,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Пример"
+    }
+   },
+   {
+    "id": 6,
+    "name": "Соб. нужды 1",
+    "u_nom": 6.3,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Пример"
+    }
+   },
+   {
+    "id": 7,
+    "name": "Соб. нужды 2",
+    "u_nom": 6.3,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Пример"
+    }
+   },
+   {
+    "id": 8,
+    "name": "Нагрузка S3",
+    "u_nom": 10.5,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Пример"
+    }
+   },
+   {
+    "id": 9,
+    "name": "Система 500",
+    "u_nom": 500.0,
+    "kind": "SLACK",
+    "u_set": 500.0,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Пример"
+    }
+   }
+  ],
+  "branches": [
+   {
+    "id": 1,
+    "from_bus": 2,
+    "to_bus": 1,
+    "r": 0.51,
+    "x": 21.2,
+    "b": 0,
+    "g": 0.0,
+    "ratio": 14.6,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "label": "Т1 ТДЦ-250000/220"
+    }
+   },
+   {
+    "id": 2,
+    "from_bus": 1,
+    "to_bus": 5,
+    "r": 0.023,
+    "x": 0.13,
+    "b": 0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "label": "Т2 ВН ТРДНС-25000/35"
+    }
+   },
+   {
+    "id": 3,
+    "from_bus": 5,
+    "to_bus": 6,
+    "r": 0.046,
+    "x": 1.82,
+    "b": 0,
+    "g": 0.0,
+    "ratio": 2.5,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "label": "Т2 НН1"
+    }
+   },
+   {
+    "id": 4,
+    "from_bus": 5,
+    "to_bus": 7,
+    "r": 0.046,
+    "x": 1.82,
+    "b": 0,
+    "g": 0.0,
+    "ratio": 2.5,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "label": "Т2 НН2"
+    }
+   },
+   {
+    "id": 5,
+    "from_bus": 2,
+    "to_bus": 3,
+    "r": 3.0,
+    "x": 20.7,
+    "b": 137,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "label": "Л1 цепь 1 АС-500 50 км"
+    }
+   },
+   {
+    "id": 6,
+    "from_bus": 2,
+    "to_bus": 3,
+    "r": 3.0,
+    "x": 20.7,
+    "b": 137,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "label": "Л1 цепь 2"
+    }
+   },
+   {
+    "id": 7,
+    "from_bus": 3,
+    "to_bus": 4,
+    "r": 5.4,
+    "x": 37.2,
+    "b": 247,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "label": "Л2 цепь 1 АС-500 90 км"
+    }
+   },
+   {
+    "id": 8,
+    "from_bus": 3,
+    "to_bus": 4,
+    "r": 5.4,
+    "x": 37.2,
+    "b": 247,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "label": "Л2 цепь 2"
+    }
+   },
+   {
+    "id": 9,
+    "from_bus": 3,
+    "to_bus": 8,
+    "r": 0.51,
+    "x": 21.2,
+    "b": 0,
+    "g": 0.0,
+    "ratio": 21.9,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "label": "Т3 ТДЦ-250000/220"
+    }
+   },
+   {
+    "id": 10,
+    "from_bus": 9,
+    "to_bus": 4,
+    "r": 4.2,
+    "x": 120.0,
+    "b": 0,
+    "g": 0.0,
+    "ratio": 2.17,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "label": "Т4 АТДЦН-500000/500/220"
+    }
+   }
+  ],
+  "generators": [
+   {
+    "id": 1,
+    "bus": 1,
+    "p": 190.0,
+    "q_min": -12.0,
+    "q_max": 124.0,
+    "s_nom": 235.29411764705884,
+    "model": "classic",
+    "xd1": 0.29,
+    "h": 3.7,
+    "d": 0.0,
+    "extra": {
+     "label": "Г ТГВ-200-2У3",
+     "xd": 1.84,
+     "xd2": 0.19,
+     "xq": 1.8,
+     "td01": 6.85,
+     "u_nom": 15.75
+    },
+    "in_service": true,
+    "catalog_ref": null
+   }
+  ],
+  "loads": [
+   {
+    "id": 1,
+    "bus": 6,
+    "p": 8.0,
+    "q": 5.0,
+    "model": "const_pq",
+    "extra": {
+     "label": "S1",
+     "object": "load"
+    },
+    "in_service": true
+   },
+   {
+    "id": 2,
+    "bus": 7,
+    "p": 8.0,
+    "q": 5.0,
+    "model": "const_pq",
+    "extra": {
+     "label": "S2",
+     "object": "load"
+    },
+    "in_service": true
+   },
+   {
+    "id": 3,
+    "bus": 8,
+    "p": 120.0,
+    "q": 75.0,
+    "model": "const_pq",
+    "extra": {
+     "label": "S3",
+     "object": "load"
+    },
+    "in_service": true
+   }
+  ],
+  "extra": {
+   "sc": {
+    "systems": {
+     "9": {
+      "sk": 1000000.0,
+      "x_r": 10.0
+     }
+    }
+   }
+  },
+  "layout": {
+   "bus:1": {
+    "x": 0.0,
+    "y": 0.0,
+    "size": 6,
+    "vert": false
+   },
+   "bus:2": {
+    "x": 20.0,
+    "y": 0.0,
+    "size": 6,
+    "vert": false
+   },
+   "bus:3": {
+    "x": 45.0,
+    "y": 0.0,
+    "size": 6,
+    "vert": false
+   },
+   "bus:4": {
+    "x": 70.0,
+    "y": 0.0,
+    "size": 6,
+    "vert": false
+   },
+   "bus:5": {
+    "x": 0.0,
+    "y": 15.0,
+    "size": 6,
+    "vert": false
+   },
+   "bus:6": {
+    "x": -8.0,
+    "y": 28.0,
+    "size": 6,
+    "vert": false
+   },
+   "bus:7": {
+    "x": 8.0,
+    "y": 28.0,
+    "size": 6,
+    "vert": false
+   },
+   "bus:8": {
+    "x": 45.0,
+    "y": 20.0,
+    "size": 6,
+    "vert": false
+   },
+   "bus:9": {
+    "x": 90.0,
+    "y": 0.0,
+    "size": 6,
+    "vert": false
+   }
+  }
+ }
+}

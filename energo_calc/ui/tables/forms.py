@@ -407,6 +407,8 @@ class TableForm(QWidget):
             self.view.horizontalHeader().show()
             self.view.horizontalHeader().setSectionResizeMode(QHeaderView.Interactive)
             self.view.verticalHeader().setDefaultAlignment(Qt.AlignCenter)
+            # ширина по первым 200 строкам: на сети в 2000 узлов полный перебор ячеек занимал 5–10 с
+            self.view.horizontalHeader().setResizeContentsPrecision(200)
             self.view.resizeColumnsToContents()
             for c in range(self.model.columnCount()):
                 self.view.setColumnWidth(c, max(40, min(170, self.view.columnWidth(c) + 4)))

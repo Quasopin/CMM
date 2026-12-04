@@ -1,6 +1,6 @@
 """Модель Qt над описанием таблицы: горизонтальный вид или карточка одной записи."""
 
-from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt, Signal
+from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt, QTimer, Signal
 from PySide6.QtGui import QBrush, QColor, QFont
 
 from . import grid, logic
@@ -45,7 +45,28 @@ class RecordModel(QAbstractTableModel):
         self._shape = (self.rowCount(), self.columnCount())
 
     # ---- записи ----
+    def _cache_key(self) -> tuple:
+        n = self.ctx.net
+        return (id(n), len(n.buses), len(n.branches), len(n.generators), len(n.loads), self.vertical,
+                self.filter_text, self.sort_col, self.sort_desc)
+
+    def drop_cache(self) -> None:
+        self._objs = None
+
     def objects(self) -> list:
+        """Строки таблицы. Список запоминается до конца текущего прохода цикла событий Qt: отрисовка
+        и подбор ширины столбцов спрашивают его на каждую ячейку, а фильтр по виду объекта перебирает всю сеть.
+        Правка из таблицы и любое изменение числа объектов сбрасывают запомненный список."""
+        key = self._cache_key()
+        cached = getattr(self, "_objs", None)
+        if cached is not None and cached[0] == key:
+            return cached[1]
+        objs = self._objects()
+        self._objs = (key, objs)
+        QTimer.singleShot(0, self.drop_cache)
+        return objs
+
+    def _objects(self) -> list:
         objs = self.spec.rows(self.ctx.net)
         if self.vertical:
             return objs
@@ -119,6 +140,7 @@ class RecordModel(QAbstractTableModel):
 
     def reload(self) -> None:
         """При неизменном размере таблицы текущая ячейка и выделение сохраняются."""
+        self.drop_cache()
         self.record = min(self.record, max(len(self.objects()) - 1, 0))
         shape = (self.rowCount(), self.columnCount())
         if shape == self._shape and all(shape):
@@ -248,6 +270,7 @@ class RecordModel(QAbstractTableModel):
         return self.write(self.col_at(index), obj, value)
 
     def write(self, col, obj, value) -> bool:
+        self.drop_cache()
         try:
             logic.write(col, self.ctx, obj, value)
         except TableError as e:

@@ -1,0 +1,677 @@
+{
+ "format": "energo_calc",
+ "version": 1,
+ "network": {
+  "name": "Демо-сеть 10 узлов",
+  "f_nom": 50.0,
+  "s_base": 100.0,
+  "buses": [
+   {
+    "id": 1,
+    "name": "ПС 1-1",
+    "u_nom": 110.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "Строка 1"
+    }
+   },
+   {
+    "id": 2,
+    "name": "ПС 1-1 10",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "Строка 1"
+    }
+   },
+   {
+    "id": 3,
+    "name": "ПС 1-2",
+    "u_nom": 110.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СВ",
+     "subscheme": "Строка 1"
+    }
+   },
+   {
+    "id": 4,
+    "name": "ПС 1-2 10",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СВ",
+     "subscheme": "Строка 1"
+    }
+   },
+   {
+    "id": 5,
+    "name": "ПС 2-1",
+    "u_nom": 110.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район ЮЗ",
+     "subscheme": "Строка 2"
+    }
+   },
+   {
+    "id": 6,
+    "name": "ПС 2-1 10",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район ЮЗ",
+     "subscheme": "Строка 2"
+    }
+   },
+   {
+    "id": 7,
+    "name": "ПС 2-2",
+    "u_nom": 110.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район ЮВ",
+     "subscheme": "Строка 2"
+    }
+   },
+   {
+    "id": 8,
+    "name": "ПС 2-2 10",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район ЮВ",
+     "subscheme": "Строка 2"
+    }
+   },
+   {
+    "id": 9,
+    "name": "УПС 1-1 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ"
+    }
+   },
+   {
+    "id": 10,
+    "name": "УПС 1-1 НН",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ"
+    }
+   },
+   {
+    "id": 11,
+    "name": "Звезда АТ УПС 1-1",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "star": "auto",
+     "region": "Район СЗ"
+    }
+   },
+   {
+    "id": 12,
+    "name": "Г1 ЭС 1-1",
+    "u_nom": 15.75,
+    "kind": "PV",
+    "u_set": 15.0,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ"
+    }
+   },
+   {
+    "id": 13,
+    "name": "Система 500",
+    "u_nom": 500.0,
+    "kind": "SLACK",
+    "u_set": 500.0,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ"
+    }
+   }
+  ],
+  "branches": [
+   {
+    "id": 1,
+    "from_bus": 1,
+    "to_bus": 2,
+    "r": 4.39111328125,
+    "x": 86.677906607048,
+    "b": 8.468809073724007,
+    "g": 1.4366729678638943,
+    "ratio": 11.19890909090909,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2009",
+    "extra": {
+     "label": "Т ПС 1-1",
+     "s_nom": 16.0,
+     "u_hv": 115.0,
+     "u_lv": 11.0,
+     "pk": 85.0,
+     "px": 19.0,
+     "uk": 10.5,
+     "ix": 0.7,
+     "i_dop": 84.0,
+     "tap": 4
+    }
+   },
+   {
+    "id": 2,
+    "from_bus": 3,
+    "to_bus": 4,
+    "r": 4.39111328125,
+    "x": 86.677906607048,
+    "b": 8.468809073724007,
+    "g": 1.4366729678638943,
+    "ratio": 11.19890909090909,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2009",
+    "extra": {
+     "label": "Т ПС 1-2",
+     "s_nom": 16.0,
+     "u_hv": 115.0,
+     "u_lv": 11.0,
+     "pk": 85.0,
+     "px": 19.0,
+     "uk": 10.5,
+     "ix": 0.7,
+     "i_dop": 84.0,
+     "tap": 4
+    }
+   },
+   {
+    "id": 3,
+    "from_bus": 5,
+    "to_bus": 6,
+    "r": 4.39111328125,
+    "x": 86.677906607048,
+    "b": 8.468809073724007,
+    "g": 1.4366729678638943,
+    "ratio": 11.19890909090909,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2009",
+    "extra": {
+     "label": "Т ПС 2-1",
+     "s_nom": 16.0,
+     "u_hv": 115.0,
+     "u_lv": 11.0,
+     "pk": 85.0,
+     "px": 19.0,
+     "uk": 10.5,
+     "ix": 0.7,
+     "i_dop": 84.0,
+     "tap": 4
+    }
+   },
+   {
+    "id": 4,
+    "from_bus": 7,
+    "to_bus": 8,
+    "r": 4.39111328125,
+    "x": 86.677906607048,
+    "b": 8.468809073724007,
+    "g": 1.4366729678638943,
+    "ratio": 11.19890909090909,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2009",
+    "extra": {
+     "label": "Т ПС 2-2",
+     "s_nom": 16.0,
+     "u_hv": 115.0,
+     "u_lv": 11.0,
+     "pk": 85.0,
+     "px": 19.0,
+     "uk": 10.5,
+     "ix": 0.7,
+     "i_dop": 84.0,
+     "tap": 4
+    }
+   },
+   {
+    "id": 5,
+    "from_bus": 1,
+    "to_bus": 3,
+    "r": 1.022443696057762,
+    "x": 3.422228900028047,
+    "b": 23.744353602663733,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1015",
+    "extra": {
+     "label": "ВЛ ПС 1-1 - ПС 1-2",
+     "length": 8.4,
+     "i_dop": 605
+    }
+   },
+   {
+    "id": 6,
+    "from_bus": 1,
+    "to_bus": 5,
+    "r": 1.5976535326777843,
+    "x": 5.347518022599196,
+    "b": 37.102532453095655,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1015",
+    "extra": {
+     "label": "ВЛ ПС 1-1 - ПС 2-1",
+     "length": 13.2,
+     "i_dop": 605
+    }
+   },
+   {
+    "id": 7,
+    "from_bus": 3,
+    "to_bus": 7,
+    "r": 1.099715295375292,
+    "x": 3.680865244851184,
+    "b": 25.538842809955128,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1015",
+    "extra": {
+     "label": "ВЛ ПС 1-2 - ПС 2-2",
+     "length": 9.1,
+     "i_dop": 605
+    }
+   },
+   {
+    "id": 8,
+    "from_bus": 5,
+    "to_bus": 7,
+    "r": 1.58440186263493,
+    "x": 5.303163259232618,
+    "b": 36.79478705788557,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1015",
+    "extra": {
+     "label": "ВЛ ПС 2-1 - ПС 2-2",
+     "length": 13.1,
+     "i_dop": 605
+    }
+   },
+   {
+    "id": 9,
+    "from_bus": 9,
+    "to_bus": 11,
+    "r": 0.22006399999999998,
+    "x": 24.9688,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.0,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ УПС 1-1 HV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 10,
+    "from_bus": 11,
+    "to_bus": 1,
+    "r": 0.22006399999999998,
+    "x": -1.6927999999999976,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ УПС 1-1 MV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 11,
+    "from_bus": 11,
+    "to_bus": 10,
+    "r": 0.22006399999999998,
+    "x": 45.7056,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 20.90909090909091,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ УПС 1-1 LV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 12,
+    "from_bus": 9,
+    "to_bus": 12,
+    "r": 0.5622144,
+    "x": 25.76202602191902,
+    "b": 21.34417048015846,
+    "g": 3.534594631514241,
+    "ratio": 15.365079365079366,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2019",
+    "extra": {
+     "label": "Т1 блока ЭС 1-1",
+     "s_nom": 250.0,
+     "u_hv": 242.0,
+     "u_lv": 15.75,
+     "pk": 600.0,
+     "px": 207.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1
+    }
+   },
+   {
+    "id": 13,
+    "from_bus": 13,
+    "to_bus": 9,
+    "r": 0.95,
+    "x": 59.99247869524979,
+    "b": 3.0,
+    "g": 0.6,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2097",
+    "extra": {
+     "label": "АТ связи 500/220",
+     "s_nom": 500.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 950.0,
+     "px": 150.0,
+     "uk": 12.0,
+     "ix": 0.15,
+     "i_dop": 577.4
+    }
+   }
+  ],
+  "generators": [
+   {
+    "id": 1,
+    "bus": 12,
+    "p": 8.4,
+    "q_min": -60.0,
+    "q_max": 124.0,
+    "s_nom": 235.29,
+    "model": "classic",
+    "xd1": 0.295,
+    "h": 3.2,
+    "d": 2.0,
+    "extra": {
+     "xq": 2.11,
+     "xq1": 0.5,
+     "xq2": 0.19,
+     "x2": 0.232,
+     "xl": 0.143,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 6.4,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 2.11,
+     "xd2": 0.19,
+     "td01": 6.6,
+     "code": 3005,
+     "label": "Г1 ЭС 1-1",
+     "u_nom": 15.75
+    },
+    "in_service": true,
+    "catalog_ref": "3005"
+   }
+  ],
+  "loads": [
+   {
+    "id": 1,
+    "bus": 2,
+    "p": 2.31,
+    "q": 0.86,
+    "model": "static_char",
+    "extra": {
+     "label": "Нагр. 1-1",
+     "object": "load",
+     "region": "Район СЗ",
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 2,
+    "bus": 4,
+    "p": 3.13,
+    "q": 1.13,
+    "model": "const_pq",
+    "extra": {
+     "label": "Нагр. 1-2",
+     "object": "load",
+     "region": "Район СВ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 3,
+    "bus": 6,
+    "p": 2.84,
+    "q": 1.15,
+    "model": "const_pq",
+    "extra": {
+     "label": "Нагр. 2-1",
+     "object": "load",
+     "region": "Район ЮЗ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 4,
+    "bus": 8,
+    "p": 1.64,
+    "q": 0.7,
+    "model": "const_pq",
+    "extra": {
+     "label": "Нагр. 2-2",
+     "object": "load",
+     "region": "Район ЮВ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 5,
+    "bus": 10,
+    "p": 0.0,
+    "q": 10.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 1-1",
+     "s_nom": 10.0,
+     "u_nom": 11.0
+    },
+    "in_service": true
+   }
+  ],
+  "extra": {
+   "sc": {
+    "systems": {
+     "13": {
+      "sk": 5000.0,
+      "x_r": 15.0
+     }
+    }
+   }
+  },
+  "layout": {
+   "bus:1": {
+    "x": 0,
+    "y": 0,
+    "size": 8,
+    "vert": false
+   },
+   "bus:2": {
+    "x": -14,
+    "y": 14,
+    "size": 5,
+    "vert": false
+   },
+   "branch:1": {
+    "points": []
+   },
+   "bus:3": {
+    "x": 40,
+    "y": 0,
+    "size": 8,
+    "vert": false
+   },
+   "bus:4": {
+    "x": 26,
+    "y": 14,
+    "size": 5,
+    "vert": false
+   },
+   "branch:2": {
+    "points": []
+   },
+   "bus:5": {
+    "x": 0,
+    "y": 40,
+    "size": 8,
+    "vert": false
+   },
+   "bus:6": {
+    "x": -14,
+    "y": 54,
+    "size": 5,
+    "vert": false
+   },
+   "branch:3": {
+    "points": []
+   },
+   "bus:7": {
+    "x": 40,
+    "y": 40,
+    "size": 8,
+    "vert": false
+   },
+   "bus:8": {
+    "x": 26,
+    "y": 54,
+    "size": 5,
+    "vert": false
+   },
+   "branch:4": {
+    "points": []
+   },
+   "branch:5": {
+    "points": []
+   },
+   "branch:6": {
+    "points": []
+   },
+   "branch:7": {
+    "points": []
+   },
+   "branch:8": {
+    "points": []
+   },
+   "bus:9": {
+    "x": 18,
+    "y": -16,
+    "size": 8,
+    "vert": false
+   },
+   "bus:10": {
+    "x": 30,
+    "y": -6,
+    "size": 4,
+    "vert": false
+   },
+   "bus:11": {
+    "x": 20,
+    "y": -6,
+    "size": 0,
+    "vert": false,
+    "label": {
+     "hidden": true
+    }
+   },
+   "branch:9": {
+    "points": []
+   },
+   "branch:10": {
+    "points": []
+   },
+   "branch:11": {
+    "points": []
+   },
+   "bus:12": {
+    "x": 6,
+    "y": -30,
+    "size": 4,
+    "vert": false
+   },
+   "branch:12": {
+    "points": []
+   },
+   "bus:13": {
+    "x": 18,
+    "y": -40,
+    "size": 8,
+    "vert": false
+   },
+   "branch:13": {
+    "points": []
+   }
+  }
+ }
+}
