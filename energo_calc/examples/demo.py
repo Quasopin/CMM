@@ -22,7 +22,7 @@ from ..core.model import Branch, Bus, Generator, Load, Network
 from ..db import Database, gen_fields, line_rxb, trafo3_star, trafo_rxgb
 
 CW = 22  # шаг решётки ПС по горизонтали в единицах сетки
-ROW, ROW_HUB = 20, 42  # шаг строк: обычный и перед строкой узловых ПС, над которой блоки станций
+ROW, ROW_HUB = 20, 44  # шаг строк: обычный и перед строкой узловых ПС, над которой блоки станций
 HUB = 4  # узловая ПС 220 кВ через столько ПС по строке и столбцу
 
 
@@ -146,14 +146,15 @@ def _make(rows: int, cols: int, seed: int, n: int) -> Network:
         reg = a.extra["region"]
         # над шиной 110 кВ: шина 220 кВ с x+3, звезда АТ на вертикали x+5, вертикальная шина НН справа
         x, y = c * CW, ys[r]
-        h = B.bus(f"УПС {r + 1}-{c + 1} 220", 220.0, x + 3, y - 12, 7, region=reg)
-        lv = B.bus(f"УПС {r + 1}-{c + 1} НН", 10.0, x + 9, y - 8, 4, vert=True, region=reg)
-        B.trafo3(h, a, lv, "at", f"АТ УПС {r + 1}-{c + 1}", x + 5, y - 6,
-                 {"hv": [(x + 5, y - 9)], "mv": [(x + 5, y - 3)]})
+        # всё вниз от шин: шина 220 кВ, под ней звезда АТ на вертикали x+5 и шина 110 кВ; шина НН сбоку от звезды
+        h = B.bus(f"УПС {r + 1}-{c + 1} 220", 220.0, x + 3, y - 18, 7, region=reg)
+        lv = B.bus(f"УПС {r + 1}-{c + 1} НН", 10.0, x + 8, y - 9, 3, region=reg)
+        B.trafo3(h, a, lv, "at", f"АТ УПС {r + 1}-{c + 1}", x + 5, y - 9,
+                 {"hv": [(x + 5, y - 13)], "mv": [(x + 5, y - 4)]})
         B.net.loads.append(Load(len(B.net.loads) + 1, lv.id, 0.0, 10.0, model="const_z",
                                 extra={"object": "shunt_reactor", "label": f"ШР {r + 1}-{c + 1}", "s_nom": 10.0,
                                        "u_nom": 11.0}))
-        B.net.layout[f"load:{len(B.net.loads)}"] = {"ax": 2, "dx": 3, "dy": 0}
+        B.net.layout[f"load:{len(B.net.loads)}"] = {"ax": 1.5, "dx": 0, "dy": 3}
         hubs[r, c] = h
     hub_keys = list(hubs)
     for (r, c) in hub_keys:  # решётка 220 кВ по соседним узловым ПС
@@ -162,7 +163,7 @@ def _make(rows: int, cols: int, seed: int, n: int) -> Network:
                 km = HUB * 15.0 * rnd.uniform(0.9, 1.2)
                 x, y, y2 = c * CW, ys[r], ys[r + dr]
                 # по строке прямо от конца шины к началу соседней; по столбцу обходом слева, между столбцами ПС
-                pts = [] if dr == 0 else [(x + 4, y - 15), (x - 5, y - 15), (x - 5, y2 - 15), (x + 4, y2 - 15)]
+                pts = [] if dr == 0 else [(x + 4, y - 21), (x - 5, y - 21), (x - 5, y2 - 21), (x + 4, y2 - 21)]
                 B.line(hubs[r, c], hubs[r + dr, c + dc], "l220", km, pts=pts)
     # станции: на каждой второй узловой ПС, начиная со второй; P на 85 % нагрузки
     load_p = sum(ld.p for ld in B.net.loads)
@@ -172,27 +173,26 @@ def _make(rows: int, cols: int, seed: int, n: int) -> Network:
     for (r, c) in plants:
         h = hubs[r, c]
         x, y = c * CW, ys[r]
-        shift = 1 if (r, c) == hub_keys[0] else 0  # над первой узловой ПС место у ввода от системы 500 кВ
-        B.net.layout[f"bus:{h.id}"]["size"] = 5 + 4 * (units + shift)  # блоки стоят над шиной 220 кВ через 4
+        B.net.layout[f"bus:{h.id}"]["size"] = 17 + 4 * (units - 1)  # блоки висят под шиной 220 кВ справа от АТ через 4
         for j in range(units):
-            gx = x + 7 + 4 * (j + shift)
-            gb = B.bus(f"Г{j + 1} ЭС {r + 1}-{c + 1}", 15.75, gx - 2, y - 24, 4, region=h.extra["region"])
+            gx = x + 18 + 4 * j
+            gb = B.bus(f"Г{j + 1} ЭС {r + 1}-{c + 1}", 15.75, gx - 2, y - 10, 4, region=h.extra["region"])
             gb.kind, gb.u_set = "PV", 15.0
-            B.trafo2(h, gb, "tg", f"Т{j + 1} блока ЭС {r + 1}-{c + 1}", pts=[(gx, y - 18)])
+            B.trafo2(h, gb, "tg", f"Т{j + 1} блока ЭС {r + 1}-{c + 1}", pts=[(gx, y - 14)])
             f = gen_fields(ge["params"])
             g = Generator(len(B.net.generators) + 1, gb.id, round(0.85 * load_p / len(plants) / units, 1),
                           q_min=-60.0, q_max=124.0, s_nom=f["s_nom"], xd1=f["xd1"], h=f["h"], d=2.0, model="avr",
                           extra={**f["extra"], "label": f"Г{j + 1} ЭС {r + 1}-{c + 1}", "u_nom": 15.75})
             g.catalog_ref = str(ge["code"])
             B.net.generators.append(g)
-            B.leaf(f"gen:{g.id}", 2, -3)
+            B.leaf(f"gen:{g.id}", 2, 3)
     # энергосистема 500 кВ у первой узловой ПС
     r, c = hub_keys[0]
     h = hubs[r, c]
     x, y = c * CW, ys[r]
-    s500 = B.bus("Система 500", 500.0, x + 5, y - 24, 3, region=h.extra["region"])
+    s500 = B.bus("Система 500", 500.0, x + 5, y - 27, 3, region=h.extra["region"])
     s500.kind, s500.u_set = "SLACK", 500.0
-    B.trafo2(s500, h, "at500", "АТ связи 500/220", pts=[(x + 7, y - 18)])
+    B.trafo2(s500, h, "at500", "АТ связи 500/220", pts=[(x + 7, y - 23)])
     B.net.extra["sc"] = {"systems": {str(s500.id): {"sk": 5000.0, "x_r": 15.0}}}
     return B.net
 
