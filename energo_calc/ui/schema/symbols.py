@@ -90,11 +90,12 @@ _RPN = px("rpn_arrow", "length") / 2 / math.sqrt(2)
 AUTO_ARROW = ((-_RPN + 6, 4 + _RPN), (_RPN + 6, 4 - _RPN))  # стрелка РПН 20 мм под 45° по ГОСТ 2.723
 
 
-def _windings(painter, kind: str, c1, c2) -> None:
+def _windings(painter, kind: str, c1, c2, c3=None) -> None:
+    """Обмотки цветом своих сторон: первая ВН c1, остальные c2; у трёхобмоточного боковая обмотка СН c3."""
     circles = [(V(dx, dy), r) for dx, dy, r in TRAFO_CIRCLES[kind]]
     _blank_circles(painter, circles)
     for i, (center, r) in enumerate(circles):
-        _circle(painter, center, r, c1 if i == 0 else c2)
+        _circle(painter, center, r, c1 if i == 0 else (c3 if i == 2 and c3 is not None else c2))
 
 
 def trafo2(painter, ang, c1, c2) -> None:
@@ -102,9 +103,9 @@ def trafo2(painter, ang, c1, c2) -> None:
     _windings(painter, "trafo2", c1, c2)
 
 
-def trafo3(painter, ang, c1, c2) -> None:
+def trafo3(painter, ang, c1, c2, c3=None) -> None:
     """Трёхобмоточный трансформатор: ВН и НН по оси, обмотка СН сбоку."""
-    _windings(painter, "trafo3", c1, c2)
+    _windings(painter, "trafo3", c1, c2, c3)
 
 
 def trafo_split(painter, ang, c1, c2) -> None:
@@ -221,7 +222,7 @@ def branch_symbol(br) -> str:
     return br.kind if br.kind in BRANCH_SYMBOLS else ""
 
 
-def draw_branch_symbol(painter, kind: str, at: QPointF, ang: float, c1, c2, off: bool = False) -> None:
+def draw_branch_symbol(painter, kind: str, at: QPointF, ang: float, c1, c2, off: bool = False, c3=None) -> None:
     fn = BRANCH_SYMBOLS.get(kind)
     if fn is None:
         return
@@ -230,6 +231,8 @@ def draw_branch_symbol(painter, kind: str, at: QPointF, ang: float, c1, c2, off:
     painter.rotate(ang)
     if fn is breaker:
         fn(painter, ang, c1, c2, off)
+    elif c3 is not None and fn is trafo3:
+        fn(painter, ang, c1, c2, c3)
     else:
         fn(painter, ang, c1, c2)
     painter.restore()

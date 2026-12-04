@@ -230,6 +230,18 @@ class BusItem(SchemaItem):
             c2 = self.color(low.obj.u_nom)
         return ang, c1, c2
 
+    def winding_color(self, role: str):
+        """Цвет обмотки звезды по напряжению шины, к которой идёт её вывод; None, если вывода нет."""
+        sch = self.sch
+        if sch is None:
+            return None
+        for br in sch.net.branches:
+            if self.obj.id in (br.from_bus, br.to_bus) and br.extra.get("winding") == role:
+                other = br.to_bus if br.from_bus == self.obj.id else br.from_bus
+                if (it := sch.items_by_key.get(f"bus:{other}")) is not None:
+                    return self.color(it.obj.u_nom)
+        return None
+
     def label_box(self) -> QRectF:
         if self.is_dot():
             return QRectF(-5, -5, 10, 10)
@@ -335,13 +347,14 @@ class BusItem(SchemaItem):
         if self.on("geometry"):
             if self.star():
                 ang, c1, c2 = self.star_geometry()
+                c3 = self.winding_color("mv")
                 if self.isSelected():
-                    c1 = c2 = c
+                    c1 = c2 = c3 = c
                 painter.save()
                 painter.rotate(ang)
                 if self.star_mirror(ang):  # обмотка СН со стороны своей шины
                     painter.scale(1, -1)
-                symbols.draw_branch_symbol(painter, self.star(), QPointF(0, 0), 0.0, c1, c2)
+                symbols.draw_branch_symbol(painter, self.star(), QPointF(0, 0), 0.0, c1, c2, c3=c3)
                 painter.restore()
             elif self.is_dot():
                 painter.setPen(QPen(c, 2))
@@ -404,7 +417,12 @@ class BranchItem(SchemaItem):
             # выход из шины и вход в шину перпендикулярно ей, без косых участков; у звезды прямо от обмотки
             pts = orthogonal([*head, *bends, *tail], sv, ev)
         self._pts = pts
-        self._u = (a.obj.u_nom, b.obj.u_nom)
+        ua, ub = a.obj.u_nom, b.obj.u_nom
+        if a.star():  # вывод обмотки от звезды целиком цвета своей стороны, а не ВН звезды
+            ua = ub
+        if b.star():
+            ub = ua
+        self._u = (ua, ub)
         self._star_end = (bool(a.star()), bool(b.star()))  # у звезды трансформатора выключателя нет
         path = QPainterPath(pts[0])
         for p in pts[1:]:
