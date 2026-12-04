@@ -1,8 +1,8 @@
 """Графическое меню «Подключить», как в EnergyCS: сетка значков, подсказка снизу, выбор кликом или клавишей.
 
 Открывается кликом по пустому месту схемы в режиме редактирования, клавишей Ins или из контекстного меню.
-Значки стоят как клавиши клавиатуры, по справке EnergyCS рис. 73: ряд 1–6, ряд Q–Y, ряд A–H, ряд Z–V.
-Узел, которого в меню EnergyCS нет, на клавише 0.
+Клавиши как в EnergyCS, рис. 73 справки: 1–6, W, R, Y, D, F, G, Z, V; узел, которого там нет, на клавише 0.
+Значки стоят ровной сеткой по группам: узел и ветви, трансформаторы, объекты узла; клавиша подписана под значком.
 """
 
 from PySide6.QtCore import QPointF, QSize, Qt, Signal
@@ -12,17 +12,17 @@ from PySide6.QtWidgets import QDialog, QGridLayout, QHBoxLayout, QLabel, QToolBu
 from .. import theme
 from . import symbols
 
-# инструмент схемы, название, клавиша; место в сетке по клавише из KEY_ROWS
+# инструмент схемы, название, клавиша; порядок задаёт место в сетке по COLUMNS в ряд
 ITEMS = [
-    ("rx", "Ветвь R+jX, G+jB, Кт", "1"),
-    ("switch", "Выключатель", "2"),
+    ("bus", "Узел", "0"),
     ("line", "Линия", "3"),
+    ("switch", "Выключатель", "2"),
+    ("rx", "Ветвь R+jX, G+jB, Кт", "1"),
+    ("reactor", "Реактор токоограничивающий", "R"),
     ("trafo", "Трансформатор двухобмоточный", "4"),
     ("split", "Трансформатор с расщеплённой обмоткой", "5"),
     ("trafo3", "Трансформатор трёхобмоточный", "6"),
-    ("bus", "Узел", "0"),
     ("auto", "Автотрансформатор", "W"),
-    ("reactor", "Реактор токоограничивающий", "R"),
     ("shunt_reactor", "Реактор шунтирующий", "Y"),
     ("gen", "Генератор", "D"),
     ("sd", "Синхронный двигатель", "F"),
@@ -30,13 +30,14 @@ ITEMS = [
     ("bsk", "Батарея конденсаторов", "Z"),
     ("load", "Нагрузка", "V"),
 ]
-KEY_ROWS = ("1234560", "QWERTY", "ASDFGH", "ZXCV")
+COLUMNS = 5
 LEAF = {"gen", "load", "sd", "ad", "shunt_reactor", "bsk"}
 BRANCH_ICON = {"trafo": "trafo2", "rx": "none"}
 
 
 def grid_pos(key: str) -> tuple[int, int]:
-    return next((r, row.index(key)) for r, row in enumerate(KEY_ROWS) if key in row)
+    i = next(n for n, it in enumerate(ITEMS) if it[2] == key)
+    return divmod(i, COLUMNS)
 
 
 ICON = 40
@@ -89,6 +90,9 @@ class ConnectMenu(QDialog):
             b = QToolButton()
             b.setIcon(icon_for(tool))
             b.setIconSize(QSize(ICON, ICON))
+            b.setText(key)
+            b.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
+            b.setFixedSize(ICON + 12, ICON + 26)
             b.setAutoRaise(True)
             b.setToolTip(f"{name}  клавиша {key}")
             b.clicked.connect(lambda _=False, t=tool: self._pick(t))
