@@ -1,0 +1,10092 @@
+{
+ "format": "energo_calc",
+ "version": 1,
+ "network": {
+  "name": "ЕЭС РК, проверочная схема 100 узлов",
+  "f_nom": 50.0,
+  "s_base": 100.0,
+  "buses": [
+   {
+    "id": 1,
+    "name": "Экибастузская 1150",
+    "u_nom": 1150.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Экибастузская"
+    }
+   },
+   {
+    "id": 2,
+    "name": "Экибастузская 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Экибастузская"
+    }
+   },
+   {
+    "id": 3,
+    "name": "Экибастузская 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Экибастузская"
+    }
+   },
+   {
+    "id": 4,
+    "name": "Экибастузская ГРЭС-1 500",
+    "u_nom": 500.0,
+    "kind": "SLACK",
+    "u_set": 510.0,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Экибастузская ГРЭС-1",
+     "label_kind": "БШМ"
+    }
+   },
+   {
+    "id": 5,
+    "name": "Экибастузская ГРЭС-2 500",
+    "u_nom": 500.0,
+    "kind": "PV",
+    "u_set": 515.0,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Экибастузская ГРЭС-2"
+    }
+   },
+   {
+    "id": 6,
+    "name": "Аксуская ГРЭС 500",
+    "u_nom": 500.0,
+    "kind": "PV",
+    "u_set": 515.0,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Аксуская ГРЭС"
+    }
+   },
+   {
+    "id": 7,
+    "name": "Аксуская ГРЭС 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Аксуская ГРЭС"
+    }
+   },
+   {
+    "id": 8,
+    "name": "Павлодар 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Павлодар"
+    }
+   },
+   {
+    "id": 9,
+    "name": "Павлодар 110",
+    "u_nom": 110.0,
+    "kind": "PV",
+    "u_set": 113.3,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Павлодар"
+    }
+   },
+   {
+    "id": 10,
+    "name": "Кокшетауская 1150",
+    "u_nom": 1150.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Акмолинские МЭС",
+     "subscheme": "Кокшетауская"
+    }
+   },
+   {
+    "id": 11,
+    "name": "Кокшетауская 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Акмолинские МЭС",
+     "subscheme": "Кокшетауская"
+    }
+   },
+   {
+    "id": 12,
+    "name": "Кокшетауская 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Акмолинские МЭС",
+     "subscheme": "Кокшетауская"
+    }
+   },
+   {
+    "id": 13,
+    "name": "Петропавловск 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Акмолинские МЭС",
+     "subscheme": "Петропавловск"
+    }
+   },
+   {
+    "id": 14,
+    "name": "Петропавловск 110",
+    "u_nom": 110.0,
+    "kind": "PV",
+    "u_set": 113.3,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Акмолинские МЭС",
+     "subscheme": "Петропавловск"
+    }
+   },
+   {
+    "id": 15,
+    "name": "Акмола 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Акмолинские МЭС",
+     "subscheme": "Акмола"
+    }
+   },
+   {
+    "id": 16,
+    "name": "Акмола 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Акмолинские МЭС",
+     "subscheme": "Акмола"
+    }
+   },
+   {
+    "id": 17,
+    "name": "Акмола 110",
+    "u_nom": 110.0,
+    "kind": "PV",
+    "u_set": 113.3,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Акмолинские МЭС",
+     "subscheme": "Акмола"
+    }
+   },
+   {
+    "id": 18,
+    "name": "Есиль 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Акмолинские МЭС",
+     "subscheme": "Есиль"
+    }
+   },
+   {
+    "id": 19,
+    "name": "Есиль 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Акмолинские МЭС",
+     "subscheme": "Есиль"
+    }
+   },
+   {
+    "id": 20,
+    "name": "Костанайская 1150",
+    "u_nom": 1150.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Сарбайские МЭС",
+     "subscheme": "Костанайская"
+    }
+   },
+   {
+    "id": 21,
+    "name": "Костанайская 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Сарбайские МЭС",
+     "subscheme": "Костанайская"
+    }
+   },
+   {
+    "id": 22,
+    "name": "Костанайская 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Сарбайские МЭС",
+     "subscheme": "Костанайская"
+    }
+   },
+   {
+    "id": 23,
+    "name": "Житикара 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Сарбайские МЭС",
+     "subscheme": "Житикара"
+    }
+   },
+   {
+    "id": 24,
+    "name": "Житикара 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Сарбайские МЭС",
+     "subscheme": "Житикара"
+    }
+   },
+   {
+    "id": 25,
+    "name": "Нура 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Нура"
+    }
+   },
+   {
+    "id": 26,
+    "name": "Нура 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Нура"
+    }
+   },
+   {
+    "id": 27,
+    "name": "Караганда 220",
+    "u_nom": 220.0,
+    "kind": "PV",
+    "u_set": 226.6,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Караганда"
+    }
+   },
+   {
+    "id": 28,
+    "name": "Агадырь 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Агадырь"
+    }
+   },
+   {
+    "id": 29,
+    "name": "Агадырь 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Агадырь"
+    }
+   },
+   {
+    "id": 30,
+    "name": "Жезказган 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Жезказган"
+    }
+   },
+   {
+    "id": 31,
+    "name": "Жезказган 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Жезказган"
+    }
+   },
+   {
+    "id": 32,
+    "name": "Жезказган 110",
+    "u_nom": 110.0,
+    "kind": "PV",
+    "u_set": 113.3,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Жезказган"
+    }
+   },
+   {
+    "id": 33,
+    "name": "ЮКГРЭС 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "ЮКГРЭС"
+    }
+   },
+   {
+    "id": 34,
+    "name": "ЮКГРЭС 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "ЮКГРЭС"
+    }
+   },
+   {
+    "id": 35,
+    "name": "Семей 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Восточные МЭС",
+     "subscheme": "Семей"
+    }
+   },
+   {
+    "id": 36,
+    "name": "Семей 220",
+    "u_nom": 220.0,
+    "kind": "PV",
+    "u_set": 226.6,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Восточные МЭС",
+     "subscheme": "Семей"
+    }
+   },
+   {
+    "id": 37,
+    "name": "Усть-Каменогорск 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Восточные МЭС",
+     "subscheme": "Усть-Каменогорск"
+    }
+   },
+   {
+    "id": 38,
+    "name": "Усть-Каменогорск 220",
+    "u_nom": 220.0,
+    "kind": "PV",
+    "u_set": 226.6,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Восточные МЭС",
+     "subscheme": "Усть-Каменогорск"
+    }
+   },
+   {
+    "id": 39,
+    "name": "Актогай 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Восточные МЭС",
+     "subscheme": "Актогай"
+    }
+   },
+   {
+    "id": 40,
+    "name": "Актогай 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Восточные МЭС",
+     "subscheme": "Актогай"
+    }
+   },
+   {
+    "id": 41,
+    "name": "Талдыкорган 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Талдыкорган"
+    }
+   },
+   {
+    "id": 42,
+    "name": "Талдыкорган 220",
+    "u_nom": 220.0,
+    "kind": "PV",
+    "u_set": 226.6,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Талдыкорган"
+    }
+   },
+   {
+    "id": 43,
+    "name": "Алма 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алма"
+    }
+   },
+   {
+    "id": 44,
+    "name": "Алма 220",
+    "u_nom": 220.0,
+    "kind": "PV",
+    "u_set": 226.6,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алма"
+    }
+   },
+   {
+    "id": 45,
+    "name": "Алматы 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алматы"
+    }
+   },
+   {
+    "id": 46,
+    "name": "Алматы 220",
+    "u_nom": 220.0,
+    "kind": "PV",
+    "u_set": 226.6,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алматы"
+    }
+   },
+   {
+    "id": 47,
+    "name": "Алматы 110",
+    "u_nom": 110.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алматы"
+    }
+   },
+   {
+    "id": 48,
+    "name": "Шу 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Шу"
+    }
+   },
+   {
+    "id": 49,
+    "name": "Шу 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Шу"
+    }
+   },
+   {
+    "id": 50,
+    "name": "Жамбыл 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Жамбыл"
+    }
+   },
+   {
+    "id": 51,
+    "name": "Жамбыл 220",
+    "u_nom": 220.0,
+    "kind": "PV",
+    "u_set": 226.6,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Жамбыл"
+    }
+   },
+   {
+    "id": 52,
+    "name": "Шымкент 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Шымкент"
+    }
+   },
+   {
+    "id": 53,
+    "name": "Шымкент 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Шымкент"
+    }
+   },
+   {
+    "id": 54,
+    "name": "Шымкент 110",
+    "u_nom": 110.0,
+    "kind": "PV",
+    "u_set": 113.3,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Шымкент"
+    }
+   },
+   {
+    "id": 55,
+    "name": "Туркестан 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Туркестан"
+    }
+   },
+   {
+    "id": 56,
+    "name": "Туркестан 110",
+    "u_nom": 110.0,
+    "kind": "PV",
+    "u_set": 113.3,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Туркестан"
+    }
+   },
+   {
+    "id": 57,
+    "name": "Кызылорда 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Кызылорда"
+    }
+   },
+   {
+    "id": 58,
+    "name": "Кызылорда 110",
+    "u_nom": 110.0,
+    "kind": "PV",
+    "u_set": 113.3,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Кызылорда"
+    }
+   },
+   {
+    "id": 59,
+    "name": "Ульке 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Актюбинские МЭС",
+     "subscheme": "Ульке"
+    }
+   },
+   {
+    "id": 60,
+    "name": "Ульке 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Актюбинские МЭС",
+     "subscheme": "Ульке"
+    }
+   },
+   {
+    "id": 61,
+    "name": "Актобе 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Актюбинские МЭС",
+     "subscheme": "Актобе"
+    }
+   },
+   {
+    "id": 62,
+    "name": "Актобе 110",
+    "u_nom": 110.0,
+    "kind": "PV",
+    "u_set": 113.3,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Актюбинские МЭС",
+     "subscheme": "Актобе"
+    }
+   },
+   {
+    "id": 63,
+    "name": "Уральск 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Западные МЭС",
+     "subscheme": "Уральск"
+    }
+   },
+   {
+    "id": 64,
+    "name": "Уральск 110",
+    "u_nom": 110.0,
+    "kind": "PV",
+    "u_set": 113.3,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Западные МЭС",
+     "subscheme": "Уральск"
+    }
+   },
+   {
+    "id": 65,
+    "name": "Атырау 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Западные МЭС",
+     "subscheme": "Атырау"
+    }
+   },
+   {
+    "id": 66,
+    "name": "Атырау 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Западные МЭС",
+     "subscheme": "Атырау"
+    }
+   },
+   {
+    "id": 67,
+    "name": "Атырау 110",
+    "u_nom": 110.0,
+    "kind": "PV",
+    "u_set": 113.3,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Западные МЭС",
+     "subscheme": "Атырау"
+    }
+   },
+   {
+    "id": 68,
+    "name": "Кульсары 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Западные МЭС",
+     "subscheme": "Кульсары"
+    }
+   },
+   {
+    "id": 69,
+    "name": "Жанаозен 220",
+    "u_nom": 220.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Западные МЭС",
+     "subscheme": "Жанаозен"
+    }
+   },
+   {
+    "id": 70,
+    "name": "Актау 220",
+    "u_nom": 220.0,
+    "kind": "PV",
+    "u_set": 226.6,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Западные МЭС",
+     "subscheme": "Актау"
+    }
+   },
+   {
+    "id": 71,
+    "name": "Экибастузская НН 20",
+    "u_nom": 20.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Экибастузская"
+    }
+   },
+   {
+    "id": 72,
+    "name": "Звезда АТ Экибастузская 1150/500",
+    "u_nom": 1150.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "star": "auto",
+     "region": "Северные МЭС"
+    }
+   },
+   {
+    "id": 73,
+    "name": "Кокшетауская НН 20",
+    "u_nom": 20.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Акмолинские МЭС",
+     "subscheme": "Кокшетауская"
+    }
+   },
+   {
+    "id": 74,
+    "name": "Звезда АТ Кокшетауская 1150/500",
+    "u_nom": 1150.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "star": "auto",
+     "region": "Акмолинские МЭС"
+    }
+   },
+   {
+    "id": 75,
+    "name": "Костанайская НН 20",
+    "u_nom": 20.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Сарбайские МЭС",
+     "subscheme": "Костанайская"
+    }
+   },
+   {
+    "id": 76,
+    "name": "Звезда АТ Костанайская 1150/500",
+    "u_nom": 1150.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "star": "auto",
+     "region": "Сарбайские МЭС"
+    }
+   },
+   {
+    "id": 77,
+    "name": "ПС Павлодар 1 110",
+    "u_nom": 110.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Павлодар"
+    }
+   },
+   {
+    "id": 78,
+    "name": "ПС Павлодар 1 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Павлодар"
+    }
+   },
+   {
+    "id": 79,
+    "name": "ПС Павлодар 1 10",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Павлодар"
+    }
+   },
+   {
+    "id": 80,
+    "name": "Звезда Т ПС Павлодар 1",
+    "u_nom": 110.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "star": "auto",
+     "region": "Северные МЭС"
+    }
+   },
+   {
+    "id": 81,
+    "name": "ПС Павлодар 1-35 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Павлодар"
+    }
+   },
+   {
+    "id": 82,
+    "name": "ПС Павлодар 1-35 10",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Павлодар"
+    }
+   },
+   {
+    "id": 83,
+    "name": "ТП Павлодар 1",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Северные МЭС",
+     "subscheme": "Павлодар"
+    }
+   },
+   {
+    "id": 84,
+    "name": "ГПП Караганда 6 с1",
+    "u_nom": 6.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Караганда"
+    }
+   },
+   {
+    "id": 85,
+    "name": "ГПП Караганда 6 с2",
+    "u_nom": 6.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Караганда"
+    }
+   },
+   {
+    "id": 86,
+    "name": "ГПП Караганда 6 за реактором",
+    "u_nom": 6.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Караганда"
+    }
+   },
+   {
+    "id": 87,
+    "name": "РП 6 Караганда",
+    "u_nom": 6.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Караганда"
+    }
+   },
+   {
+    "id": 88,
+    "name": "ПС Алматы 1 110",
+    "u_nom": 110.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алматы"
+    }
+   },
+   {
+    "id": 89,
+    "name": "ПС Алматы 1 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алматы"
+    }
+   },
+   {
+    "id": 90,
+    "name": "ПС Алматы 1 10",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алматы"
+    }
+   },
+   {
+    "id": 91,
+    "name": "Звезда Т ПС Алматы 1",
+    "u_nom": 110.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "star": "auto",
+     "region": "Алматинские МЭС"
+    }
+   },
+   {
+    "id": 92,
+    "name": "ПС Алматы 1-35 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алматы"
+    }
+   },
+   {
+    "id": 93,
+    "name": "ПС Алматы 1-35 10",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алматы"
+    }
+   },
+   {
+    "id": 94,
+    "name": "ТП Алматы 1",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алматы"
+    }
+   },
+   {
+    "id": 95,
+    "name": "ВЭС Ерейментау 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Акмолинские МЭС",
+     "subscheme": "Акмола"
+    }
+   },
+   {
+    "id": 96,
+    "name": "СЭС Сарань 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Центральные МЭС",
+     "subscheme": "Караганда"
+    }
+   },
+   {
+    "id": 97,
+    "name": "ВЭС Шокпар 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Жамбыл"
+    }
+   },
+   {
+    "id": 98,
+    "name": "СЭС Бурное 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Шу"
+    }
+   },
+   {
+    "id": 99,
+    "name": "СЭС Капшагай 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алматы"
+    }
+   },
+   {
+    "id": 100,
+    "name": "ВЭС Шелек 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Алматинские МЭС",
+     "subscheme": "Алма"
+    }
+   },
+   {
+    "id": 101,
+    "name": "ВЭС Жанатас 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Шымкент"
+    }
+   },
+   {
+    "id": 102,
+    "name": "СЭС Кызылорда 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Южные МЭС",
+     "subscheme": "Кызылорда"
+    }
+   },
+   {
+    "id": 103,
+    "name": "ВЭС Жетыбай 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Западные МЭС",
+     "subscheme": "Актау"
+    }
+   },
+   {
+    "id": 104,
+    "name": "ВЭС Аркалык 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Сарбайские МЭС",
+     "subscheme": "Костанайская"
+    }
+   }
+  ],
+  "branches": [
+   {
+    "id": 1,
+    "from_bus": 1,
+    "to_bus": 72,
+    "r": 0.6391200951248514,
+    "x": 80.96264367816092,
+    "b": 5.295652173913043,
+    "g": 0.8166351606805293,
+    "ratio": 1.0,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2104",
+    "extra": {
+     "label": "АТ Экибастузская 1150/500 HV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 2,
+    "from_bus": 72,
+    "to_bus": 2,
+    "r": 0.6391200951248514,
+    "x": -4.956896551724138,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 2.3,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2104",
+    "extra": {
+     "label": "АТ Экибастузская 1150/500 MV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 3,
+    "from_bus": 72,
+    "to_bus": 71,
+    "r": 0.6391200951248514,
+    "x": 150.35919540229884,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 57.5,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2104",
+    "extra": {
+     "label": "АТ Экибастузская 1150/500 LV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 4,
+    "from_bus": 2,
+    "to_bus": 3,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Экибастузская 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 5,
+    "from_bus": 2,
+    "to_bus": 3,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Экибастузская 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 6,
+    "from_bus": 6,
+    "to_bus": 7,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Аксуская ГРЭС 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 7,
+    "from_bus": 6,
+    "to_bus": 7,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Аксуская ГРЭС 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 8,
+    "from_bus": 8,
+    "to_bus": 9,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ1 Павлодар 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 9,
+    "from_bus": 8,
+    "to_bus": 9,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ2 Павлодар 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 10,
+    "from_bus": 10,
+    "to_bus": 74,
+    "r": 0.6391200951248514,
+    "x": 80.96264367816092,
+    "b": 5.295652173913043,
+    "g": 0.8166351606805293,
+    "ratio": 1.0,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2104",
+    "extra": {
+     "label": "АТ Кокшетауская 1150/500 HV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 11,
+    "from_bus": 74,
+    "to_bus": 11,
+    "r": 0.6391200951248514,
+    "x": -4.956896551724138,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 2.3,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2104",
+    "extra": {
+     "label": "АТ Кокшетауская 1150/500 MV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 12,
+    "from_bus": 74,
+    "to_bus": 73,
+    "r": 0.6391200951248514,
+    "x": 150.35919540229884,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 57.5,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2104",
+    "extra": {
+     "label": "АТ Кокшетауская 1150/500 LV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 13,
+    "from_bus": 11,
+    "to_bus": 12,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Кокшетауская 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 14,
+    "from_bus": 11,
+    "to_bus": 12,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Кокшетауская 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 15,
+    "from_bus": 13,
+    "to_bus": 14,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ1 Петропавловск 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 16,
+    "from_bus": 13,
+    "to_bus": 14,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ2 Петропавловск 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 17,
+    "from_bus": 15,
+    "to_bus": 16,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Акмола 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 18,
+    "from_bus": 15,
+    "to_bus": 16,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Акмола 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 19,
+    "from_bus": 16,
+    "to_bus": 17,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ1 Акмола 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 20,
+    "from_bus": 16,
+    "to_bus": 17,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ2 Акмола 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 21,
+    "from_bus": 18,
+    "to_bus": 19,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Есиль 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 22,
+    "from_bus": 18,
+    "to_bus": 19,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Есиль 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 23,
+    "from_bus": 20,
+    "to_bus": 76,
+    "r": 0.6391200951248514,
+    "x": 80.96264367816092,
+    "b": 5.295652173913043,
+    "g": 0.8166351606805293,
+    "ratio": 1.0,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2104",
+    "extra": {
+     "label": "АТ Костанайская 1150/500 HV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 24,
+    "from_bus": 76,
+    "to_bus": 21,
+    "r": 0.6391200951248514,
+    "x": -4.956896551724138,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 2.3,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2104",
+    "extra": {
+     "label": "АТ Костанайская 1150/500 MV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 25,
+    "from_bus": 76,
+    "to_bus": 75,
+    "r": 0.6391200951248514,
+    "x": 150.35919540229884,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 57.5,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2104",
+    "extra": {
+     "label": "АТ Костанайская 1150/500 LV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 26,
+    "from_bus": 21,
+    "to_bus": 22,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Костанайская 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 27,
+    "from_bus": 21,
+    "to_bus": 22,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Костанайская 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 28,
+    "from_bus": 23,
+    "to_bus": 24,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Житикара 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 29,
+    "from_bus": 23,
+    "to_bus": 24,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Житикара 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 30,
+    "from_bus": 25,
+    "to_bus": 26,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Нура 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 31,
+    "from_bus": 25,
+    "to_bus": 26,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Нура 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 32,
+    "from_bus": 28,
+    "to_bus": 29,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Агадырь 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 33,
+    "from_bus": 28,
+    "to_bus": 29,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Агадырь 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 34,
+    "from_bus": 30,
+    "to_bus": 31,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Жезказган 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 35,
+    "from_bus": 30,
+    "to_bus": 31,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Жезказган 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 36,
+    "from_bus": 31,
+    "to_bus": 32,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ1 Жезказган 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 37,
+    "from_bus": 31,
+    "to_bus": 32,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ2 Жезказган 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 38,
+    "from_bus": 33,
+    "to_bus": 34,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 ЮКГРЭС 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 39,
+    "from_bus": 33,
+    "to_bus": 34,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 ЮКГРЭС 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 40,
+    "from_bus": 35,
+    "to_bus": 36,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Семей 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 41,
+    "from_bus": 35,
+    "to_bus": 36,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Семей 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 42,
+    "from_bus": 37,
+    "to_bus": 38,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Усть-Каменогорск 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 43,
+    "from_bus": 37,
+    "to_bus": 38,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Усть-Каменогорск 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 44,
+    "from_bus": 39,
+    "to_bus": 40,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Актогай 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 45,
+    "from_bus": 39,
+    "to_bus": 40,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Актогай 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 46,
+    "from_bus": 41,
+    "to_bus": 42,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Талдыкорган 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 47,
+    "from_bus": 41,
+    "to_bus": 42,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Талдыкорган 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 48,
+    "from_bus": 43,
+    "to_bus": 44,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Алма 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 49,
+    "from_bus": 43,
+    "to_bus": 44,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Алма 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 50,
+    "from_bus": 45,
+    "to_bus": 46,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Алматы 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 51,
+    "from_bus": 45,
+    "to_bus": 46,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Алматы 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 52,
+    "from_bus": 46,
+    "to_bus": 47,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9768595041322317,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ1 Алматы 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 2,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 53,
+    "from_bus": 46,
+    "to_bus": 47,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9768595041322317,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ2 Алматы 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 2,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 54,
+    "from_bus": 48,
+    "to_bus": 49,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Шу 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 55,
+    "from_bus": 48,
+    "to_bus": 49,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Шу 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 56,
+    "from_bus": 50,
+    "to_bus": 51,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Жамбыл 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 57,
+    "from_bus": 50,
+    "to_bus": 51,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Жамбыл 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 58,
+    "from_bus": 52,
+    "to_bus": 53,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Шымкент 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 59,
+    "from_bus": 52,
+    "to_bus": 53,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Шымкент 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 60,
+    "from_bus": 53,
+    "to_bus": 54,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ1 Шымкент 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 61,
+    "from_bus": 53,
+    "to_bus": 54,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ2 Шымкент 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 62,
+    "from_bus": 55,
+    "to_bus": 56,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ1 Туркестан 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 63,
+    "from_bus": 55,
+    "to_bus": 56,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ2 Туркестан 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 64,
+    "from_bus": 57,
+    "to_bus": 58,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ1 Кызылорда 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 65,
+    "from_bus": 57,
+    "to_bus": 58,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ2 Кызылорда 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 66,
+    "from_bus": 59,
+    "to_bus": 60,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Ульке 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 67,
+    "from_bus": 59,
+    "to_bus": 60,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Ульке 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 68,
+    "from_bus": 61,
+    "to_bus": 62,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ1 Актобе 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 69,
+    "from_bus": 61,
+    "to_bus": 62,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ2 Актобе 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 70,
+    "from_bus": 63,
+    "to_bus": 64,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ1 Уральск 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 71,
+    "from_bus": 63,
+    "to_bus": 64,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ2 Уральск 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 72,
+    "from_bus": 65,
+    "to_bus": 66,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ1 Атырау 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 73,
+    "from_bus": 65,
+    "to_bus": 66,
+    "r": 0.9711116688778133,
+    "x": 54.881628488666315,
+    "b": 8.016,
+    "g": 1.5,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2099",
+    "extra": {
+     "label": "АТ2 Атырау 500/220",
+     "s_nom": 501.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 975.0,
+     "px": 375.0,
+     "uk": 11.0,
+     "ix": 0.4,
+     "i_dop": 578.5
+    }
+   },
+   {
+    "id": 74,
+    "from_bus": 66,
+    "to_bus": 67,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ1 Атырау 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 75,
+    "from_bus": 66,
+    "to_bus": 67,
+    "r": 0.44012799999999996,
+    "x": 23.271838417787624,
+    "b": 23.629489603024577,
+    "g": 2.7410207939508506,
+    "ratio": 1.9008264462809918,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2091",
+    "extra": {
+     "label": "АТ2 Атырау 220/110",
+     "s_nom": 250.0,
+     "u_hv": 230.0,
+     "u_lv": 121.0,
+     "pk": 520.0,
+     "px": 145.0,
+     "uk": 11.0,
+     "ix": 0.5,
+     "i_dop": 656.1,
+     "ratio0": 1.9008264462809918,
+     "tap": 0,
+     "tap_du": 0.02,
+     "tap_max": 6
+    }
+   },
+   {
+    "id": 76,
+    "from_bus": 1,
+    "to_bus": 10,
+    "r": 5.7007,
+    "x": 141.21,
+    "b": 2290.74,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1038",
+    "extra": {
+     "label": "ВЛ 1150 Экибастузская - Кокшетауская",
+     "length": 523,
+     "i_dop": 5840,
+     "type": "8хАС-330/43 1150 кВ"
+    }
+   },
+   {
+    "id": 77,
+    "from_bus": 10,
+    "to_bus": 20,
+    "r": 4.6652,
+    "x": 115.56,
+    "b": 1874.6399999999999,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1038",
+    "extra": {
+     "label": "ВЛ 1150 Кокшетауская - Костанайская",
+     "length": 428,
+     "i_dop": 5840,
+     "type": "8хАС-330/43 1150 кВ"
+    }
+   },
+   {
+    "id": 78,
+    "from_bus": 4,
+    "to_bus": 2,
+    "r": 0.4,
+    "x": 4.896,
+    "b": 57.92,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Экибастузская ГРЭС-1 - Экибастузская цепь 1",
+     "length": 16,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 79,
+    "from_bus": 4,
+    "to_bus": 2,
+    "r": 0.4,
+    "x": 4.896,
+    "b": 57.92,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Экибастузская ГРЭС-1 - Экибастузская цепь 2",
+     "length": 16,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 80,
+    "from_bus": 5,
+    "to_bus": 2,
+    "r": 0.675,
+    "x": 8.262,
+    "b": 97.74000000000001,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Экибастузская ГРЭС-2 - Экибастузская",
+     "length": 27,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 81,
+    "from_bus": 6,
+    "to_bus": 2,
+    "r": 3.35,
+    "x": 41.004,
+    "b": 485.08000000000004,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Аксуская ГРЭС - Экибастузская",
+     "length": 134,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 82,
+    "from_bus": 2,
+    "to_bus": 25,
+    "r": 6.875,
+    "x": 84.14999999999999,
+    "b": 995.5,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Экибастузская - Нура",
+     "length": 275,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 83,
+    "from_bus": 2,
+    "to_bus": 35,
+    "r": 10.925,
+    "x": 133.722,
+    "b": 1581.94,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Экибастузская - Семей",
+     "length": 437,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 84,
+    "from_bus": 35,
+    "to_bus": 37,
+    "r": 4.55,
+    "x": 55.692,
+    "b": 658.84,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Семей - Усть-Каменогорск",
+     "length": 182,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 85,
+    "from_bus": 35,
+    "to_bus": 39,
+    "r": 10.8,
+    "x": 132.192,
+    "b": 1563.8400000000001,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Семей - Актогай",
+     "length": 432,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 86,
+    "from_bus": 39,
+    "to_bus": 41,
+    "r": 7.275,
+    "x": 89.04599999999999,
+    "b": 1053.42,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Актогай - Талдыкорган",
+     "length": 291,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 87,
+    "from_bus": 41,
+    "to_bus": 43,
+    "r": 4.9750000000000005,
+    "x": 60.894,
+    "b": 720.38,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Талдыкорган - Алма",
+     "length": 199,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 88,
+    "from_bus": 25,
+    "to_bus": 15,
+    "r": 4.9,
+    "x": 59.976,
+    "b": 709.52,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Нура - Акмола",
+     "length": 196,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 89,
+    "from_bus": 11,
+    "to_bus": 15,
+    "r": 8.3,
+    "x": 101.592,
+    "b": 1201.8400000000001,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Кокшетауская - Акмола",
+     "length": 332,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 90,
+    "from_bus": 21,
+    "to_bus": 18,
+    "r": 6.9750000000000005,
+    "x": 85.374,
+    "b": 1009.98,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Костанайская - Есиль",
+     "length": 279,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 91,
+    "from_bus": 18,
+    "to_bus": 15,
+    "r": 10.25,
+    "x": 125.46,
+    "b": 1484.2,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Есиль - Акмола",
+     "length": 410,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 92,
+    "from_bus": 21,
+    "to_bus": 23,
+    "r": 5.0,
+    "x": 61.199999999999996,
+    "b": 724.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Костанайская - Житикара цепь 1",
+     "length": 200,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 93,
+    "from_bus": 21,
+    "to_bus": 23,
+    "r": 5.0,
+    "x": 61.199999999999996,
+    "b": 724.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Костанайская - Житикара цепь 2",
+     "length": 200,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 94,
+    "from_bus": 23,
+    "to_bus": 59,
+    "r": 9.600000000000001,
+    "x": 117.50399999999999,
+    "b": 1390.08,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Житикара - Ульке цепь 1",
+     "length": 384,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 95,
+    "from_bus": 23,
+    "to_bus": 59,
+    "r": 9.600000000000001,
+    "x": 117.50399999999999,
+    "b": 1390.08,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Житикара - Ульке цепь 2",
+     "length": 384,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 96,
+    "from_bus": 59,
+    "to_bus": 65,
+    "r": 15.450000000000001,
+    "x": 189.108,
+    "b": 2237.16,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Ульке - Атырау",
+     "length": 618,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 97,
+    "from_bus": 25,
+    "to_bus": 28,
+    "r": 6.050000000000001,
+    "x": 74.05199999999999,
+    "b": 876.0400000000001,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Нура - Агадырь цепь 1",
+     "length": 242,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 98,
+    "from_bus": 25,
+    "to_bus": 28,
+    "r": 6.050000000000001,
+    "x": 74.05199999999999,
+    "b": 876.0400000000001,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Нура - Агадырь цепь 2",
+     "length": 242,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 99,
+    "from_bus": 28,
+    "to_bus": 33,
+    "r": 10.100000000000001,
+    "x": 123.624,
+    "b": 1462.48,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Агадырь - ЮКГРЭС цепь 1",
+     "length": 404,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 100,
+    "from_bus": 28,
+    "to_bus": 33,
+    "r": 10.100000000000001,
+    "x": 123.624,
+    "b": 1462.48,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Агадырь - ЮКГРЭС цепь 2",
+     "length": 404,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 101,
+    "from_bus": 33,
+    "to_bus": 43,
+    "r": 8.525,
+    "x": 104.346,
+    "b": 1234.42,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 ЮКГРЭС - Алма цепь 1",
+     "length": 341,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 102,
+    "from_bus": 33,
+    "to_bus": 43,
+    "r": 8.525,
+    "x": 104.346,
+    "b": 1234.42,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 ЮКГРЭС - Алма цепь 2",
+     "length": 341,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 103,
+    "from_bus": 33,
+    "to_bus": 48,
+    "r": 5.575,
+    "x": 68.238,
+    "b": 807.26,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 ЮКГРЭС - Шу",
+     "length": 223,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 104,
+    "from_bus": 45,
+    "to_bus": 43,
+    "r": 1.4500000000000002,
+    "x": 17.748,
+    "b": 209.96,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Алматы - Алма цепь 1",
+     "length": 58,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 105,
+    "from_bus": 45,
+    "to_bus": 43,
+    "r": 1.4500000000000002,
+    "x": 17.748,
+    "b": 209.96,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Алматы - Алма цепь 2",
+     "length": 58,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 106,
+    "from_bus": 45,
+    "to_bus": 48,
+    "r": 6.2,
+    "x": 75.888,
+    "b": 897.76,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Алматы - Шу",
+     "length": 248,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 107,
+    "from_bus": 48,
+    "to_bus": 50,
+    "r": 6.275,
+    "x": 76.806,
+    "b": 908.62,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Шу - Жамбыл цепь 1",
+     "length": 251,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 108,
+    "from_bus": 48,
+    "to_bus": 50,
+    "r": 6.275,
+    "x": 76.806,
+    "b": 908.62,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Шу - Жамбыл цепь 2",
+     "length": 251,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 109,
+    "from_bus": 50,
+    "to_bus": 52,
+    "r": 3.875,
+    "x": 47.43,
+    "b": 561.1,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Жамбыл - Шымкент цепь 1",
+     "length": 155,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 110,
+    "from_bus": 50,
+    "to_bus": 52,
+    "r": 3.875,
+    "x": 47.43,
+    "b": 561.1,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Жамбыл - Шымкент цепь 2",
+     "length": 155,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 111,
+    "from_bus": 28,
+    "to_bus": 30,
+    "r": 11.425,
+    "x": 139.84199999999998,
+    "b": 1654.3400000000001,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ 500 Агадырь - Жезказган",
+     "length": 457,
+     "i_dop": 2475,
+     "type": "3хАС-400/51 500 кВ"
+    }
+   },
+   {
+    "id": 112,
+    "from_bus": 7,
+    "to_bus": 8,
+    "r": 1.65,
+    "x": 9.24,
+    "b": 59.400000000000006,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Аксуская ГРЭС - Павлодар цепь 1",
+     "length": 22,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 113,
+    "from_bus": 7,
+    "to_bus": 8,
+    "r": 1.65,
+    "x": 9.24,
+    "b": 59.400000000000006,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Аксуская ГРЭС - Павлодар цепь 2",
+     "length": 22,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 114,
+    "from_bus": 26,
+    "to_bus": 27,
+    "r": 2.4,
+    "x": 13.44,
+    "b": 86.4,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Нура - Караганда цепь 1",
+     "length": 32,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 115,
+    "from_bus": 26,
+    "to_bus": 27,
+    "r": 2.4,
+    "x": 13.44,
+    "b": 86.4,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Нура - Караганда цепь 2",
+     "length": 32,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 116,
+    "from_bus": 12,
+    "to_bus": 13,
+    "r": 15.225,
+    "x": 85.25999999999999,
+    "b": 548.1,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Кокшетауская - Петропавловск цепь 1",
+     "length": 203,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 117,
+    "from_bus": 12,
+    "to_bus": 13,
+    "r": 15.225,
+    "x": 85.25999999999999,
+    "b": 548.1,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Кокшетауская - Петропавловск цепь 2",
+     "length": 203,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 118,
+    "from_bus": 60,
+    "to_bus": 61,
+    "r": 2.4,
+    "x": 13.44,
+    "b": 86.4,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Ульке - Актобе цепь 1",
+     "length": 32,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 119,
+    "from_bus": 60,
+    "to_bus": 61,
+    "r": 2.4,
+    "x": 13.44,
+    "b": 86.4,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Ульке - Актобе цепь 2",
+     "length": 32,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 120,
+    "from_bus": 53,
+    "to_bus": 55,
+    "r": 15.225,
+    "x": 85.25999999999999,
+    "b": 548.1,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Шымкент - Туркестан цепь 1",
+     "length": 203,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 121,
+    "from_bus": 53,
+    "to_bus": 55,
+    "r": 15.225,
+    "x": 85.25999999999999,
+    "b": 548.1,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Шымкент - Туркестан цепь 2",
+     "length": 203,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 122,
+    "from_bus": 55,
+    "to_bus": 57,
+    "r": 23.775,
+    "x": 133.14,
+    "b": 855.9000000000001,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Туркестан - Кызылорда цепь 1",
+     "length": 317,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 123,
+    "from_bus": 55,
+    "to_bus": 57,
+    "r": 23.775,
+    "x": 133.14,
+    "b": 855.9000000000001,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Туркестан - Кызылорда цепь 2",
+     "length": 317,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 124,
+    "from_bus": 66,
+    "to_bus": 63,
+    "r": 38.925,
+    "x": 217.98,
+    "b": 1401.3000000000002,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Атырау - Уральск цепь 1",
+     "length": 519,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 125,
+    "from_bus": 66,
+    "to_bus": 63,
+    "r": 38.925,
+    "x": 217.98,
+    "b": 1401.3000000000002,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Атырау - Уральск цепь 2",
+     "length": 519,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 126,
+    "from_bus": 66,
+    "to_bus": 68,
+    "r": 12.75,
+    "x": 71.39999999999999,
+    "b": 459.00000000000006,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Атырау - Кульсары цепь 1",
+     "length": 170,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 127,
+    "from_bus": 66,
+    "to_bus": 68,
+    "r": 12.75,
+    "x": 71.39999999999999,
+    "b": 459.00000000000006,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Атырау - Кульсары цепь 2",
+     "length": 170,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 128,
+    "from_bus": 68,
+    "to_bus": 69,
+    "r": 35.25,
+    "x": 197.4,
+    "b": 1269.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Кульсары - Жанаозен",
+     "length": 470,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 129,
+    "from_bus": 69,
+    "to_bus": 70,
+    "r": 10.725,
+    "x": 60.059999999999995,
+    "b": 386.1,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Жанаозен - Актау цепь 1",
+     "length": 143,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 130,
+    "from_bus": 69,
+    "to_bus": 70,
+    "r": 10.725,
+    "x": 60.059999999999995,
+    "b": 386.1,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Жанаозен - Актау цепь 2",
+     "length": 143,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 131,
+    "from_bus": 27,
+    "to_bus": 29,
+    "r": 15.825,
+    "x": 88.61999999999999,
+    "b": 569.7,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": false,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Караганда - Агадырь",
+     "length": 211,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ",
+     "off_to": true,
+     "status": "Сущ",
+     "note": "резерв, отключена выключателем в конце"
+    }
+   },
+   {
+    "id": 132,
+    "from_bus": 26,
+    "to_bus": 16,
+    "r": 14.7,
+    "x": 82.32,
+    "b": 529.2,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Нура - Акмола",
+     "length": 196,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 133,
+    "from_bus": 46,
+    "to_bus": 44,
+    "r": 4.35,
+    "x": 24.36,
+    "b": 156.60000000000002,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Алматы - Алма цепь 1",
+     "length": 58,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 134,
+    "from_bus": 46,
+    "to_bus": 44,
+    "r": 4.35,
+    "x": 24.36,
+    "b": 156.60000000000002,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Алматы - Алма цепь 2",
+     "length": 58,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 135,
+    "from_bus": 49,
+    "to_bus": 51,
+    "r": 18.825,
+    "x": 105.42,
+    "b": 677.7,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Шу - Жамбыл",
+     "length": 251,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 136,
+    "from_bus": 51,
+    "to_bus": 53,
+    "r": 11.625,
+    "x": 65.1,
+    "b": 418.5,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Жамбыл - Шымкент",
+     "length": 155,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 137,
+    "from_bus": 36,
+    "to_bus": 38,
+    "r": 13.65,
+    "x": 76.44,
+    "b": 491.40000000000003,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Семей - Усть-Каменогорск",
+     "length": 182,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 138,
+    "from_bus": 3,
+    "to_bus": 8,
+    "r": 11.025,
+    "x": 61.739999999999995,
+    "b": 396.90000000000003,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1018",
+    "extra": {
+     "label": "ВЛ 220 Экибастузская - Павлодар",
+     "length": 147,
+     "i_dop": 825,
+     "type": "АС-400/51 220 кВ"
+    }
+   },
+   {
+    "id": 139,
+    "from_bus": 9,
+    "to_bus": 77,
+    "r": 1.21,
+    "x": 4.050000000000001,
+    "b": 28.1,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1015",
+    "extra": {
+     "label": "ВЛ 110 Павлодар 110 - ПС Павлодар 1 110",
+     "length": 10.0,
+     "i_dop": 605,
+     "type": "АС-240/32 110 кВ"
+    }
+   },
+   {
+    "id": 140,
+    "from_bus": 77,
+    "to_bus": 80,
+    "r": 1.4812,
+    "x": 56.8675,
+    "b": 13.232514177693762,
+    "g": 2.3440453686200375,
+    "ratio": 1.0,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2075",
+    "extra": {
+     "label": "Т ПС Павлодар 1 HV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 141,
+    "from_bus": 80,
+    "to_bus": 78,
+    "r": 1.4812,
+    "x": -1.3225,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 2.987012987012987,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2075",
+    "extra": {
+     "label": "Т ПС Павлодар 1 MV",
+     "symbol": "wire",
+     "trafo3": "auto",
+     "ratio0": 2.987012987012987,
+     "tap": 0,
+     "tap_du": 0.0178,
+     "tap_max": 9,
+     "tap_group": "Т ПС Павлодар 1"
+    }
+   },
+   {
+    "id": 142,
+    "from_bus": 80,
+    "to_bus": 79,
+    "r": 1.4812,
+    "x": 35.7075,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 10.454545454545455,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2075",
+    "extra": {
+     "label": "Т ПС Павлодар 1 LV",
+     "symbol": "wire",
+     "trafo3": "auto",
+     "ratio0": 10.454545454545455,
+     "tap": 0,
+     "tap_du": 0.0178,
+     "tap_max": 9,
+     "tap_group": "Т ПС Павлодар 1"
+    }
+   },
+   {
+    "id": 143,
+    "from_bus": 78,
+    "to_bus": 81,
+    "r": 1.952,
+    "x": 3.312,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1008",
+    "extra": {
+     "label": "ВЛ ПС Павлодар 1 35 - ПС Павлодар 1-35 35",
+     "length": 8.0,
+     "i_dop": 390,
+     "type": "АС-120/19 35 кВ"
+    }
+   },
+   {
+    "id": 144,
+    "from_bus": 81,
+    "to_bus": 82,
+    "r": 0.9634625,
+    "x": 11.075046265217981,
+    "b": 53.972002023950076,
+    "g": 9.78242536684095,
+    "ratio": 3.4466666666666663,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2005",
+    "extra": {
+     "label": "Т ПС Павлодар 1-35",
+     "s_nom": 10.0,
+     "u_hv": 38.5,
+     "u_lv": 10.5,
+     "pk": 65.0,
+     "px": 14.5,
+     "uk": 7.5,
+     "ix": 0.8,
+     "i_dop": 165.0,
+     "ratio0": 3.6666666666666665,
+     "tap": -4,
+     "tap_du": 0.015,
+     "tap_max": 8
+    }
+   },
+   {
+    "id": 145,
+    "from_bus": 82,
+    "to_bus": 83,
+    "r": 1.204,
+    "x": 1.484,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1004",
+    "extra": {
+     "label": "ВЛ ПС Павлодар 1-35 10 - ТП Павлодар 1",
+     "length": 4.0,
+     "i_dop": 330,
+     "type": "АС-95/16 10 кВ"
+    }
+   },
+   {
+    "id": 146,
+    "from_bus": 27,
+    "to_bus": 84,
+    "r": 3.99848828420257,
+    "x": 96.4806721107248,
+    "b": 9.527410207939509,
+    "g": 1.5500945179584122,
+    "ratio": 36.507936507936506,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2050",
+    "extra": {
+     "label": "Т ГПП Караганда",
+     "s_nom": 63.0,
+     "u_hv": 230.0,
+     "u_lv": 6.3,
+     "pk": 300.0,
+     "px": 82.0,
+     "uk": 11.5,
+     "ix": 0.8,
+     "i_dop": 165.3,
+     "ratio0": 36.507936507936506,
+     "tap": 0,
+     "tap_du": 0.0178,
+     "tap_max": 9
+    }
+   },
+   {
+    "id": 147,
+    "from_bus": 84,
+    "to_bus": 85,
+    "r": 0.0,
+    "x": 0.001,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "switch",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "label": "СВ 6 ГПП Караганда",
+     "off_from": false
+    }
+   },
+   {
+    "id": 148,
+    "from_bus": 84,
+    "to_bus": 86,
+    "r": 0.0,
+    "x": 0.25,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "reactor",
+    "in_service": true,
+    "catalog_ref": null,
+    "extra": {
+     "label": "Р 6 ГПП Караганда",
+     "object": "reactor",
+     "type": "РБ-10-1000-0,25",
+     "i_nom": 1000.0,
+     "i_dop_eq": 1000.0
+    }
+   },
+   {
+    "id": 149,
+    "from_bus": 86,
+    "to_bus": 87,
+    "r": 0.387,
+    "x": 0.11399999999999999,
+    "b": 395.84999999999997,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1046",
+    "extra": {
+     "label": "КЛ ГПП Караганда 6 за реактором - РП 6 Караганда",
+     "length": 1.5,
+     "i_dop": 244,
+     "type": "ААБ-3х120 6 кВ",
+     "cable": true
+    }
+   },
+   {
+    "id": 150,
+    "from_bus": 47,
+    "to_bus": 88,
+    "r": 1.21,
+    "x": 4.050000000000001,
+    "b": 28.1,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1015",
+    "extra": {
+     "label": "ВЛ 110 Алматы 110 - ПС Алматы 1 110",
+     "length": 10.0,
+     "i_dop": 605,
+     "type": "АС-240/32 110 кВ"
+    }
+   },
+   {
+    "id": 151,
+    "from_bus": 88,
+    "to_bus": 91,
+    "r": 1.4812,
+    "x": 56.8675,
+    "b": 13.232514177693762,
+    "g": 2.3440453686200375,
+    "ratio": 1.0,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2075",
+    "extra": {
+     "label": "Т ПС Алматы 1 HV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 152,
+    "from_bus": 91,
+    "to_bus": 89,
+    "r": 1.4812,
+    "x": -1.3225,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 2.987012987012987,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2075",
+    "extra": {
+     "label": "Т ПС Алматы 1 MV",
+     "symbol": "wire",
+     "trafo3": "auto",
+     "ratio0": 2.987012987012987,
+     "tap": 0,
+     "tap_du": 0.0178,
+     "tap_max": 9,
+     "tap_group": "Т ПС Алматы 1"
+    }
+   },
+   {
+    "id": 153,
+    "from_bus": 91,
+    "to_bus": 90,
+    "r": 1.4812,
+    "x": 35.7075,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 10.454545454545455,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2075",
+    "extra": {
+     "label": "Т ПС Алматы 1 LV",
+     "symbol": "wire",
+     "trafo3": "auto",
+     "ratio0": 10.454545454545455,
+     "tap": 0,
+     "tap_du": 0.0178,
+     "tap_max": 9,
+     "tap_group": "Т ПС Алматы 1"
+    }
+   },
+   {
+    "id": 154,
+    "from_bus": 89,
+    "to_bus": 92,
+    "r": 1.952,
+    "x": 3.312,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1008",
+    "extra": {
+     "label": "ВЛ ПС Алматы 1 35 - ПС Алматы 1-35 35",
+     "length": 8.0,
+     "i_dop": 390,
+     "type": "АС-120/19 35 кВ"
+    }
+   },
+   {
+    "id": 155,
+    "from_bus": 92,
+    "to_bus": 93,
+    "r": 0.9634625,
+    "x": 11.075046265217981,
+    "b": 53.972002023950076,
+    "g": 9.78242536684095,
+    "ratio": 3.4466666666666663,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2005",
+    "extra": {
+     "label": "Т ПС Алматы 1-35",
+     "s_nom": 10.0,
+     "u_hv": 38.5,
+     "u_lv": 10.5,
+     "pk": 65.0,
+     "px": 14.5,
+     "uk": 7.5,
+     "ix": 0.8,
+     "i_dop": 165.0,
+     "ratio0": 3.6666666666666665,
+     "tap": -4,
+     "tap_du": 0.015,
+     "tap_max": 8
+    }
+   },
+   {
+    "id": 156,
+    "from_bus": 93,
+    "to_bus": 94,
+    "r": 1.204,
+    "x": 1.484,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1004",
+    "extra": {
+     "label": "ВЛ ПС Алматы 1-35 10 - ТП Алматы 1",
+     "length": 4.0,
+     "i_dop": 330,
+     "type": "АС-95/16 10 кВ"
+    }
+   },
+   {
+    "id": 157,
+    "from_bus": 56,
+    "to_bus": 54,
+    "r": 24.563,
+    "x": 82.215,
+    "b": 570.4300000000001,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1015",
+    "extra": {
+     "label": "ВЛ 110 Туркестан - Шымкент шунтирующая",
+     "length": 203,
+     "i_dop": 605,
+     "type": "АС-240/32 110 кВ"
+    }
+   },
+   {
+    "id": 158,
+    "from_bus": 16,
+    "to_bus": 95,
+    "r": 7.27375,
+    "x": 165.1523999740467,
+    "b": 8.31758034026465,
+    "g": 1.0396975425330812,
+    "ratio": 5.974025974025974,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2079",
+    "extra": {
+     "label": "Т ВЭС Ерейментау",
+     "s_nom": 40.0,
+     "u_hv": 230.0,
+     "u_lv": 38.5,
+     "pk": 220.0,
+     "px": 55.0,
+     "uk": 12.5,
+     "ix": 1.1,
+     "i_dop": 105.0
+    }
+   },
+   {
+    "id": 159,
+    "from_bus": 27,
+    "to_bus": 96,
+    "r": 7.27375,
+    "x": 165.1523999740467,
+    "b": 8.31758034026465,
+    "g": 1.0396975425330812,
+    "ratio": 5.974025974025974,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2079",
+    "extra": {
+     "label": "Т СЭС Сарань",
+     "s_nom": 40.0,
+     "u_hv": 230.0,
+     "u_lv": 38.5,
+     "pk": 220.0,
+     "px": 55.0,
+     "uk": 12.5,
+     "ix": 1.1,
+     "i_dop": 105.0
+    }
+   },
+   {
+    "id": 160,
+    "from_bus": 51,
+    "to_bus": 97,
+    "r": 7.27375,
+    "x": 165.1523999740467,
+    "b": 8.31758034026465,
+    "g": 1.0396975425330812,
+    "ratio": 5.974025974025974,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2079",
+    "extra": {
+     "label": "Т ВЭС Шокпар",
+     "s_nom": 40.0,
+     "u_hv": 230.0,
+     "u_lv": 38.5,
+     "pk": 220.0,
+     "px": 55.0,
+     "uk": 12.5,
+     "ix": 1.1,
+     "i_dop": 105.0
+    }
+   },
+   {
+    "id": 161,
+    "from_bus": 49,
+    "to_bus": 98,
+    "r": 7.27375,
+    "x": 165.1523999740467,
+    "b": 8.31758034026465,
+    "g": 1.0396975425330812,
+    "ratio": 5.974025974025974,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2079",
+    "extra": {
+     "label": "Т СЭС Бурное",
+     "s_nom": 40.0,
+     "u_hv": 230.0,
+     "u_lv": 38.5,
+     "pk": 220.0,
+     "px": 55.0,
+     "uk": 12.5,
+     "ix": 1.1,
+     "i_dop": 105.0
+    }
+   },
+   {
+    "id": 162,
+    "from_bus": 46,
+    "to_bus": 99,
+    "r": 7.27375,
+    "x": 165.1523999740467,
+    "b": 8.31758034026465,
+    "g": 1.0396975425330812,
+    "ratio": 5.974025974025974,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2079",
+    "extra": {
+     "label": "Т СЭС Капшагай",
+     "s_nom": 40.0,
+     "u_hv": 230.0,
+     "u_lv": 38.5,
+     "pk": 220.0,
+     "px": 55.0,
+     "uk": 12.5,
+     "ix": 1.1,
+     "i_dop": 105.0
+    }
+   },
+   {
+    "id": 163,
+    "from_bus": 44,
+    "to_bus": 100,
+    "r": 7.27375,
+    "x": 165.1523999740467,
+    "b": 8.31758034026465,
+    "g": 1.0396975425330812,
+    "ratio": 5.974025974025974,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2079",
+    "extra": {
+     "label": "Т ВЭС Шелек",
+     "s_nom": 40.0,
+     "u_hv": 230.0,
+     "u_lv": 38.5,
+     "pk": 220.0,
+     "px": 55.0,
+     "uk": 12.5,
+     "ix": 1.1,
+     "i_dop": 105.0
+    }
+   },
+   {
+    "id": 164,
+    "from_bus": 53,
+    "to_bus": 101,
+    "r": 7.27375,
+    "x": 165.1523999740467,
+    "b": 8.31758034026465,
+    "g": 1.0396975425330812,
+    "ratio": 5.974025974025974,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2079",
+    "extra": {
+     "label": "Т ВЭС Жанатас",
+     "s_nom": 40.0,
+     "u_hv": 230.0,
+     "u_lv": 38.5,
+     "pk": 220.0,
+     "px": 55.0,
+     "uk": 12.5,
+     "ix": 1.1,
+     "i_dop": 105.0
+    }
+   },
+   {
+    "id": 165,
+    "from_bus": 57,
+    "to_bus": 102,
+    "r": 7.27375,
+    "x": 165.1523999740467,
+    "b": 8.31758034026465,
+    "g": 1.0396975425330812,
+    "ratio": 5.974025974025974,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2079",
+    "extra": {
+     "label": "Т СЭС Кызылорда",
+     "s_nom": 40.0,
+     "u_hv": 230.0,
+     "u_lv": 38.5,
+     "pk": 220.0,
+     "px": 55.0,
+     "uk": 12.5,
+     "ix": 1.1,
+     "i_dop": 105.0
+    }
+   },
+   {
+    "id": 166,
+    "from_bus": 70,
+    "to_bus": 103,
+    "r": 7.27375,
+    "x": 165.1523999740467,
+    "b": 8.31758034026465,
+    "g": 1.0396975425330812,
+    "ratio": 5.974025974025974,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2079",
+    "extra": {
+     "label": "Т ВЭС Жетыбай",
+     "s_nom": 40.0,
+     "u_hv": 230.0,
+     "u_lv": 38.5,
+     "pk": 220.0,
+     "px": 55.0,
+     "uk": 12.5,
+     "ix": 1.1,
+     "i_dop": 105.0
+    }
+   },
+   {
+    "id": 167,
+    "from_bus": 22,
+    "to_bus": 104,
+    "r": 7.27375,
+    "x": 165.1523999740467,
+    "b": 8.31758034026465,
+    "g": 1.0396975425330812,
+    "ratio": 5.974025974025974,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2079",
+    "extra": {
+     "label": "Т ВЭС Аркалык",
+     "s_nom": 40.0,
+     "u_hv": 230.0,
+     "u_lv": 38.5,
+     "pk": 220.0,
+     "px": 55.0,
+     "uk": 12.5,
+     "ix": 1.1,
+     "i_dop": 105.0
+    }
+   }
+  ],
+  "generators": [
+   {
+    "id": 1,
+    "bus": 5,
+    "p": 850.0,
+    "q_min": -588.2,
+    "q_max": 882.4,
+    "s_nom": 1176.5,
+    "model": "avr",
+    "xd1": 0.373,
+    "h": 2.9,
+    "d": 2.0,
+    "extra": {
+     "xq": 2.41,
+     "xq1": 0.597,
+     "xq2": 0.243,
+     "x2": 0.296,
+     "xl": 0.182,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 5.8,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 2.41,
+     "xd2": 0.243,
+     "td01": 8.6,
+     "code": 3008,
+     "label": "ЭГРЭС-2",
+     "u_nom": 20.0,
+     "units": 2,
+     "type": "ТГВ-500",
+     "station": "ГРЭС",
+     "avr": {
+      "ku": 50.0,
+      "te": 0.03,
+      "efd_max": 2.0,
+      "efd_min": -2.0
+     },
+     "exc_ref": "4002"
+    },
+    "in_service": true,
+    "catalog_ref": "3008"
+   },
+   {
+    "id": 2,
+    "bus": 6,
+    "p": 2000.0,
+    "q_min": -1235.3,
+    "q_max": 1852.9,
+    "s_nom": 2470.6,
+    "model": "avr",
+    "xd1": 0.3,
+    "h": 3.1,
+    "d": 2.0,
+    "extra": {
+     "xq": 2.2,
+     "xq1": 0.5,
+     "xq2": 0.195,
+     "x2": 0.238,
+     "xl": 0.146,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 6.2,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 2.2,
+     "xd2": 0.195,
+     "td01": 7.0,
+     "code": 3006,
+     "label": "Аксуская ГРЭС",
+     "u_nom": 20.0,
+     "units": 7,
+     "type": "ТГВ-300",
+     "station": "ГРЭС",
+     "avr": {
+      "ku": 50.0,
+      "te": 0.03,
+      "efd_max": 2.0,
+      "efd_min": -2.0
+     },
+     "exc_ref": "4002"
+    },
+    "in_service": true,
+    "catalog_ref": "3006"
+   },
+   {
+    "id": 3,
+    "bus": 9,
+    "p": 380.0,
+    "q_min": -300.0,
+    "q_max": 450.0,
+    "s_nom": 600.0,
+    "model": "classic",
+    "xd1": 0.278,
+    "h": 3.6,
+    "d": 2.0,
+    "extra": {
+     "xq": 1.91,
+     "xq1": 0.5,
+     "xq2": 0.192,
+     "x2": 0.234,
+     "xl": 0.144,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 7.2,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 1.91,
+     "xd2": 0.192,
+     "td01": 6.5,
+     "code": 3004,
+     "label": "Павлодарская ТЭЦ-3",
+     "u_nom": 10.5,
+     "units": 4,
+     "type": "ТВФ-120-2",
+     "station": "ТЭЦ"
+    },
+    "in_service": true,
+    "catalog_ref": "3004"
+   },
+   {
+    "id": 4,
+    "bus": 14,
+    "p": 300.0,
+    "q_min": -225.0,
+    "q_max": 337.5,
+    "s_nom": 450.0,
+    "model": "classic",
+    "xd1": 0.278,
+    "h": 3.6,
+    "d": 2.0,
+    "extra": {
+     "xq": 1.91,
+     "xq1": 0.5,
+     "xq2": 0.192,
+     "x2": 0.234,
+     "xl": 0.144,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 7.2,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 1.91,
+     "xd2": 0.192,
+     "td01": 6.5,
+     "code": 3004,
+     "label": "Петропавловская ТЭЦ-2",
+     "u_nom": 10.5,
+     "units": 3,
+     "type": "ТВФ-120-2",
+     "station": "ТЭЦ"
+    },
+    "in_service": true,
+    "catalog_ref": "3004"
+   },
+   {
+    "id": 5,
+    "bus": 17,
+    "p": 420.0,
+    "q_min": -300.0,
+    "q_max": 450.0,
+    "s_nom": 600.0,
+    "model": "detail",
+    "xd1": 0.278,
+    "h": 3.6,
+    "d": 2.0,
+    "extra": {
+     "xq": 1.91,
+     "xq1": 0.5,
+     "xq2": 0.192,
+     "x2": 0.234,
+     "xl": 0.144,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 7.2,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 1.91,
+     "xd2": 0.192,
+     "td01": 6.5,
+     "code": 3004,
+     "label": "Астанинская ТЭЦ-2",
+     "u_nom": 10.5,
+     "units": 4,
+     "type": "ТВФ-120-2",
+     "station": "ТЭЦ"
+    },
+    "in_service": true,
+    "catalog_ref": "3004"
+   },
+   {
+    "id": 6,
+    "bus": 27,
+    "p": 560.0,
+    "q_min": -352.9,
+    "q_max": 529.4,
+    "s_nom": 705.9,
+    "model": "avr",
+    "xd1": 0.295,
+    "h": 3.2,
+    "d": 2.0,
+    "extra": {
+     "xq": 2.11,
+     "xq1": 0.5,
+     "xq2": 0.19,
+     "x2": 0.232,
+     "xl": 0.143,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 6.4,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 2.11,
+     "xd2": 0.19,
+     "td01": 6.6,
+     "code": 3005,
+     "label": "Карагандинская ГРЭС-2",
+     "u_nom": 15.75,
+     "units": 3,
+     "type": "ТГВ-200-2М",
+     "station": "ГРЭС",
+     "avr": {
+      "ku": 50.0,
+      "te": 0.03,
+      "efd_max": 2.0,
+      "efd_min": -2.0
+     },
+     "exc_ref": "4002"
+    },
+    "in_service": true,
+    "catalog_ref": "3005"
+   },
+   {
+    "id": 7,
+    "bus": 32,
+    "p": 180.0,
+    "q_min": -150.0,
+    "q_max": 225.0,
+    "s_nom": 300.0,
+    "model": "classic",
+    "xd1": 0.278,
+    "h": 3.6,
+    "d": 2.0,
+    "extra": {
+     "xq": 1.91,
+     "xq1": 0.5,
+     "xq2": 0.192,
+     "x2": 0.234,
+     "xl": 0.144,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 7.2,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 1.91,
+     "xd2": 0.192,
+     "td01": 6.5,
+     "code": 3004,
+     "label": "Жезказганская ТЭЦ",
+     "u_nom": 10.5,
+     "units": 2,
+     "type": "ТВФ-120-2",
+     "station": "ТЭЦ"
+    },
+    "in_service": true,
+    "catalog_ref": "3004"
+   },
+   {
+    "id": 8,
+    "bus": 36,
+    "p": 500.0,
+    "q_min": -333.3,
+    "q_max": 500.0,
+    "s_nom": 666.7,
+    "model": "avr",
+    "xd1": 0.3,
+    "h": 4.5,
+    "d": 2.0,
+    "extra": {
+     "xq": 0.617,
+     "xq1": 0.617,
+     "xq2": 0.231,
+     "x2": 0.221,
+     "xl": 0.158,
+     "ra": 0.008,
+     "td02": 0.03,
+     "tq01": 0.0,
+     "tq02": 0.05,
+     "ta": 0.2,
+     "tj": 9.0,
+     "dyn_model": "GENSAL",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 0.95,
+     "xd2": 0.21,
+     "td01": 7.0,
+     "code": 3012,
+     "label": "Шульбинская ГЭС",
+     "u_nom": 15.75,
+     "units": 2,
+     "type": "СВ-300-гидро",
+     "station": "ГЭС",
+     "avr": {
+      "ku": 50.0,
+      "te": 0.03,
+      "efd_max": 2.0,
+      "efd_min": -2.0
+     },
+     "exc_ref": "4002"
+    },
+    "in_service": true,
+    "catalog_ref": "3012"
+   },
+   {
+    "id": 9,
+    "bus": 38,
+    "p": 520.0,
+    "q_min": -333.3,
+    "q_max": 500.0,
+    "s_nom": 666.7,
+    "model": "avr",
+    "xd1": 0.3,
+    "h": 4.5,
+    "d": 2.0,
+    "extra": {
+     "xq": 0.617,
+     "xq1": 0.617,
+     "xq2": 0.231,
+     "x2": 0.221,
+     "xl": 0.158,
+     "ra": 0.008,
+     "td02": 0.03,
+     "tq01": 0.0,
+     "tq02": 0.05,
+     "ta": 0.2,
+     "tj": 9.0,
+     "dyn_model": "GENSAL",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 0.95,
+     "xd2": 0.21,
+     "td01": 7.0,
+     "code": 3012,
+     "label": "Бухтарминская ГЭС",
+     "u_nom": 15.75,
+     "units": 2,
+     "type": "СВ-300-гидро",
+     "station": "ГЭС",
+     "avr": {
+      "ku": 50.0,
+      "te": 0.03,
+      "efd_max": 2.0,
+      "efd_min": -2.0
+     },
+     "exc_ref": "4002"
+    },
+    "in_service": true,
+    "catalog_ref": "3012"
+   },
+   {
+    "id": 10,
+    "bus": 44,
+    "p": 280.0,
+    "q_min": -166.7,
+    "q_max": 250.0,
+    "s_nom": 333.3,
+    "model": "avr",
+    "xd1": 0.3,
+    "h": 4.5,
+    "d": 2.0,
+    "extra": {
+     "xq": 0.617,
+     "xq1": 0.617,
+     "xq2": 0.231,
+     "x2": 0.221,
+     "xl": 0.158,
+     "ra": 0.008,
+     "td02": 0.03,
+     "tq01": 0.0,
+     "tq02": 0.05,
+     "ta": 0.2,
+     "tj": 9.0,
+     "dyn_model": "GENSAL",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 0.95,
+     "xd2": 0.21,
+     "td01": 7.0,
+     "code": 3012,
+     "label": "Мойнакская ГЭС",
+     "u_nom": 15.75,
+     "units": 1,
+     "type": "СВ-300-гидро",
+     "station": "ГЭС",
+     "avr": {
+      "ku": 50.0,
+      "te": 0.03,
+      "efd_max": 2.0,
+      "efd_min": -2.0
+     },
+     "exc_ref": "4002"
+    },
+    "in_service": true,
+    "catalog_ref": "3012"
+   },
+   {
+    "id": 11,
+    "bus": 46,
+    "p": 380.0,
+    "q_min": -235.3,
+    "q_max": 352.9,
+    "s_nom": 470.6,
+    "model": "detail",
+    "xd1": 0.295,
+    "h": 3.2,
+    "d": 2.0,
+    "extra": {
+     "xq": 2.11,
+     "xq1": 0.5,
+     "xq2": 0.19,
+     "x2": 0.232,
+     "xl": 0.143,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 6.4,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 2.11,
+     "xd2": 0.19,
+     "td01": 6.6,
+     "code": 3005,
+     "label": "Алматинская ТЭЦ-2",
+     "u_nom": 15.75,
+     "units": 2,
+     "type": "ТГВ-200-2М",
+     "station": "ТЭЦ"
+    },
+    "in_service": true,
+    "catalog_ref": "3005"
+   },
+   {
+    "id": 12,
+    "bus": 51,
+    "p": 750.0,
+    "q_min": -470.6,
+    "q_max": 705.9,
+    "s_nom": 941.2,
+    "model": "avr",
+    "xd1": 0.295,
+    "h": 3.2,
+    "d": 2.0,
+    "extra": {
+     "xq": 2.11,
+     "xq1": 0.5,
+     "xq2": 0.19,
+     "x2": 0.232,
+     "xl": 0.143,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 6.4,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 2.11,
+     "xd2": 0.19,
+     "td01": 6.6,
+     "code": 3005,
+     "label": "Жамбылская ГРЭС",
+     "u_nom": 15.75,
+     "units": 4,
+     "type": "ТГВ-200-2М",
+     "station": "ГРЭС",
+     "avr": {
+      "ku": 50.0,
+      "te": 0.03,
+      "efd_max": 2.0,
+      "efd_min": -2.0
+     },
+     "exc_ref": "4002"
+    },
+    "in_service": true,
+    "catalog_ref": "3005"
+   },
+   {
+    "id": 13,
+    "bus": 67,
+    "p": 300.0,
+    "q_min": -225.0,
+    "q_max": 337.5,
+    "s_nom": 450.0,
+    "model": "classic",
+    "xd1": 0.278,
+    "h": 3.6,
+    "d": 2.0,
+    "extra": {
+     "xq": 1.91,
+     "xq1": 0.5,
+     "xq2": 0.192,
+     "x2": 0.234,
+     "xl": 0.144,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 7.2,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 1.91,
+     "xd2": 0.192,
+     "td01": 6.5,
+     "code": 3004,
+     "label": "Атырауская ТЭЦ",
+     "u_nom": 10.5,
+     "units": 3,
+     "type": "ТВФ-120-2",
+     "station": "ТЭЦ"
+    },
+    "in_service": true,
+    "catalog_ref": "3004"
+   },
+   {
+    "id": 14,
+    "bus": 70,
+    "p": 700.0,
+    "q_min": -470.6,
+    "q_max": 705.9,
+    "s_nom": 941.2,
+    "model": "avr",
+    "xd1": 0.295,
+    "h": 3.2,
+    "d": 2.0,
+    "extra": {
+     "xq": 2.11,
+     "xq1": 0.5,
+     "xq2": 0.19,
+     "x2": 0.232,
+     "xl": 0.143,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 6.4,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 2.11,
+     "xd2": 0.19,
+     "td01": 6.6,
+     "code": 3005,
+     "label": "МАЭК Актау",
+     "u_nom": 15.75,
+     "units": 4,
+     "type": "ТГВ-200-2М",
+     "station": "ТЭЦ",
+     "avr": {
+      "ku": 50.0,
+      "te": 0.03,
+      "efd_max": 2.0,
+      "efd_min": -2.0
+     },
+     "exc_ref": "4002"
+    },
+    "in_service": true,
+    "catalog_ref": "3005"
+   },
+   {
+    "id": 15,
+    "bus": 58,
+    "p": 100.0,
+    "q_min": -75.0,
+    "q_max": 112.5,
+    "s_nom": 150.0,
+    "model": "classic",
+    "xd1": 0.278,
+    "h": 3.6,
+    "d": 2.0,
+    "extra": {
+     "xq": 1.91,
+     "xq1": 0.5,
+     "xq2": 0.192,
+     "x2": 0.234,
+     "xl": 0.144,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 7.2,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 1.91,
+     "xd2": 0.192,
+     "td01": 6.5,
+     "code": 3004,
+     "label": "Кызылординская ТЭЦ-6",
+     "u_nom": 10.5,
+     "units": 1,
+     "type": "ТВФ-120-2",
+     "station": "ТЭЦ"
+    },
+    "in_service": true,
+    "catalog_ref": "3004"
+   },
+   {
+    "id": 16,
+    "bus": 64,
+    "p": 180.0,
+    "q_min": -150.0,
+    "q_max": 225.0,
+    "s_nom": 300.0,
+    "model": "classic",
+    "xd1": 0.278,
+    "h": 3.6,
+    "d": 2.0,
+    "extra": {
+     "xq": 1.91,
+     "xq1": 0.5,
+     "xq2": 0.192,
+     "x2": 0.234,
+     "xl": 0.144,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 7.2,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 1.91,
+     "xd2": 0.192,
+     "td01": 6.5,
+     "code": 3004,
+     "label": "Уральская ГТЭС",
+     "u_nom": 10.5,
+     "units": 2,
+     "type": "ТВФ-120-2",
+     "station": "ГТЭС"
+    },
+    "in_service": true,
+    "catalog_ref": "3004"
+   },
+   {
+    "id": 17,
+    "bus": 54,
+    "p": 200.0,
+    "q_min": -150.0,
+    "q_max": 225.0,
+    "s_nom": 300.0,
+    "model": "detail",
+    "xd1": 0.278,
+    "h": 3.6,
+    "d": 2.0,
+    "extra": {
+     "xq": 1.91,
+     "xq1": 0.5,
+     "xq2": 0.192,
+     "x2": 0.234,
+     "xl": 0.144,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 7.2,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 1.91,
+     "xd2": 0.192,
+     "td01": 6.5,
+     "code": 3004,
+     "label": "Шымкентская ТЭЦ-3",
+     "u_nom": 10.5,
+     "units": 2,
+     "type": "ТВФ-120-2",
+     "station": "ТЭЦ"
+    },
+    "in_service": true,
+    "catalog_ref": "3004"
+   },
+   {
+    "id": 18,
+    "bus": 62,
+    "p": 200.0,
+    "q_min": -150.0,
+    "q_max": 225.0,
+    "s_nom": 300.0,
+    "model": "classic",
+    "xd1": 0.278,
+    "h": 3.6,
+    "d": 2.0,
+    "extra": {
+     "xq": 1.91,
+     "xq1": 0.5,
+     "xq2": 0.192,
+     "x2": 0.234,
+     "xl": 0.144,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 7.2,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 1.91,
+     "xd2": 0.192,
+     "td01": 6.5,
+     "code": 3004,
+     "label": "Актюбинская ТЭЦ",
+     "u_nom": 10.5,
+     "units": 2,
+     "type": "ТВФ-120-2",
+     "station": "ТЭЦ"
+    },
+    "in_service": true,
+    "catalog_ref": "3004"
+   },
+   {
+    "id": 19,
+    "bus": 42,
+    "p": 300.0,
+    "q_min": -166.7,
+    "q_max": 250.0,
+    "s_nom": 333.3,
+    "model": "avr",
+    "xd1": 0.3,
+    "h": 4.5,
+    "d": 2.0,
+    "extra": {
+     "xq": 0.617,
+     "xq1": 0.617,
+     "xq2": 0.231,
+     "x2": 0.221,
+     "xl": 0.158,
+     "ra": 0.008,
+     "td02": 0.03,
+     "tq01": 0.0,
+     "tq02": 0.05,
+     "ta": 0.2,
+     "tj": 9.0,
+     "dyn_model": "GENSAL",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 0.95,
+     "xd2": 0.21,
+     "td01": 7.0,
+     "code": 3012,
+     "label": "Капчагайская ГЭС",
+     "u_nom": 15.75,
+     "units": 1,
+     "type": "СВ-300-гидро",
+     "station": "ГЭС",
+     "avr": {
+      "ku": 50.0,
+      "te": 0.03,
+      "efd_max": 2.0,
+      "efd_min": -2.0
+     },
+     "exc_ref": "4002"
+    },
+    "in_service": true,
+    "catalog_ref": "3012"
+   },
+   {
+    "id": 20,
+    "bus": 56,
+    "p": 220.0,
+    "q_min": -150.0,
+    "q_max": 225.0,
+    "s_nom": 300.0,
+    "model": "detail",
+    "xd1": 0.278,
+    "h": 3.6,
+    "d": 2.0,
+    "extra": {
+     "xq": 1.91,
+     "xq1": 0.5,
+     "xq2": 0.192,
+     "x2": 0.234,
+     "xl": 0.144,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 7.2,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 1.91,
+     "xd2": 0.192,
+     "td01": 6.5,
+     "code": 3004,
+     "label": "Туркестанская ПГУ",
+     "u_nom": 10.5,
+     "units": 2,
+     "type": "ТВФ-120-2",
+     "station": "ПГУ"
+    },
+    "in_service": true,
+    "catalog_ref": "3004"
+   },
+   {
+    "id": 21,
+    "bus": 95,
+    "p": 45.0,
+    "q_min": 0.0,
+    "q_max": 0.0,
+    "s_nom": 49.5,
+    "model": "classic",
+    "xd1": 0.3,
+    "h": 2.0,
+    "d": 1.0,
+    "extra": {
+     "label": "ВЭС Ерейментау",
+     "station": "ВЭС",
+     "res": "ВЭС",
+     "u_nom": 35.0,
+     "inverter": true
+    },
+    "in_service": true,
+    "catalog_ref": null
+   },
+   {
+    "id": 22,
+    "bus": 96,
+    "p": 30.0,
+    "q_min": 0.0,
+    "q_max": 0.0,
+    "s_nom": 33.0,
+    "model": "classic",
+    "xd1": 0.3,
+    "h": 0.5,
+    "d": 1.0,
+    "extra": {
+     "label": "СЭС Сарань",
+     "station": "СЭС",
+     "res": "СЭС",
+     "u_nom": 35.0,
+     "inverter": true
+    },
+    "in_service": true,
+    "catalog_ref": null
+   },
+   {
+    "id": 23,
+    "bus": 97,
+    "p": 30.0,
+    "q_min": 0.0,
+    "q_max": 0.0,
+    "s_nom": 33.0,
+    "model": "classic",
+    "xd1": 0.3,
+    "h": 2.0,
+    "d": 1.0,
+    "extra": {
+     "label": "ВЭС Шокпар",
+     "station": "ВЭС",
+     "res": "ВЭС",
+     "u_nom": 35.0,
+     "inverter": true
+    },
+    "in_service": true,
+    "catalog_ref": null
+   },
+   {
+    "id": 24,
+    "bus": 98,
+    "p": 35.0,
+    "q_min": 0.0,
+    "q_max": 0.0,
+    "s_nom": 38.5,
+    "model": "classic",
+    "xd1": 0.3,
+    "h": 0.5,
+    "d": 1.0,
+    "extra": {
+     "label": "СЭС Бурное",
+     "station": "СЭС",
+     "res": "СЭС",
+     "u_nom": 35.0,
+     "inverter": true
+    },
+    "in_service": true,
+    "catalog_ref": null
+   },
+   {
+    "id": 25,
+    "bus": 99,
+    "p": 30.0,
+    "q_min": 0.0,
+    "q_max": 0.0,
+    "s_nom": 33.0,
+    "model": "classic",
+    "xd1": 0.3,
+    "h": 0.5,
+    "d": 1.0,
+    "extra": {
+     "label": "СЭС Капшагай",
+     "station": "СЭС",
+     "res": "СЭС",
+     "u_nom": 35.0,
+     "inverter": true
+    },
+    "in_service": true,
+    "catalog_ref": null
+   },
+   {
+    "id": 26,
+    "bus": 100,
+    "p": 35.0,
+    "q_min": 0.0,
+    "q_max": 0.0,
+    "s_nom": 38.5,
+    "model": "classic",
+    "xd1": 0.3,
+    "h": 2.0,
+    "d": 1.0,
+    "extra": {
+     "label": "ВЭС Шелек",
+     "station": "ВЭС",
+     "res": "ВЭС",
+     "u_nom": 35.0,
+     "inverter": true
+    },
+    "in_service": true,
+    "catalog_ref": null
+   },
+   {
+    "id": 27,
+    "bus": 101,
+    "p": 35.0,
+    "q_min": 0.0,
+    "q_max": 0.0,
+    "s_nom": 38.5,
+    "model": "classic",
+    "xd1": 0.3,
+    "h": 2.0,
+    "d": 1.0,
+    "extra": {
+     "label": "ВЭС Жанатас",
+     "station": "ВЭС",
+     "res": "ВЭС",
+     "u_nom": 35.0,
+     "inverter": true
+    },
+    "in_service": true,
+    "catalog_ref": null
+   },
+   {
+    "id": 28,
+    "bus": 102,
+    "p": 25.0,
+    "q_min": 0.0,
+    "q_max": 0.0,
+    "s_nom": 27.5,
+    "model": "classic",
+    "xd1": 0.3,
+    "h": 0.5,
+    "d": 1.0,
+    "extra": {
+     "label": "СЭС Кызылорда",
+     "station": "СЭС",
+     "res": "СЭС",
+     "u_nom": 35.0,
+     "inverter": true
+    },
+    "in_service": true,
+    "catalog_ref": null
+   },
+   {
+    "id": 29,
+    "bus": 103,
+    "p": 30.0,
+    "q_min": 0.0,
+    "q_max": 0.0,
+    "s_nom": 33.0,
+    "model": "classic",
+    "xd1": 0.3,
+    "h": 2.0,
+    "d": 1.0,
+    "extra": {
+     "label": "ВЭС Жетыбай",
+     "station": "ВЭС",
+     "res": "ВЭС",
+     "u_nom": 35.0,
+     "inverter": true
+    },
+    "in_service": true,
+    "catalog_ref": null
+   },
+   {
+    "id": 30,
+    "bus": 104,
+    "p": 30.0,
+    "q_min": 0.0,
+    "q_max": 0.0,
+    "s_nom": 33.0,
+    "model": "classic",
+    "xd1": 0.3,
+    "h": 2.0,
+    "d": 1.0,
+    "extra": {
+     "label": "ВЭС Аркалык",
+     "station": "ВЭС",
+     "res": "ВЭС",
+     "u_nom": 35.0,
+     "inverter": true
+    },
+    "in_service": true,
+    "catalog_ref": null
+   }
+  ],
+  "loads": [
+   {
+    "id": 1,
+    "bus": 71,
+    "p": 0.0,
+    "q": 60.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР НН Экибастузская",
+     "s_nom": 60.0,
+     "u_nom": 20.0,
+     "region": "Северные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 2,
+    "bus": 3,
+    "p": 240.0,
+    "q": 78.9,
+    "model": "static_char",
+    "extra": {
+     "label": "Экибастузская, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Северные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 3,
+    "bus": 8,
+    "p": 865.5,
+    "q": 284.5,
+    "model": "static_char",
+    "extra": {
+     "label": "Павлодар, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Северные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 4,
+    "bus": 73,
+    "p": 0.0,
+    "q": 60.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР НН Кокшетауская",
+     "s_nom": 60.0,
+     "u_nom": 20.0,
+     "region": "Акмолинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 5,
+    "bus": 12,
+    "p": 280.0,
+    "q": 92.0,
+    "model": "static_char",
+    "extra": {
+     "label": "Кокшетауская, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Акмолинские МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 6,
+    "bus": 13,
+    "p": 240.0,
+    "q": 78.9,
+    "model": "static_char",
+    "extra": {
+     "label": "Петропавловск, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Акмолинские МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 7,
+    "bus": 16,
+    "p": 720.0,
+    "q": 236.7,
+    "model": "static_char",
+    "extra": {
+     "label": "Акмола, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Акмолинские МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 8,
+    "bus": 19,
+    "p": 120.0,
+    "q": 39.4,
+    "model": "static_char",
+    "extra": {
+     "label": "Есиль, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Акмолинские МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 9,
+    "bus": 75,
+    "p": 0.0,
+    "q": 60.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР НН Костанайская",
+     "s_nom": 60.0,
+     "u_nom": 20.0,
+     "region": "Сарбайские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 10,
+    "bus": 22,
+    "p": 360.0,
+    "q": 118.3,
+    "model": "static_char",
+    "extra": {
+     "label": "Костанайская, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Сарбайские МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 11,
+    "bus": 24,
+    "p": 120.0,
+    "q": 39.4,
+    "model": "static_char",
+    "extra": {
+     "label": "Житикара, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Сарбайские МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 12,
+    "bus": 26,
+    "p": 240.0,
+    "q": 78.9,
+    "model": "static_char",
+    "extra": {
+     "label": "Нура, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Центральные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 13,
+    "bus": 27,
+    "p": 781.8,
+    "q": 257.0,
+    "model": "static_char",
+    "extra": {
+     "label": "Караганда, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Центральные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 14,
+    "bus": 29,
+    "p": 160.0,
+    "q": 52.6,
+    "model": "static_char",
+    "extra": {
+     "label": "Агадырь, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Центральные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 15,
+    "bus": 31,
+    "p": 360.0,
+    "q": 118.3,
+    "model": "static_char",
+    "extra": {
+     "label": "Жезказган, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Центральные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 16,
+    "bus": 34,
+    "p": 280.0,
+    "q": 92.0,
+    "model": "static_char",
+    "extra": {
+     "label": "ЮКГРЭС, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Центральные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 17,
+    "bus": 36,
+    "p": 280.0,
+    "q": 92.0,
+    "model": "static_char",
+    "extra": {
+     "label": "Семей, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Восточные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 18,
+    "bus": 38,
+    "p": 600.0,
+    "q": 197.2,
+    "model": "static_char",
+    "extra": {
+     "label": "Усть-Каменогорск, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Восточные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 19,
+    "bus": 40,
+    "p": 120.0,
+    "q": 39.4,
+    "model": "static_char",
+    "extra": {
+     "label": "Актогай, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Восточные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 20,
+    "bus": 42,
+    "p": 240.0,
+    "q": 78.9,
+    "model": "static_char",
+    "extra": {
+     "label": "Талдыкорган, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Алматинские МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 21,
+    "bus": 44,
+    "p": 480.0,
+    "q": 157.8,
+    "model": "static_char",
+    "extra": {
+     "label": "Алма, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Алматинские МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 22,
+    "bus": 46,
+    "p": 785.5,
+    "q": 258.2,
+    "model": "static_char",
+    "extra": {
+     "label": "Алматы, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Алматинские МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 23,
+    "bus": 49,
+    "p": 120.0,
+    "q": 39.4,
+    "model": "static_char",
+    "extra": {
+     "label": "Шу, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Южные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 24,
+    "bus": 51,
+    "p": 320.0,
+    "q": 105.2,
+    "model": "static_char",
+    "extra": {
+     "label": "Жамбыл, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Южные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 25,
+    "bus": 53,
+    "p": 640.0,
+    "q": 210.4,
+    "model": "static_char",
+    "extra": {
+     "label": "Шымкент, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Южные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 26,
+    "bus": 55,
+    "p": 200.0,
+    "q": 65.7,
+    "model": "static_char",
+    "extra": {
+     "label": "Туркестан, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Южные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 27,
+    "bus": 57,
+    "p": 176.0,
+    "q": 57.8,
+    "model": "static_char",
+    "extra": {
+     "label": "Кызылорда, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Южные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 28,
+    "bus": 61,
+    "p": 480.0,
+    "q": 157.8,
+    "model": "static_char",
+    "extra": {
+     "label": "Актобе, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Актюбинские МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 29,
+    "bus": 63,
+    "p": 240.0,
+    "q": 78.9,
+    "model": "static_char",
+    "extra": {
+     "label": "Уральск, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Западные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 30,
+    "bus": 66,
+    "p": 480.0,
+    "q": 157.8,
+    "model": "static_char",
+    "extra": {
+     "label": "Атырау, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Западные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 31,
+    "bus": 68,
+    "p": 200.0,
+    "q": 65.7,
+    "model": "static_char",
+    "extra": {
+     "label": "Кульсары, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Западные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 32,
+    "bus": 69,
+    "p": 240.0,
+    "q": 78.9,
+    "model": "static_char",
+    "extra": {
+     "label": "Жанаозен, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Западные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 33,
+    "bus": 70,
+    "p": 400.0,
+    "q": 131.5,
+    "model": "static_char",
+    "extra": {
+     "label": "Актау, обобщённая нагрузка района",
+     "object": "load",
+     "region": "Западные МЭС",
+     "consumer": "Обобщённая нагрузка района",
+     "cos_phi": 0.95,
+     "schn": "1"
+    },
+    "in_service": true
+   },
+   {
+    "id": 34,
+    "bus": 1,
+    "p": 0.0,
+    "q": 1140.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 1150 Экибастузская",
+     "s_nom": 1140.0,
+     "u_nom": 1150.0,
+     "region": "Северные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 35,
+    "bus": 2,
+    "p": 0.0,
+    "q": 300.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Экибастузская",
+     "s_nom": 300.0,
+     "u_nom": 500.0,
+     "region": "Северные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 36,
+    "bus": 6,
+    "p": 0.0,
+    "q": 60.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Аксуская ГРЭС",
+     "s_nom": 60.0,
+     "u_nom": 500.0,
+     "region": "Северные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 37,
+    "bus": 10,
+    "p": 0.0,
+    "q": 1980.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 1150 Кокшетауская",
+     "s_nom": 1980.0,
+     "u_nom": 1150.0,
+     "region": "Акмолинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 38,
+    "bus": 11,
+    "p": 0.0,
+    "q": 180.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Кокшетауская",
+     "s_nom": 180.0,
+     "u_nom": 500.0,
+     "region": "Акмолинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 39,
+    "bus": 15,
+    "p": 0.0,
+    "q": 300.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Акмола",
+     "s_nom": 300.0,
+     "u_nom": 500.0,
+     "region": "Акмолинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 40,
+    "bus": 18,
+    "p": 0.0,
+    "q": 240.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Есиль",
+     "s_nom": 240.0,
+     "u_nom": 500.0,
+     "region": "Акмолинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 41,
+    "bus": 20,
+    "p": 0.0,
+    "q": 900.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 1150 Костанайская",
+     "s_nom": 900.0,
+     "u_nom": 1150.0,
+     "region": "Сарбайские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 42,
+    "bus": 21,
+    "p": 0.0,
+    "q": 300.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Костанайская",
+     "s_nom": 300.0,
+     "u_nom": 500.0,
+     "region": "Сарбайские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 43,
+    "bus": 23,
+    "p": 0.0,
+    "q": 420.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Житикара",
+     "s_nom": 420.0,
+     "u_nom": 500.0,
+     "region": "Сарбайские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 44,
+    "bus": 25,
+    "p": 0.0,
+    "q": 180.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Нура",
+     "s_nom": 180.0,
+     "u_nom": 500.0,
+     "region": "Центральные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 45,
+    "bus": 28,
+    "p": 0.0,
+    "q": 540.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Агадырь",
+     "s_nom": 540.0,
+     "u_nom": 500.0,
+     "region": "Центральные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 46,
+    "bus": 30,
+    "p": 0.0,
+    "q": 0.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Жезказган",
+     "s_nom": 0.0,
+     "u_nom": 500.0,
+     "region": "Центральные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 47,
+    "bus": 33,
+    "p": 0.0,
+    "q": 540.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 ЮКГРЭС",
+     "s_nom": 540.0,
+     "u_nom": 500.0,
+     "region": "Центральные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 48,
+    "bus": 35,
+    "p": 0.0,
+    "q": 360.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Семей",
+     "s_nom": 360.0,
+     "u_nom": 500.0,
+     "region": "Восточные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 49,
+    "bus": 37,
+    "p": 0.0,
+    "q": 60.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Усть-Каменогорск",
+     "s_nom": 60.0,
+     "u_nom": 500.0,
+     "region": "Восточные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 50,
+    "bus": 39,
+    "p": 0.0,
+    "q": 180.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Актогай",
+     "s_nom": 180.0,
+     "u_nom": 500.0,
+     "region": "Восточные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 51,
+    "bus": 41,
+    "p": 0.0,
+    "q": 180.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Талдыкорган",
+     "s_nom": 180.0,
+     "u_nom": 500.0,
+     "region": "Алматинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 52,
+    "bus": 43,
+    "p": 0.0,
+    "q": 300.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Алма",
+     "s_nom": 300.0,
+     "u_nom": 500.0,
+     "region": "Алматинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 53,
+    "bus": 45,
+    "p": 0.0,
+    "q": 120.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Алматы",
+     "s_nom": 120.0,
+     "u_nom": 500.0,
+     "region": "Алматинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 54,
+    "bus": 48,
+    "p": 0.0,
+    "q": 300.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Шу",
+     "s_nom": 300.0,
+     "u_nom": 500.0,
+     "region": "Южные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 55,
+    "bus": 50,
+    "p": 0.0,
+    "q": 240.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Жамбыл",
+     "s_nom": 240.0,
+     "u_nom": 500.0,
+     "region": "Южные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 56,
+    "bus": 52,
+    "p": 0.0,
+    "q": 0.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Шымкент",
+     "s_nom": 0.0,
+     "u_nom": 500.0,
+     "region": "Южные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 57,
+    "bus": 55,
+    "p": 0.0,
+    "q": 25.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 220 Туркестан",
+     "s_nom": 25.0,
+     "u_nom": 220.0,
+     "region": "Южные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 58,
+    "bus": 59,
+    "p": 0.0,
+    "q": 360.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Ульке",
+     "s_nom": 360.0,
+     "u_nom": 500.0,
+     "region": "Актюбинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 59,
+    "bus": 63,
+    "p": 0.0,
+    "q": 0.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 220 Уральск",
+     "s_nom": 0.0,
+     "u_nom": 220.0,
+     "region": "Западные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 60,
+    "bus": 65,
+    "p": 0.0,
+    "q": 0.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 500 Атырау",
+     "s_nom": 0.0,
+     "u_nom": 500.0,
+     "region": "Западные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 61,
+    "bus": 66,
+    "p": 0.0,
+    "q": 50.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР 220 Атырау",
+     "s_nom": 50.0,
+     "u_nom": 220.0,
+     "region": "Западные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 62,
+    "bus": 79,
+    "p": 6.0,
+    "q": 2.37,
+    "model": "static_char",
+    "extra": {
+     "label": "ПС Павлодар 1 10, бытовая и коммунальная",
+     "object": "load",
+     "region": "Северные МЭС",
+     "consumer": "Бытовая и коммунальная",
+     "cos_phi": 0.93,
+     "site": "pavl",
+     "schn": "2"
+    },
+    "in_service": true
+   },
+   {
+    "id": 63,
+    "bus": 78,
+    "p": 5.0,
+    "q": 2.97,
+    "model": "static_char",
+    "extra": {
+     "label": "ПС Павлодар 1 35, горнодобывающее предприятие",
+     "object": "load",
+     "region": "Северные МЭС",
+     "consumer": "Горнодобывающее предприятие",
+     "cos_phi": 0.86,
+     "site": "pavl",
+     "schn": "2"
+    },
+    "in_service": true
+   },
+   {
+    "id": 64,
+    "bus": 82,
+    "p": 2.5,
+    "q": 0.99,
+    "model": "static_char",
+    "extra": {
+     "label": "ПС Павлодар 1-35, бытовая и коммунальная",
+     "object": "load",
+     "region": "Северные МЭС",
+     "consumer": "Бытовая и коммунальная",
+     "cos_phi": 0.93,
+     "site": "pavl",
+     "schn": "2"
+    },
+    "in_service": true
+   },
+   {
+    "id": 65,
+    "bus": 83,
+    "p": 1.0,
+    "q": 0.4,
+    "model": "const_z",
+    "extra": {
+     "label": "ТП Павлодар 1, бытовая и коммунальная",
+     "object": "load",
+     "region": "Северные МЭС",
+     "consumer": "Бытовая и коммунальная",
+     "cos_phi": 0.93,
+     "site": "pavl"
+    },
+    "in_service": true
+   },
+   {
+    "id": 66,
+    "bus": 85,
+    "p": 4.0,
+    "q": -1.2,
+    "model": "const_pq",
+    "extra": {
+     "object": "sd",
+     "label": "СД ГПП Караганда",
+     "type": "СТД-5000-23УХЛ4 6 кВ",
+     "u_nom": 6.0,
+     "k_zag": 80.0,
+     "xd2": 0.13,
+     "catalog_ref": "7041",
+     "region": "Центральные МЭС",
+     "site": "karag"
+    },
+    "in_service": true
+   },
+   {
+    "id": 67,
+    "bus": 85,
+    "p": 3.2,
+    "q": 1.73,
+    "model": "const_pq",
+    "extra": {
+     "object": "ad",
+     "label": "АД ГПП Караганда",
+     "type": "АЗМ-4000/6-2УХЛ4",
+     "u_nom": 6.0,
+     "k_zag": 80.0,
+     "xd2": 0.161,
+     "catalog_ref": "7017",
+     "region": "Центральные МЭС",
+     "site": "karag"
+    },
+    "in_service": true
+   },
+   {
+    "id": 68,
+    "bus": 85,
+    "p": 0.0,
+    "q": -5.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК ГПП Караганда",
+     "s_nom": 5.0,
+     "u_nom": 6.0,
+     "region": "Центральные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 69,
+    "bus": 84,
+    "p": 8.0,
+    "q": 3.87,
+    "model": "const_pq",
+    "extra": {
+     "label": "ГПП Караганда с1 Металлургический комбинат, металлургическое производство",
+     "object": "load",
+     "region": "Центральные МЭС",
+     "consumer": "Металлургическое производство",
+     "cos_phi": 0.9,
+     "site": "karag"
+    },
+    "in_service": true
+   },
+   {
+    "id": 70,
+    "bus": 87,
+    "p": 3.0,
+    "q": 1.78,
+    "model": "static_char",
+    "extra": {
+     "label": "РП 6 Караганда, горнодобывающее предприятие",
+     "object": "load",
+     "region": "Центральные МЭС",
+     "consumer": "Горнодобывающее предприятие",
+     "cos_phi": 0.86,
+     "site": "karag",
+     "schn": "2"
+    },
+    "in_service": true
+   },
+   {
+    "id": 71,
+    "bus": 90,
+    "p": 6.0,
+    "q": 2.37,
+    "model": "static_char",
+    "extra": {
+     "label": "ПС Алматы 1 10, бытовая и коммунальная",
+     "object": "load",
+     "region": "Алматинские МЭС",
+     "consumer": "Бытовая и коммунальная",
+     "cos_phi": 0.93,
+     "site": "almaty",
+     "schn": "2"
+    },
+    "in_service": true
+   },
+   {
+    "id": 72,
+    "bus": 89,
+    "p": 5.0,
+    "q": 2.97,
+    "model": "static_char",
+    "extra": {
+     "label": "ПС Алматы 1 35, горнодобывающее предприятие",
+     "object": "load",
+     "region": "Алматинские МЭС",
+     "consumer": "Горнодобывающее предприятие",
+     "cos_phi": 0.86,
+     "site": "almaty",
+     "schn": "2"
+    },
+    "in_service": true
+   },
+   {
+    "id": 73,
+    "bus": 93,
+    "p": 2.5,
+    "q": 0.99,
+    "model": "static_char",
+    "extra": {
+     "label": "ПС Алматы 1-35, бытовая и коммунальная",
+     "object": "load",
+     "region": "Алматинские МЭС",
+     "consumer": "Бытовая и коммунальная",
+     "cos_phi": 0.93,
+     "site": "almaty",
+     "schn": "2"
+    },
+    "in_service": true
+   },
+   {
+    "id": 74,
+    "bus": 94,
+    "p": 1.0,
+    "q": 0.4,
+    "model": "const_z",
+    "extra": {
+     "label": "ТП Алматы 1, бытовая и коммунальная",
+     "object": "load",
+     "region": "Алматинские МЭС",
+     "consumer": "Бытовая и коммунальная",
+     "cos_phi": 0.93,
+     "site": "almaty"
+    },
+    "in_service": true
+   },
+   {
+    "id": 75,
+    "bus": 3,
+    "p": 0.0,
+    "q": -10.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Экибастузская",
+     "s_nom": 10.0,
+     "u_nom": 220.0,
+     "region": "Северные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 76,
+    "bus": 8,
+    "p": 0.0,
+    "q": -140.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Павлодар",
+     "s_nom": 140.0,
+     "u_nom": 220.0,
+     "region": "Северные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 77,
+    "bus": 12,
+    "p": 0.0,
+    "q": -10.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Кокшетауская",
+     "s_nom": 10.0,
+     "u_nom": 220.0,
+     "region": "Акмолинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 78,
+    "bus": 13,
+    "p": 0.0,
+    "q": -40.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Петропавловск",
+     "s_nom": 40.0,
+     "u_nom": 220.0,
+     "region": "Акмолинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 79,
+    "bus": 16,
+    "p": 0.0,
+    "q": -120.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Акмола",
+     "s_nom": 120.0,
+     "u_nom": 220.0,
+     "region": "Акмолинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 80,
+    "bus": 19,
+    "p": 0.0,
+    "q": -10.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Есиль",
+     "s_nom": 10.0,
+     "u_nom": 220.0,
+     "region": "Акмолинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 81,
+    "bus": 22,
+    "p": 0.0,
+    "q": -20.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Костанайская",
+     "s_nom": 20.0,
+     "u_nom": 220.0,
+     "region": "Сарбайские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 82,
+    "bus": 24,
+    "p": 0.0,
+    "q": -10.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Житикара",
+     "s_nom": 10.0,
+     "u_nom": 220.0,
+     "region": "Сарбайские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 83,
+    "bus": 26,
+    "p": 0.0,
+    "q": -40.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Нура",
+     "s_nom": 40.0,
+     "u_nom": 220.0,
+     "region": "Центральные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 84,
+    "bus": 27,
+    "p": 0.0,
+    "q": -130.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Караганда",
+     "s_nom": 130.0,
+     "u_nom": 220.0,
+     "region": "Центральные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 85,
+    "bus": 29,
+    "p": 0.0,
+    "q": -30.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Агадырь",
+     "s_nom": 30.0,
+     "u_nom": 220.0,
+     "region": "Центральные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 86,
+    "bus": 31,
+    "p": 0.0,
+    "q": -60.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Жезказган",
+     "s_nom": 60.0,
+     "u_nom": 220.0,
+     "region": "Центральные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 87,
+    "bus": 34,
+    "p": 0.0,
+    "q": -40.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК ЮКГРЭС",
+     "s_nom": 40.0,
+     "u_nom": 220.0,
+     "region": "Центральные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 88,
+    "bus": 36,
+    "p": 0.0,
+    "q": -50.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Семей",
+     "s_nom": 50.0,
+     "u_nom": 220.0,
+     "region": "Восточные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 89,
+    "bus": 38,
+    "p": 0.0,
+    "q": -100.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Усть-Каменогорск",
+     "s_nom": 100.0,
+     "u_nom": 220.0,
+     "region": "Восточные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 90,
+    "bus": 40,
+    "p": 0.0,
+    "q": -20.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Актогай",
+     "s_nom": 20.0,
+     "u_nom": 220.0,
+     "region": "Восточные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 91,
+    "bus": 42,
+    "p": 0.0,
+    "q": -40.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Талдыкорган",
+     "s_nom": 40.0,
+     "u_nom": 220.0,
+     "region": "Алматинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 92,
+    "bus": 44,
+    "p": 0.0,
+    "q": -80.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Алма",
+     "s_nom": 80.0,
+     "u_nom": 220.0,
+     "region": "Алматинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 93,
+    "bus": 46,
+    "p": 0.0,
+    "q": -130.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Алматы",
+     "s_nom": 130.0,
+     "u_nom": 220.0,
+     "region": "Алматинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 94,
+    "bus": 49,
+    "p": 0.0,
+    "q": -10.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Шу",
+     "s_nom": 10.0,
+     "u_nom": 220.0,
+     "region": "Южные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 95,
+    "bus": 51,
+    "p": 0.0,
+    "q": -50.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Жамбыл",
+     "s_nom": 50.0,
+     "u_nom": 220.0,
+     "region": "Южные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 96,
+    "bus": 53,
+    "p": 0.0,
+    "q": -110.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Шымкент",
+     "s_nom": 110.0,
+     "u_nom": 220.0,
+     "region": "Южные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 97,
+    "bus": 55,
+    "p": 0.0,
+    "q": -40.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Туркестан",
+     "s_nom": 40.0,
+     "u_nom": 220.0,
+     "region": "Южные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 98,
+    "bus": 57,
+    "p": 0.0,
+    "q": -40.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Кызылорда",
+     "s_nom": 40.0,
+     "u_nom": 220.0,
+     "region": "Южные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 99,
+    "bus": 61,
+    "p": 0.0,
+    "q": -80.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Актобе",
+     "s_nom": 80.0,
+     "u_nom": 220.0,
+     "region": "Актюбинские МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 100,
+    "bus": 63,
+    "p": 0.0,
+    "q": -60.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Уральск",
+     "s_nom": 60.0,
+     "u_nom": 220.0,
+     "region": "Западные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 101,
+    "bus": 66,
+    "p": 0.0,
+    "q": -90.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Атырау",
+     "s_nom": 90.0,
+     "u_nom": 220.0,
+     "region": "Западные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 102,
+    "bus": 68,
+    "p": 0.0,
+    "q": -50.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Кульсары",
+     "s_nom": 50.0,
+     "u_nom": 220.0,
+     "region": "Западные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 103,
+    "bus": 69,
+    "p": 0.0,
+    "q": -50.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Жанаозен",
+     "s_nom": 50.0,
+     "u_nom": 220.0,
+     "region": "Западные МЭС"
+    },
+    "in_service": true
+   },
+   {
+    "id": 104,
+    "bus": 70,
+    "p": 0.0,
+    "q": -70.0,
+    "model": "const_z",
+    "extra": {
+     "object": "bsk",
+     "label": "БСК Актау",
+     "s_nom": 70.0,
+     "u_nom": 220.0,
+     "region": "Западные МЭС"
+    },
+    "in_service": true
+   }
+  ],
+  "extra": {
+   "sc": {
+    "systems": {
+     "4": {
+      "sk": 30000.0,
+      "x_r": 20.0
+     }
+    }
+   },
+   "rk": {
+    "source": "Карта-схема ЕЭС РК 2026, НДЦ СО, примерная",
+    "n_target": 100,
+    "load_k": 0.8
+   }
+  },
+  "layout": {
+   "bus:1": {
+    "x": 380,
+    "y": 444,
+    "size": 14,
+    "vert": false
+   },
+   "bus:2": {
+    "x": 380,
+    "y": 458,
+    "size": 23,
+    "vert": false
+   },
+   "bus:3": {
+    "x": 380,
+    "y": 474,
+    "size": 23,
+    "vert": false
+   },
+   "bus:4": {
+    "x": 342,
+    "y": 458,
+    "size": 23,
+    "vert": false
+   },
+   "bus:5": {
+    "x": 380,
+    "y": 236,
+    "size": 23,
+    "vert": false
+   },
+   "bus:6": {
+    "x": 418,
+    "y": 458,
+    "size": 23,
+    "vert": false
+   },
+   "bus:7": {
+    "x": 418,
+    "y": 474,
+    "size": 23,
+    "vert": false
+   },
+   "bus:8": {
+    "x": 418,
+    "y": 252,
+    "size": 23,
+    "vert": false
+   },
+   "bus:9": {
+    "x": 418,
+    "y": 284,
+    "size": 24,
+    "vert": false
+   },
+   "bus:10": {
+    "x": 266,
+    "y": 222,
+    "size": 14,
+    "vert": false
+   },
+   "bus:11": {
+    "x": 266,
+    "y": 236,
+    "size": 23,
+    "vert": false
+   },
+   "bus:12": {
+    "x": 266,
+    "y": 252,
+    "size": 23,
+    "vert": false
+   },
+   "bus:13": {
+    "x": 304,
+    "y": 30,
+    "size": 23,
+    "vert": false
+   },
+   "bus:14": {
+    "x": 304,
+    "y": 62,
+    "size": 24,
+    "vert": false
+   },
+   "bus:15": {
+    "x": 304,
+    "y": 458,
+    "size": 23,
+    "vert": false
+   },
+   "bus:16": {
+    "x": 304,
+    "y": 474,
+    "size": 29,
+    "vert": false
+   },
+   "bus:17": {
+    "x": 304,
+    "y": 506,
+    "size": 24,
+    "vert": false
+   },
+   "bus:18": {
+    "x": 228,
+    "y": 458,
+    "size": 23,
+    "vert": false
+   },
+   "bus:19": {
+    "x": 228,
+    "y": 474,
+    "size": 23,
+    "vert": false
+   },
+   "bus:20": {
+    "x": 190,
+    "y": 222,
+    "size": 14,
+    "vert": false
+   },
+   "bus:21": {
+    "x": 190,
+    "y": 236,
+    "size": 23,
+    "vert": false
+   },
+   "bus:22": {
+    "x": 190,
+    "y": 252,
+    "size": 29,
+    "vert": false
+   },
+   "bus:23": {
+    "x": 152,
+    "y": 458,
+    "size": 23,
+    "vert": false
+   },
+   "bus:24": {
+    "x": 152,
+    "y": 474,
+    "size": 23,
+    "vert": false
+   },
+   "bus:25": {
+    "x": 342,
+    "y": 680,
+    "size": 23,
+    "vert": false
+   },
+   "bus:26": {
+    "x": 342,
+    "y": 696,
+    "size": 23,
+    "vert": false
+   },
+   "bus:27": {
+    "x": 380,
+    "y": 696,
+    "size": 29,
+    "vert": false
+   },
+   "bus:28": {
+    "x": 342,
+    "y": 902,
+    "size": 23,
+    "vert": false
+   },
+   "bus:29": {
+    "x": 342,
+    "y": 918,
+    "size": 23,
+    "vert": false
+   },
+   "bus:30": {
+    "x": 266,
+    "y": 902,
+    "size": 23,
+    "vert": false
+   },
+   "bus:31": {
+    "x": 266,
+    "y": 918,
+    "size": 23,
+    "vert": false
+   },
+   "bus:32": {
+    "x": 266,
+    "y": 950,
+    "size": 24,
+    "vert": false
+   },
+   "bus:33": {
+    "x": 342,
+    "y": 1346,
+    "size": 23,
+    "vert": false
+   },
+   "bus:34": {
+    "x": 342,
+    "y": 1362,
+    "size": 23,
+    "vert": false
+   },
+   "bus:35": {
+    "x": 456,
+    "y": 680,
+    "size": 23,
+    "vert": false
+   },
+   "bus:36": {
+    "x": 456,
+    "y": 696,
+    "size": 23,
+    "vert": false
+   },
+   "bus:37": {
+    "x": 494,
+    "y": 680,
+    "size": 23,
+    "vert": false
+   },
+   "bus:38": {
+    "x": 494,
+    "y": 696,
+    "size": 23,
+    "vert": false
+   },
+   "bus:39": {
+    "x": 456,
+    "y": 1124,
+    "size": 23,
+    "vert": false
+   },
+   "bus:40": {
+    "x": 456,
+    "y": 1140,
+    "size": 23,
+    "vert": false
+   },
+   "bus:41": {
+    "x": 418,
+    "y": 1346,
+    "size": 23,
+    "vert": false
+   },
+   "bus:42": {
+    "x": 418,
+    "y": 1362,
+    "size": 23,
+    "vert": false
+   },
+   "bus:43": {
+    "x": 418,
+    "y": 1568,
+    "size": 23,
+    "vert": false
+   },
+   "bus:44": {
+    "x": 418,
+    "y": 1584,
+    "size": 29,
+    "vert": false
+   },
+   "bus:45": {
+    "x": 380,
+    "y": 1568,
+    "size": 23,
+    "vert": false
+   },
+   "bus:46": {
+    "x": 380,
+    "y": 1584,
+    "size": 29,
+    "vert": false
+   },
+   "bus:47": {
+    "x": 380,
+    "y": 1616,
+    "size": 24,
+    "vert": false
+   },
+   "bus:48": {
+    "x": 342,
+    "y": 1568,
+    "size": 23,
+    "vert": false
+   },
+   "bus:49": {
+    "x": 342,
+    "y": 1584,
+    "size": 29,
+    "vert": false
+   },
+   "bus:50": {
+    "x": 304,
+    "y": 1568,
+    "size": 23,
+    "vert": false
+   },
+   "bus:51": {
+    "x": 304,
+    "y": 1584,
+    "size": 29,
+    "vert": false
+   },
+   "bus:52": {
+    "x": 304,
+    "y": 1790,
+    "size": 23,
+    "vert": false
+   },
+   "bus:53": {
+    "x": 304,
+    "y": 1806,
+    "size": 29,
+    "vert": false
+   },
+   "bus:54": {
+    "x": 304,
+    "y": 1838,
+    "size": 24,
+    "vert": false
+   },
+   "bus:55": {
+    "x": 266,
+    "y": 1584,
+    "size": 23,
+    "vert": false
+   },
+   "bus:56": {
+    "x": 266,
+    "y": 1616,
+    "size": 24,
+    "vert": false
+   },
+   "bus:57": {
+    "x": 228,
+    "y": 1362,
+    "size": 29,
+    "vert": false
+   },
+   "bus:58": {
+    "x": 228,
+    "y": 1394,
+    "size": 24,
+    "vert": false
+   },
+   "bus:59": {
+    "x": 114,
+    "y": 680,
+    "size": 23,
+    "vert": false
+   },
+   "bus:60": {
+    "x": 114,
+    "y": 696,
+    "size": 23,
+    "vert": false
+   },
+   "bus:61": {
+    "x": 76,
+    "y": 696,
+    "size": 23,
+    "vert": false
+   },
+   "bus:62": {
+    "x": 76,
+    "y": 728,
+    "size": 24,
+    "vert": false
+   },
+   "bus:63": {
+    "x": 0,
+    "y": 474,
+    "size": 23,
+    "vert": false
+   },
+   "bus:64": {
+    "x": 0,
+    "y": 506,
+    "size": 24,
+    "vert": false
+   },
+   "bus:65": {
+    "x": 0,
+    "y": 1124,
+    "size": 23,
+    "vert": false
+   },
+   "bus:66": {
+    "x": 0,
+    "y": 1140,
+    "size": 23,
+    "vert": false
+   },
+   "bus:67": {
+    "x": 0,
+    "y": 1172,
+    "size": 24,
+    "vert": false
+   },
+   "bus:68": {
+    "x": 38,
+    "y": 1140,
+    "size": 23,
+    "vert": false
+   },
+   "bus:69": {
+    "x": 38,
+    "y": 1584,
+    "size": 23,
+    "vert": false
+   },
+   "bus:70": {
+    "x": 0,
+    "y": 1584,
+    "size": 29,
+    "vert": false
+   },
+   "bus:71": {
+    "x": 387,
+    "y": 451,
+    "size": 3,
+    "vert": false
+   },
+   "bus:72": {
+    "x": 384,
+    "y": 451,
+    "size": 0,
+    "vert": false,
+    "label": {
+     "hidden": true
+    }
+   },
+   "branch:1": {
+    "points": [
+     [
+      384,
+      447
+     ]
+    ]
+   },
+   "branch:2": {
+    "points": [
+     [
+      384,
+      455
+     ]
+    ]
+   },
+   "branch:3": {
+    "points": []
+   },
+   "load:1": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:4": {
+    "points": [
+     [
+      383,
+      466
+     ]
+    ]
+   },
+   "branch:5": {
+    "points": [
+     [
+      386,
+      466
+     ]
+    ]
+   },
+   "load:2": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:6": {
+    "points": [
+     [
+      421,
+      466
+     ]
+    ]
+   },
+   "branch:7": {
+    "points": [
+     [
+      424,
+      466
+     ]
+    ]
+   },
+   "branch:8": {
+    "points": [
+     [
+      421,
+      268
+     ]
+    ]
+   },
+   "branch:9": {
+    "points": [
+     [
+      424,
+      268
+     ]
+    ]
+   },
+   "load:3": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:73": {
+    "x": 273,
+    "y": 229,
+    "size": 3,
+    "vert": false
+   },
+   "bus:74": {
+    "x": 270,
+    "y": 229,
+    "size": 0,
+    "vert": false,
+    "label": {
+     "hidden": true
+    }
+   },
+   "branch:10": {
+    "points": [
+     [
+      270,
+      225
+     ]
+    ]
+   },
+   "branch:11": {
+    "points": [
+     [
+      270,
+      233
+     ]
+    ]
+   },
+   "branch:12": {
+    "points": []
+   },
+   "load:4": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:13": {
+    "points": [
+     [
+      269,
+      244
+     ]
+    ]
+   },
+   "branch:14": {
+    "points": [
+     [
+      272,
+      244
+     ]
+    ]
+   },
+   "load:5": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:15": {
+    "points": [
+     [
+      307,
+      46
+     ]
+    ]
+   },
+   "branch:16": {
+    "points": [
+     [
+      310,
+      46
+     ]
+    ]
+   },
+   "load:6": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:17": {
+    "points": [
+     [
+      307,
+      466
+     ]
+    ]
+   },
+   "branch:18": {
+    "points": [
+     [
+      310,
+      466
+     ]
+    ]
+   },
+   "branch:19": {
+    "points": [
+     [
+      307,
+      490
+     ]
+    ]
+   },
+   "branch:20": {
+    "points": [
+     [
+      310,
+      490
+     ]
+    ]
+   },
+   "load:7": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:21": {
+    "points": [
+     [
+      231,
+      466
+     ]
+    ]
+   },
+   "branch:22": {
+    "points": [
+     [
+      234,
+      466
+     ]
+    ]
+   },
+   "load:8": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:75": {
+    "x": 197,
+    "y": 229,
+    "size": 3,
+    "vert": false
+   },
+   "bus:76": {
+    "x": 194,
+    "y": 229,
+    "size": 0,
+    "vert": false,
+    "label": {
+     "hidden": true
+    }
+   },
+   "branch:23": {
+    "points": [
+     [
+      194,
+      225
+     ]
+    ]
+   },
+   "branch:24": {
+    "points": [
+     [
+      194,
+      233
+     ]
+    ]
+   },
+   "branch:25": {
+    "points": []
+   },
+   "load:9": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:26": {
+    "points": [
+     [
+      193,
+      244
+     ]
+    ]
+   },
+   "branch:27": {
+    "points": [
+     [
+      196,
+      244
+     ]
+    ]
+   },
+   "load:10": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:28": {
+    "points": [
+     [
+      155,
+      466
+     ]
+    ]
+   },
+   "branch:29": {
+    "points": [
+     [
+      158,
+      466
+     ]
+    ]
+   },
+   "load:11": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:30": {
+    "points": [
+     [
+      345,
+      688
+     ]
+    ]
+   },
+   "branch:31": {
+    "points": [
+     [
+      348,
+      688
+     ]
+    ]
+   },
+   "load:12": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:13": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:32": {
+    "points": [
+     [
+      345,
+      910
+     ]
+    ]
+   },
+   "branch:33": {
+    "points": [
+     [
+      348,
+      910
+     ]
+    ]
+   },
+   "load:14": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:34": {
+    "points": [
+     [
+      269,
+      910
+     ]
+    ]
+   },
+   "branch:35": {
+    "points": [
+     [
+      272,
+      910
+     ]
+    ]
+   },
+   "branch:36": {
+    "points": [
+     [
+      269,
+      934
+     ]
+    ]
+   },
+   "branch:37": {
+    "points": [
+     [
+      272,
+      934
+     ]
+    ]
+   },
+   "load:15": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:38": {
+    "points": [
+     [
+      345,
+      1354
+     ]
+    ]
+   },
+   "branch:39": {
+    "points": [
+     [
+      348,
+      1354
+     ]
+    ]
+   },
+   "load:16": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:40": {
+    "points": [
+     [
+      459,
+      688
+     ]
+    ]
+   },
+   "branch:41": {
+    "points": [
+     [
+      462,
+      688
+     ]
+    ]
+   },
+   "load:17": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:42": {
+    "points": [
+     [
+      497,
+      688
+     ]
+    ]
+   },
+   "branch:43": {
+    "points": [
+     [
+      500,
+      688
+     ]
+    ]
+   },
+   "load:18": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:44": {
+    "points": [
+     [
+      459,
+      1132
+     ]
+    ]
+   },
+   "branch:45": {
+    "points": [
+     [
+      462,
+      1132
+     ]
+    ]
+   },
+   "load:19": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:46": {
+    "points": [
+     [
+      421,
+      1354
+     ]
+    ]
+   },
+   "branch:47": {
+    "points": [
+     [
+      424,
+      1354
+     ]
+    ]
+   },
+   "load:20": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:48": {
+    "points": [
+     [
+      421,
+      1576
+     ]
+    ]
+   },
+   "branch:49": {
+    "points": [
+     [
+      424,
+      1576
+     ]
+    ]
+   },
+   "load:21": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:50": {
+    "points": [
+     [
+      383,
+      1576
+     ]
+    ]
+   },
+   "branch:51": {
+    "points": [
+     [
+      386,
+      1576
+     ]
+    ]
+   },
+   "branch:52": {
+    "points": [
+     [
+      383,
+      1600
+     ]
+    ]
+   },
+   "branch:53": {
+    "points": [
+     [
+      386,
+      1600
+     ]
+    ]
+   },
+   "load:22": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:54": {
+    "points": [
+     [
+      345,
+      1576
+     ]
+    ]
+   },
+   "branch:55": {
+    "points": [
+     [
+      348,
+      1576
+     ]
+    ]
+   },
+   "load:23": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:56": {
+    "points": [
+     [
+      307,
+      1576
+     ]
+    ]
+   },
+   "branch:57": {
+    "points": [
+     [
+      310,
+      1576
+     ]
+    ]
+   },
+   "load:24": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:58": {
+    "points": [
+     [
+      307,
+      1798
+     ]
+    ]
+   },
+   "branch:59": {
+    "points": [
+     [
+      310,
+      1798
+     ]
+    ]
+   },
+   "branch:60": {
+    "points": [
+     [
+      307,
+      1822
+     ]
+    ]
+   },
+   "branch:61": {
+    "points": [
+     [
+      310,
+      1822
+     ]
+    ]
+   },
+   "load:25": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:62": {
+    "points": [
+     [
+      269,
+      1600
+     ]
+    ]
+   },
+   "branch:63": {
+    "points": [
+     [
+      272,
+      1600
+     ]
+    ]
+   },
+   "load:26": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:64": {
+    "points": [
+     [
+      231,
+      1378
+     ]
+    ]
+   },
+   "branch:65": {
+    "points": [
+     [
+      234,
+      1378
+     ]
+    ]
+   },
+   "load:27": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:66": {
+    "points": [
+     [
+      117,
+      688
+     ]
+    ]
+   },
+   "branch:67": {
+    "points": [
+     [
+      120,
+      688
+     ]
+    ]
+   },
+   "branch:68": {
+    "points": [
+     [
+      79,
+      712
+     ]
+    ]
+   },
+   "branch:69": {
+    "points": [
+     [
+      82,
+      712
+     ]
+    ]
+   },
+   "load:28": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:70": {
+    "points": [
+     [
+      3,
+      490
+     ]
+    ]
+   },
+   "branch:71": {
+    "points": [
+     [
+      6,
+      490
+     ]
+    ]
+   },
+   "load:29": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:72": {
+    "points": [
+     [
+      3,
+      1132
+     ]
+    ]
+   },
+   "branch:73": {
+    "points": [
+     [
+      6,
+      1132
+     ]
+    ]
+   },
+   "branch:74": {
+    "points": [
+     [
+      3,
+      1156
+     ]
+    ]
+   },
+   "branch:75": {
+    "points": [
+     [
+      6,
+      1156
+     ]
+    ]
+   },
+   "load:30": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:31": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:32": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:33": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:1": {
+    "ax": 18,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:2": {
+    "ax": 18,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:3": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:4": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:5": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:6": {
+    "ax": 18,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:7": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:8": {
+    "ax": 18,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:9": {
+    "ax": 18,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:10": {
+    "ax": 18,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:11": {
+    "ax": 18,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:12": {
+    "ax": 18,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:13": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:14": {
+    "ax": 18,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:15": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:16": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:17": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:18": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:19": {
+    "ax": 18,
+    "dx": 0,
+    "dy": 3
+   },
+   "gen:20": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:76": {
+    "points": []
+   },
+   "branch:77": {
+    "points": []
+   },
+   "branch:78": {
+    "points": [
+     [
+      371.0,
+      456.5
+     ]
+    ]
+   },
+   "branch:79": {
+    "points": [
+     [
+      374.0,
+      459.5
+     ]
+    ]
+   },
+   "branch:80": {
+    "points": []
+   },
+   "branch:81": {
+    "points": []
+   },
+   "branch:82": {
+    "points": []
+   },
+   "branch:83": {
+    "points": []
+   },
+   "branch:84": {
+    "points": []
+   },
+   "branch:85": {
+    "points": []
+   },
+   "branch:86": {
+    "points": []
+   },
+   "branch:87": {
+    "points": []
+   },
+   "branch:88": {
+    "points": []
+   },
+   "branch:89": {
+    "points": []
+   },
+   "branch:90": {
+    "points": []
+   },
+   "branch:91": {
+    "points": []
+   },
+   "branch:92": {
+    "points": [
+     [
+      181.0,
+      345.5
+     ]
+    ]
+   },
+   "branch:93": {
+    "points": [
+     [
+      184.0,
+      348.5
+     ]
+    ]
+   },
+   "branch:94": {
+    "points": [
+     [
+      143.0,
+      567.5
+     ]
+    ]
+   },
+   "branch:95": {
+    "points": [
+     [
+      146.0,
+      570.5
+     ]
+    ]
+   },
+   "branch:96": {
+    "points": []
+   },
+   "branch:97": {
+    "points": [
+     [
+      352.0,
+      789.5
+     ]
+    ]
+   },
+   "branch:98": {
+    "points": [
+     [
+      355.0,
+      792.5
+     ]
+    ]
+   },
+   "branch:99": {
+    "points": [
+     [
+      352.0,
+      1122.5
+     ]
+    ]
+   },
+   "branch:100": {
+    "points": [
+     [
+      355.0,
+      1125.5
+     ]
+    ]
+   },
+   "branch:101": {
+    "points": [
+     [
+      390.0,
+      1455.5
+     ]
+    ]
+   },
+   "branch:102": {
+    "points": [
+     [
+      393.0,
+      1458.5
+     ]
+    ]
+   },
+   "branch:103": {
+    "points": []
+   },
+   "branch:104": {
+    "points": [
+     [
+      409.0,
+      1566.5
+     ]
+    ]
+   },
+   "branch:105": {
+    "points": [
+     [
+      412.0,
+      1569.5
+     ]
+    ]
+   },
+   "branch:106": {
+    "points": []
+   },
+   "branch:107": {
+    "points": [
+     [
+      333.0,
+      1566.5
+     ]
+    ]
+   },
+   "branch:108": {
+    "points": [
+     [
+      336.0,
+      1569.5
+     ]
+    ]
+   },
+   "branch:109": {
+    "points": [
+     [
+      314.0,
+      1677.5
+     ]
+    ]
+   },
+   "branch:110": {
+    "points": [
+     [
+      317.0,
+      1680.5
+     ]
+    ]
+   },
+   "branch:111": {
+    "points": []
+   },
+   "branch:112": {
+    "points": [
+     [
+      428.0,
+      361.5
+     ]
+    ]
+   },
+   "branch:113": {
+    "points": [
+     [
+      431.0,
+      364.5
+     ]
+    ]
+   },
+   "branch:114": {
+    "points": [
+     [
+      372.5,
+      694.5
+     ]
+    ]
+   },
+   "branch:115": {
+    "points": [
+     [
+      375.5,
+      697.5
+     ]
+    ]
+   },
+   "branch:116": {
+    "points": [
+     [
+      295.0,
+      139.5
+     ]
+    ]
+   },
+   "branch:117": {
+    "points": [
+     [
+      298.0,
+      142.5
+     ]
+    ]
+   },
+   "branch:118": {
+    "points": [
+     [
+      105.0,
+      694.5
+     ]
+    ]
+   },
+   "branch:119": {
+    "points": [
+     [
+      108.0,
+      697.5
+     ]
+    ]
+   },
+   "branch:120": {
+    "points": [
+     [
+      296.5,
+      1693.5
+     ]
+    ]
+   },
+   "branch:121": {
+    "points": [
+     [
+      299.5,
+      1696.5
+     ]
+    ]
+   },
+   "branch:122": {
+    "points": [
+     [
+      258.5,
+      1471.5
+     ]
+    ]
+   },
+   "branch:123": {
+    "points": [
+     [
+      261.5,
+      1474.5
+     ]
+    ]
+   },
+   "branch:124": {
+    "points": [
+     [
+      10.0,
+      805.5
+     ]
+    ]
+   },
+   "branch:125": {
+    "points": [
+     [
+      13.0,
+      808.5
+     ]
+    ]
+   },
+   "branch:126": {
+    "points": [
+     [
+      29.0,
+      1138.5
+     ]
+    ]
+   },
+   "branch:127": {
+    "points": [
+     [
+      32.0,
+      1141.5
+     ]
+    ]
+   },
+   "branch:128": {
+    "points": []
+   },
+   "branch:129": {
+    "points": [
+     [
+      30.5,
+      1582.5
+     ]
+    ]
+   },
+   "branch:130": {
+    "points": [
+     [
+      33.5,
+      1585.5
+     ]
+    ]
+   },
+   "branch:131": {
+    "points": []
+   },
+   "branch:132": {
+    "points": []
+   },
+   "branch:133": {
+    "points": [
+     [
+      412.0,
+      1582.5
+     ]
+    ]
+   },
+   "branch:134": {
+    "points": [
+     [
+      415.0,
+      1585.5
+     ]
+    ]
+   },
+   "branch:135": {
+    "points": []
+   },
+   "branch:136": {
+    "points": []
+   },
+   "branch:137": {
+    "points": []
+   },
+   "branch:138": {
+    "points": []
+   },
+   "load:34": {
+    "ax": 12,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:35": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:36": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:37": {
+    "ax": 12,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:38": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:39": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:40": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:41": {
+    "ax": 12,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:42": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:43": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:44": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:45": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:46": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:47": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:48": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:49": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:50": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:51": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:52": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:53": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:54": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:55": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:56": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:57": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:58": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:59": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:60": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:61": {
+    "ax": 9,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:77": {
+    "x": 426,
+    "y": 300,
+    "size": 7,
+    "vert": false
+   },
+   "branch:139": {
+    "points": [
+     [
+      427,
+      292.0
+     ]
+    ]
+   },
+   "bus:78": {
+    "x": 429,
+    "y": 310,
+    "size": 7,
+    "vert": false
+   },
+   "bus:79": {
+    "x": 433,
+    "y": 305,
+    "size": 3,
+    "vert": false
+   },
+   "bus:80": {
+    "x": 430,
+    "y": 305,
+    "size": 0,
+    "vert": false,
+    "label": {
+     "hidden": true
+    }
+   },
+   "branch:140": {
+    "points": [
+     [
+      430,
+      302.5
+     ]
+    ]
+   },
+   "branch:141": {
+    "points": [
+     [
+      430,
+      307.5
+     ]
+    ]
+   },
+   "branch:142": {
+    "points": []
+   },
+   "load:62": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:63": {
+    "ax": 6,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:81": {
+    "x": 429,
+    "y": 316,
+    "size": 5,
+    "vert": false
+   },
+   "branch:143": {
+    "points": [
+     [
+      430,
+      313
+     ]
+    ]
+   },
+   "bus:82": {
+    "x": 429,
+    "y": 322,
+    "size": 5,
+    "vert": false
+   },
+   "branch:144": {
+    "points": [
+     [
+      430,
+      319
+     ]
+    ]
+   },
+   "load:64": {
+    "ax": 3,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:83": {
+    "x": 429,
+    "y": 327,
+    "size": 4,
+    "vert": false
+   },
+   "branch:145": {
+    "points": [
+     [
+      430,
+      324.5
+     ]
+    ]
+   },
+   "load:65": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 2
+   },
+   "bus:84": {
+    "x": 389,
+    "y": 702,
+    "size": 3,
+    "vert": false
+   },
+   "bus:85": {
+    "x": 393,
+    "y": 702,
+    "size": 3,
+    "vert": false
+   },
+   "branch:146": {
+    "points": [
+     [
+      390,
+      699
+     ]
+    ]
+   },
+   "branch:147": {
+    "points": []
+   },
+   "load:66": {
+    "ax": 0.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:67": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:68": {
+    "ax": 2.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:69": {
+    "ax": 2.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:86": {
+    "x": 389,
+    "y": 710,
+    "size": 2,
+    "vert": false
+   },
+   "branch:148": {
+    "points": [
+     [
+      390,
+      706
+     ]
+    ]
+   },
+   "bus:87": {
+    "x": 389,
+    "y": 718,
+    "size": 3,
+    "vert": false
+   },
+   "branch:149": {
+    "points": [
+     [
+      390,
+      714
+     ]
+    ]
+   },
+   "load:70": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:88": {
+    "x": 380,
+    "y": 1632,
+    "size": 7,
+    "vert": false
+   },
+   "branch:150": {
+    "points": [
+     [
+      381,
+      1624.0
+     ]
+    ]
+   },
+   "bus:89": {
+    "x": 383,
+    "y": 1642,
+    "size": 7,
+    "vert": false
+   },
+   "bus:90": {
+    "x": 387,
+    "y": 1637,
+    "size": 3,
+    "vert": false
+   },
+   "bus:91": {
+    "x": 384,
+    "y": 1637,
+    "size": 0,
+    "vert": false,
+    "label": {
+     "hidden": true
+    }
+   },
+   "branch:151": {
+    "points": [
+     [
+      384,
+      1634.5
+     ]
+    ]
+   },
+   "branch:152": {
+    "points": [
+     [
+      384,
+      1639.5
+     ]
+    ]
+   },
+   "branch:153": {
+    "points": []
+   },
+   "load:71": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:72": {
+    "ax": 6,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:92": {
+    "x": 383,
+    "y": 1648,
+    "size": 5,
+    "vert": false
+   },
+   "branch:154": {
+    "points": [
+     [
+      384,
+      1645
+     ]
+    ]
+   },
+   "bus:93": {
+    "x": 383,
+    "y": 1654,
+    "size": 5,
+    "vert": false
+   },
+   "branch:155": {
+    "points": [
+     [
+      384,
+      1651
+     ]
+    ]
+   },
+   "load:73": {
+    "ax": 3,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:94": {
+    "x": 383,
+    "y": 1659,
+    "size": 4,
+    "vert": false
+   },
+   "branch:156": {
+    "points": [
+     [
+      384,
+      1656.5
+     ]
+    ]
+   },
+   "load:74": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 2
+   },
+   "branch:157": {
+    "points": []
+   },
+   "bus:95": {
+    "x": 327,
+    "y": 481,
+    "size": 4,
+    "vert": false
+   },
+   "branch:158": {
+    "points": [
+     [
+      329,
+      477.5
+     ]
+    ]
+   },
+   "gen:21": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:96": {
+    "x": 403,
+    "y": 703,
+    "size": 4,
+    "vert": false
+   },
+   "branch:159": {
+    "points": [
+     [
+      405,
+      699.5
+     ]
+    ]
+   },
+   "gen:22": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:97": {
+    "x": 327,
+    "y": 1591,
+    "size": 4,
+    "vert": false
+   },
+   "branch:160": {
+    "points": [
+     [
+      329,
+      1587.5
+     ]
+    ]
+   },
+   "gen:23": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:98": {
+    "x": 365,
+    "y": 1591,
+    "size": 4,
+    "vert": false
+   },
+   "branch:161": {
+    "points": [
+     [
+      367,
+      1587.5
+     ]
+    ]
+   },
+   "gen:24": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:99": {
+    "x": 403,
+    "y": 1591,
+    "size": 4,
+    "vert": false
+   },
+   "branch:162": {
+    "points": [
+     [
+      405,
+      1587.5
+     ]
+    ]
+   },
+   "gen:25": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:100": {
+    "x": 441,
+    "y": 1591,
+    "size": 4,
+    "vert": false
+   },
+   "branch:163": {
+    "points": [
+     [
+      443,
+      1587.5
+     ]
+    ]
+   },
+   "gen:26": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:101": {
+    "x": 327,
+    "y": 1813,
+    "size": 4,
+    "vert": false
+   },
+   "branch:164": {
+    "points": [
+     [
+      329,
+      1809.5
+     ]
+    ]
+   },
+   "gen:27": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:102": {
+    "x": 251,
+    "y": 1369,
+    "size": 4,
+    "vert": false
+   },
+   "branch:165": {
+    "points": [
+     [
+      253,
+      1365.5
+     ]
+    ]
+   },
+   "gen:28": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:103": {
+    "x": 23,
+    "y": 1591,
+    "size": 4,
+    "vert": false
+   },
+   "branch:166": {
+    "points": [
+     [
+      25,
+      1587.5
+     ]
+    ]
+   },
+   "gen:29": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:104": {
+    "x": 213,
+    "y": 259,
+    "size": 4,
+    "vert": false
+   },
+   "branch:167": {
+    "points": [
+     [
+      215,
+      255.5
+     ]
+    ]
+   },
+   "gen:30": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:75": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:76": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:77": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:78": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:79": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:80": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:81": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:82": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:83": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:84": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:85": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:86": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:87": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:88": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:89": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:90": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:91": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:92": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:93": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:94": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:95": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:96": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:97": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:98": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:99": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:100": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:101": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:102": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:103": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:104": {
+    "ax": 1.5,
+    "dx": 0,
+    "dy": 3
+   }
+  }
+ }
+}
