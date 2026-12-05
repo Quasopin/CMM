@@ -51,3 +51,4 @@ sandbox_stress_test/*.csv
 # Временные снимки тестов и логи
 _tmp_snap/
 *.log
+ui_check/

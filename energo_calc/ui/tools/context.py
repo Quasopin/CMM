@@ -45,7 +45,8 @@ def num(text: str) -> float:
 
 
 def fmt(v: float, digits: int = 3) -> str:
-    text = f"{v:.{digits}f}".rstrip("0").rstrip(".")
+    text = f"{v:.{digits}f}"
+    text = text.rstrip("0").rstrip(".") if "." in text else text  # 8760 без точки не режется
     return "0" if text in ("-0", "") else text
 
 

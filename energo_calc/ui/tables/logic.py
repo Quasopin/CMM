@@ -178,7 +178,8 @@ def fmt(v, digits: int = 3) -> str:
     if isinstance(v, bool):
         return str(v)
     if isinstance(v, float):
-        text = f"{v:.{digits}f}".rstrip("0").rstrip(".")
+        text = f"{v:.{digits}f}"
+        text = text.rstrip("0").rstrip(".") if "." in text else text  # 8760 без точки не режется
         return "0" if text in ("-0", "") else text.replace(".", ",")
     return str(v)
 

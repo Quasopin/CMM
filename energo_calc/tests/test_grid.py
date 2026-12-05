@@ -16,6 +16,13 @@ class GridLogic(unittest.TestCase):
         self.n = net()
         self.c = L.Ctx(self.n, pick_bus=lambda t: None)
 
+    def test_fmt_keeps_integer_zeros(self):
+        from energo_calc.ui.results.export import fmt as fe
+        from energo_calc.ui.tools.context import fmt as ft
+        for f in (L.fmt, fe, ft):  # целое без дробной части не теряет нули: 8760 ч, 110 кВ
+            self.assertEqual([f(8760.0, 0), f(110.0, 3), f(100.0, 0)], ["8760", "110", "100"])
+        self.assertEqual(L.fmt(15.75, 3), "15,75")
+
     def test_tsv(self):
         self.assertEqual(G.parse_tsv("1\t2\r\n3\t4\r\n"), [["1", "2"], ["3", "4"]])
         self.assertEqual(G.to_tsv([["a", ""], ["b", "c"]]), "a\t\nb\tc")

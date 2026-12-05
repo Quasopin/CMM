@@ -20,7 +20,8 @@ BAL_COLS = ["Вид", "Имя", "Выработка, МВт·ч", "Из смеж
 
 
 def num(v, d=2) -> str:
-    text = f"{v:.{d}f}".rstrip("0").rstrip(".")
+    text = f"{v:.{d}f}"
+    text = text.rstrip("0").rstrip(".") if "." in text else text  # 8760 без точки не режется
     return "0" if text in ("-0", "") else text.replace(".", ",")
 
 
@@ -297,8 +298,8 @@ class LossesWindow(QWidget):
             cb.currentTextChanged.connect(lambda t, b=br: self._corona_changed(b, t))
             self.lines.setCellWidget(r, 4, cb)
         classes = sorted({branch_class(net, br) for br in lines}, reverse=True)
-        fill(self.leak, [[ro(num(u, 1).rstrip("0").rstrip(",")), QTableWidgetItem(num(float(s["leak"].get(
-            num(u, 1).rstrip("0").rstrip(",").replace(",", "."), 0.0)), 3))] for u in classes])
+        fill(self.leak, [[ro(num(u, 3)), QTableWidgetItem(num(float(s["leak"].get(
+            num(u, 3).replace(",", "."), 0.0)), 3))] for u in classes])
         fill(self.own, [[ro(b.id), ro(names[b.id]), QTableWidgetItem(num(float(s["own_needs"].get(str(b.id), 0.0)), 3))]
                         for b in net.buses])
         self.curve_bus.blockSignals(True)
