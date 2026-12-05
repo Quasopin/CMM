@@ -3,6 +3,8 @@
 Окна и пункты меню вызываются так же, как при работе пользователя. Сообщения об ошибках и исключения собираются
 в отчёт report.json, снимки окон в папку out. Запуск из папки Main project:
     python -m energo_calc.examples.ui_check модель.ecs.json папка_отчёта
+Выгрузка для слепой сверки с эталоном, сценарий из scenarios.json по имени сети, числа полной точности:
+    python -m energo_calc.examples.ui_check модель.ecs.json папка_отчёта --blind scenarios.json итог.json
 """
 
 from __future__ import annotations
@@ -149,11 +151,100 @@ class Check:
         return self.report
 
 
+class Blind(Check):
+    """Те же окна, но с сценарием эталона: узлы и виды КЗ, настройки потерь, воздействия утяжеления, события."""
+
+    def __init__(self, model: Path, out: Path, scen: dict):
+        super().__init__(model, out)
+        self.scen, self.data = scen, {"net": model.name.split(".")[0]}
+
+    def power_flow(self):
+        rep = super().power_flow()
+        pf = self.pf
+        self.data["pf"] = {"bus": {str(b): {"u": r.u, "angle": r.angle} for b, r in pf.buses.items()},
+                           "branch": {str(i): {"p_from": f[0].real, "q_from": f[0].imag, "p_to": f[1].real,
+                                               "q_to": f[1].imag} for i, f in pf.branch_flows.items()},
+                           "gen_q": {str(g): q for g, q in pf.gen_q.items()},
+                           "losses": {"p": pf.losses.real, "q": pf.losses.imag}}
+        return rep
+
+    def short_circuit(self):
+        w = self.app.show_window("short_circuit").widget()
+        m, out = w._model(), {}  # та же модель КЗ, что окно строит из своих полей, значения по умолчанию
+        for bid in self.scen["sc_buses"]:
+            w.bus.setCurrentIndex(w.bus.findData(bid))
+            row = {}
+            for kind in self.scen["sc_kinds"]:
+                w.kind.setCurrentIndex(w.kind.findData(kind))
+                w.run()  # окно показывает расчёт, числа без округления берутся из той же модели
+                r = m.fault(bid, kind)
+                row[kind] = r.ik
+                if kind == "3":
+                    row["ip3"] = r.ip
+            out[str(bid)] = row
+        self.data["sc"] = out
+        return {"buses": len(out)}
+
+    def losses(self):
+        from energo_calc.losses.settings import settings
+        settings(self.app.network).update(self.scen["losses"])
+        w = self.app.show_window("losses").widget()
+        w.reload()  # окно перечитывает настройки потерь модели
+        w.calculate()
+        res = w.result
+        assert res is not None, "потери не рассчитаны"
+        tot = res.total()
+        self.data["losses_day"] = {"branch": {str(i): b.total for i, b in res.branches.items()},
+                                   "w_load": tot.w_load, "w_loss": tot.w_loss}
+        return {"info": w.info.text()}
+
+    def weighting(self):
+        from PySide6.QtWidgets import QTableWidgetItem
+        sc = self.scen["weighting"]
+        w = self.app.show_window("weighting").widget()
+        w.max_steps.setValue(int(sc["max_steps"]))
+        t = w.actions_tbl
+        t.setRowCount(len(sc["actions"]))
+        for r, a in enumerate(sc["actions"]):
+            vals = [a["bus"], ""] + [a.get(k, 0) for k in ("dp_load", "dq_load", "dp_gen", "dq_gen", "du", "ddelta")]
+            for c, v in enumerate(vals):
+                t.setItem(r, c, QTableWidgetItem(str(v)))
+        res = w.run(confirm=False)
+        assert res is not None, "утяжеление не выполнено"
+        bus_u = {str(b): s.u for b, s in res.result.buses.items()} if res.result else {}
+        self.data["weighting"] = {"steps": res.steps, "k": res.k, "bus_u": bus_u}
+        return {"steps": res.steps, "k": res.k, "stop": res.stop_reason}
+
+    def dynamics(self):
+        from energo_calc.core.results import Event
+        sc = self.scen["dynamics"]
+        w = self.app.show_window("dynamics").widget()
+        w.t_end.setValue(sc["t_end"])
+        w.dt.setValue(sc["dt"])
+        w.load_events([Event(e["t"], e["kind"], e["target"], dict(e.get("params", {}))) for e in sc["events"]])
+        w.run()
+        assert w.result is not None, w.log.toPlainText()
+        res = w.result
+        keep = (":delta", ":omega", ":pe")
+        self.data["dynamics"] = {"t": res.t, "series": {k: v for k, v in res.series.items()
+                                                       if k.startswith("bus:") or k.endswith(keep)}}
+        return {"log": w.log.toPlainText()[:3000], "points": len(res.t)}
+
+
 def main(argv: list[str]) -> int:
     _patch_messages()
     model = Path(argv[0])
-    out = Path(argv[1]) if len(argv) > 1 else Path("ui_check") / model.name.split(".")[0]
-    rep = Check(model, out).run()
+    name = model.name.split(".")[0]
+    out = Path(argv[1]) if len(argv) > 1 and not argv[1].startswith("--") else Path("ui_check") / name
+    if "--blind" in argv:
+        i = argv.index("--blind")
+        scen = json.loads(Path(argv[i + 1]).read_text(encoding="utf-8"))[name]
+        chk = Blind(model, out, scen)
+        rep = chk.run()
+        Path(argv[i + 2]).parent.mkdir(parents=True, exist_ok=True)
+        Path(argv[i + 2]).write_text(json.dumps(chk.data, ensure_ascii=False), encoding="utf-8")
+    else:
+        rep = Check(model, out).run()
     for name, s in rep["steps"].items():
         print(("ok    " if s["ok"] else "ОШИБКА") + f" {name}", *s["messages"], s.get("error", ""), sep="\n  ")
     return 0 if rep["ok"] else 1
