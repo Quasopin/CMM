@@ -6,10 +6,15 @@
 - узловые ПС 220/110 кВ на каждой четвёртой ПС по строке и столбцу: шина 220 кВ, АТДЦТН-250000/220/110 звездой
   с шиной НН 11 кВ, на НН шунтирующий реактор; шины 220 кВ связаны решёткой ВЛ АС-400/51;
 - электростанции на части узловых ПС: блок ТГВ-200-2М и ТДЦ-250000/220, данные динамики из справочника;
-- энергосистема 500 кВ: балансирующий узел за АТДЦТН-500000/500/220, Sк 5000 МВА.
+- распределительные сети на каждой четвёртой ПС 110 кВ: ТДТН-25000/110 на шины 35 и 10 кВ, ВЛ 35 кВ на ПС 35/6 кВ
+  с ТМН-6300/35, кабель 6 кВ на РП 6 кВ, кабель 10 кВ на ТП; так в сети все классы схемы АО АЖК;
+- опорная сеть РК, примерная, по открытым данным KEGOC: транзит 500 кВ Север – Юг ЭГРЭС-1 – Нура – Агадырь –
+  ЮКГРЭС – Алма в две цепи, ветка ЮКГРЭС – Шу – Жамбыл – Шымкент, ВЛ 1150 кВ Экибастузская – Кокшетауская
+  с АОДЦТ-667000/1150/500 по концам. Объёмы генерации станций Севера неизвестны, поэтому ЭГРЭС-1 — балансирующий
+  узел, шина бесконечной мощности. Сеть АЖК 220 кВ демо-сети подключена к ПС 500 кВ Алма через АТДЦТН-500000/500/220.
 
 Координаты в единицах сетки схемы, Network.layout. Районы по четвертям, подсхемы по строкам решётки.
-Запуск: python -m energo_calc.examples.demo — пишет demo_10, demo_1000, demo_2000 и mustang_example в папку examples.
+Запуск: python -m energo_calc.examples.demo — пишет demo_10, demo_100, demo_1000, demo_2000 и mustang_example в папку examples.
 """
 
 import math
@@ -37,7 +42,11 @@ def _catalog():
             "l110": get("line", "АС-240/32", 110.0), "l220": get("line", "АС-400/51", 220.0),
             "t110": get("trafo", "ТДН-16000/110"), "at": get("trafo", "АТДЦТН-250000/220/110"),
             "tg": get("trafo", "ТДЦ-250000/220"), "at500": get("trafo", "АТДЦТН-500000/500/220"),
-            "gen": get("gen", "ТГВ-200-2М"),
+            "gen": get("gen", "ТГВ-200-2М"), "l500": get("line", "3хАС-400/51", 500.0),
+            "l1150": get("line", "8хАС-330/43", 1150.0), "at1150": get("trafo", "3хАОДЦТ-667000/1150/500"),
+            "t3": get("trafo", "ТДТН-25000/110"), "t35": get("trafo", "ТМН-6300/35"),
+            "l35": get("line", "АС-95/16", 35.0), "k10": get("line", "ААБ-3х120", 10.0),
+            "k6": get("line", "ААБ-3х95", 6.0), "tg500": get("trafo", "ТДЦ-250000/500"),
         }
 
 
@@ -71,9 +80,10 @@ class _Builder:
         return self.branch(f, t, "line", f"ВЛ {f.name} - {t.name}", e, pts, **line_rxb(e["params"], km),
                            extra={"length": round(km, 1), "i_dop": e["params"]["i_dop"]})
 
-    def trafo2(self, hv: Bus, lv: Bus, key: str, label: str, pts=()) -> Branch:
+    def trafo2(self, hv: Bus, lv: Bus, key: str, label: str, pts=(), **over) -> Branch:
+        """over — замена паспортных данных, например u_lv 6,3 кВ у исполнения на 6 кВ."""
         e = self.cat[key]
-        p = e["params"]
+        p = {**e["params"], **over}
         if p.get("windings") == 3:  # автотрансформатор связи без нагрузки НН: пара ВН-СН
             p = {**p, "u_lv": p["u_mv"], "uk": p["uk_hm"]}
         i_dop = p["s_nom"] / (math.sqrt(3) * hv.u_nom) * 1000
@@ -132,6 +142,10 @@ def _make(rows: int, cols: int, seed: int, n: int) -> Network:
                 ld.model, ld.extra["schn"] = "static_char", "1"
             B.net.loads.append(ld)
             B.leaf(f"load:{ld.id}", 2, 3)
+    for r in range(rows):
+        for c in range(cols):
+            if (r * cols + c) % 4 == 1:
+                _distribution(B, s110[r, c], s10[r, c], c * CW, ys[r], f"{r + 1}-{c + 1}")
     # сеть 110 кВ: все горизонтальные связи, первый столбец и около 30 % вертикальных
     for r in range(rows):
         for c in range(cols):
@@ -186,19 +200,115 @@ def _make(rows: int, cols: int, seed: int, n: int) -> Network:
             g.catalog_ref = str(ge["code"])
             B.net.generators.append(g)
             B.leaf(f"gen:{g.id}", 2, 3)
-    # энергосистема 500 кВ у первой узловой ПС
+    # опорная сеть РК 500 и 1150 кВ, связь с сетью 220 кВ у первой узловой ПС
     r, c = hub_keys[0]
-    h = hubs[r, c]
-    x, y = c * CW, ys[r]
-    s500 = B.bus("Система 500", 500.0, x + 5, y - 27, 3, region=h.extra["region"])
-    s500.kind, s500.u_set = "SLACK", 500.0
-    B.trafo2(s500, h, "at500", "АТ связи 500/220", pts=[(x + 7, y - 23)])
-    B.net.extra["sc"] = {"systems": {str(s500.id): {"sk": 5000.0, "x_r": 15.0}}}
+    _backbone(B, hubs[r, c], c * CW, ys[r])
     return B.net
 
 
+def _load(B: _Builder, bus: Bus, p: float, tg: float, label: str, **kw) -> None:
+    ld = Load(len(B.net.loads) + 1, bus.id, round(p, 2), round(p * tg, 2),
+              extra={"label": label, "object": "load", "region": bus.extra.get("region")}, **kw)
+    B.net.loads.append(ld)
+    B.leaf(f"load:{ld.id}", 1, 3)
+
+
+def _distribution(B: _Builder, a: Bus, b10: Bus, x: float, y: float, rc: str) -> None:
+    """ПС 110/35/10 кВ и сети 35, 10 и 6 кВ за ней."""
+    rnd, reg = B.rnd, a.extra["region"]
+    m35 = B.bus(f"ПС {rc} 35", 35.0, x + 11, y + 10, 4, region=reg)
+    n10 = B.bus(f"ПС {rc} 10-2", 10.0, x + 11, y + 16, 3, region=reg)
+    B.trafo3(a, m35, n10, "t3", f"Т2 ПС {rc}", x + 13, y + 6, {"hv": [(x + 9, y + 3)]})
+    _load(B, m35, rnd.uniform(3.0, 6.0), 0.4, f"Нагр. 35 {rc}")
+    _load(B, n10, rnd.uniform(1.0, 2.5), 0.4, f"Нагр. 10-2 {rc}", model="const_z")
+    p35 = B.bus(f"ПС 35 {rc}", 35.0, x + 16, y + 10, 3, region=reg)
+    B.line(m35, p35, "l35", rnd.uniform(6.0, 14.0))
+    b6 = B.bus(f"ПС 35 {rc} 6", 6.0, x + 16, y + 16, 3, region=reg)
+    B.trafo2(p35, b6, "t35", f"Т ПС 35 {rc}", pts=[(x + 17, y + 13)], u_lv=6.3)
+    _load(B, b6, rnd.uniform(1.5, 2.5), 0.45, f"Нагр. 6 {rc}")
+    rp6 = B.bus(f"РП 6 {rc}", 6.0, x + 19, y + 16, 2, region=reg)
+    B.line(rp6, b6, "k6", rnd.uniform(0.8, 2.0))
+    _load(B, rp6, rnd.uniform(0.5, 1.0), 0.45, f"Нагр. РП 6 {rc}")
+    tp = B.bus(f"ТП 10 {rc}", 10.0, x + 7, y + 16, 2, region=reg)
+    B.line(b10, tp, "k10", rnd.uniform(1.0, 3.0))
+    _load(B, tp, rnd.uniform(0.3, 0.8), 0.4, f"Нагр. ТП 10 {rc}")
+
+
+# ПС 500 кВ: имя, x, y на схеме над решёткой, нагрузка региона МВт
+_RK_500 = {
+    "ЭГРЭС-1": (0, -150, 0.0), "Нура": (30, -150, 150.0), "Агадырь": (60, -150, 60.0), "ЮКГРЭС": (90, -120, 0.0),
+    "Алма": (0, 0, 0.0), "Шу": (120, -120, 40.0), "Жамбыл": (150, -120, 80.0), "Шымкент": (180, -120, 120.0),
+    "Кокшетау": (30, -190, 150.0),
+}
+REACTOR_SHARE = 0.85  # доля зарядной мощности ВЛ 500 кВ, которую берут ШР на её концах
+# ВЛ 500 кВ: начало, конец, км, цепей
+_RK_LINES = [
+    ("ЭГРЭС-1", "Нура", 300, 1), ("Нура", "Агадырь", 230, 1), ("Агадырь", "ЮКГРЭС", 360, 2),
+    ("ЮКГРЭС", "Алма", 370, 2), ("ЮКГРЭС", "Шу", 400, 1), ("Шу", "Жамбыл", 140, 1), ("Жамбыл", "Шымкент", 190, 1),
+]
+
+
+def _reactor(B: _Builder, bus: Bus, q: float, u_nom: float) -> None:
+    B.net.loads.append(Load(len(B.net.loads) + 1, bus.id, 0.0, q, model="const_z",
+                            extra={"object": "shunt_reactor", "label": f"ШР {bus.name}", "s_nom": q, "u_nom": u_nom}))
+    B.leaf(f"load:{len(B.net.loads)}", 6, 3)
+
+
+def _backbone(B: _Builder, hub: Bus, x0: float, y0: float) -> None:
+    """Опорная сеть РК: ВЛ 500 и 1150 кВ, ЭГРЭС-1 балансирующий узел, ШР на концах длинных ВЛ."""
+    reg = hub.extra["region"]
+    s = {}
+    for name, (dx, dy, p) in _RK_500.items():
+        b = B.bus(f"ПС {name} 500", 500.0, x0 + dx, y0 - 30 + dy, 8, region=reg, subscheme="РК 500")
+        s[name] = b
+        if p:
+            _load(B, b, p, 0.4, f"Регион {name}")
+    slack = s["ЭГРЭС-1"]
+    slack.kind, slack.u_set = "SLACK", 515.0
+    q_reactor = dict.fromkeys(s, 0.0)
+    for f, t, km, n in _RK_LINES:
+        for k in range(n):
+            br = B.line(s[f], s[t], "l500", km * (1 + 0.01 * k))
+            br.extra["label"] += f" цепь {k + 1}" if n > 1 else ""
+            qc = br.b * 1e-6 * 500.0**2  # Мвар зарядной мощности ВЛ при Uном
+            q_reactor[f] += REACTOR_SHARE * qc / 2
+            q_reactor[t] += REACTOR_SHARE * qc / 2
+    for name, q in q_reactor.items():
+        if q > 0:
+            _reactor(B, s[name], round(q / 60.0) * 60.0, 525.0)
+    # Жамбылская ГРЭС: два блока ТГВ-200 на 500 кВ держат напряжение юга
+    ge = B.cat["gen"]
+    jb = s["Жамбыл"]
+    for j in range(2):
+        gb = B.bus(f"Г{j + 1} ЖГРЭС", 15.75, jb.extra.get("x", 0) + 4 * j, 0, 4, region=reg)
+        B.net.layout[f"bus:{gb.id}"] = {**B.net.layout[f"bus:{jb.id}"], "size": 4}
+        B.net.layout[f"bus:{gb.id}"]["x"] += 2 + 4 * j
+        B.net.layout[f"bus:{gb.id}"]["y"] += 12
+        gb.kind, gb.u_set = "PV", 15.75
+        B.trafo2(jb, gb, "tg500", f"Т{j + 1} блока ЖГРЭС")
+        f = gen_fields(ge["params"])
+        g = Generator(len(B.net.generators) + 1, gb.id, 170.0, q_min=-60.0, q_max=124.0, s_nom=f["s_nom"],
+                      xd1=f["xd1"], h=f["h"], d=2.0, model="avr",
+                      extra={**f["extra"], "label": f"Г{j + 1} ЖГРЭС", "u_nom": 15.75})
+        g.catalog_ref = str(ge["code"])
+        B.net.generators.append(g)
+        B.leaf(f"gen:{g.id}", 2, 3)
+    # 1150 кВ: Экибастузская – Кокшетауская, АТ на 500 кВ по концам
+    e1150 = B.bus("ПС Экибастузская 1150", 1150.0, x0, y0 - 220, 8, region=reg, subscheme="РК 1150")
+    k1150 = B.bus("ПС Кокшетауская 1150", 1150.0, x0 + 30, y0 - 250, 8, region=reg, subscheme="РК 1150")
+    B.line(e1150, k1150, "l1150", 430.0)
+    for b in (e1150, k1150):  # ШР 1150 кВ 3×ОРЦ-417000/1150 гасят зарядную мощность ВЛ
+        _reactor(B, b, 1251.0, 1200.0)
+    sc = {}
+    for hv, lv, name in ((e1150, slack, "Экибастузская"), (k1150, s["Кокшетау"], "Кокшетауская")):
+        sc[str(B.trafo2(hv, lv, "at1150", f"АТ 1150/500 ПС {name}").id)] = {"conn": "YNa"}
+    for k in (1, 2):  # на ПС Алма два АТ связи
+        sc[str(B.trafo2(s["Алма"], hub, "at500", f"АТ{k} 500/220 ПС Алма").id)] = {"conn": "YNa"}
+    B.net.extra["sc"] = {"branches": sc, "systems": {str(slack.id): {"sk": 20000.0, "x_r": 15.0}}}
+
+
 def main(out_dir: Path) -> None:
-    for n in (10, 1000, 2000):
+    for n in (10, 100, 1000, 2000):
         net = make_demo(n)
         path = out_dir / f"demo_{n}.ecs.json"
         save_network(net, path)

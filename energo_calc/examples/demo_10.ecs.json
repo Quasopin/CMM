@@ -104,6 +104,84 @@
    },
    {
     "id": 9,
+    "name": "ПС 1-2 35",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СВ"
+    }
+   },
+   {
+    "id": 10,
+    "name": "ПС 1-2 10-2",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СВ"
+    }
+   },
+   {
+    "id": 11,
+    "name": "Звезда Т2 ПС 1-2",
+    "u_nom": 110.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "star": "auto",
+     "region": "Район СВ"
+    }
+   },
+   {
+    "id": 12,
+    "name": "ПС 35 1-2",
+    "u_nom": 35.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СВ"
+    }
+   },
+   {
+    "id": 13,
+    "name": "ПС 35 1-2 6",
+    "u_nom": 6.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СВ"
+    }
+   },
+   {
+    "id": 14,
+    "name": "РП 6 1-2",
+    "u_nom": 6.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СВ"
+    }
+   },
+   {
+    "id": 15,
+    "name": "ТП 10 1-2",
+    "u_nom": 10.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СВ"
+    }
+   },
+   {
+    "id": 16,
     "name": "УПС 1-1 220",
     "u_nom": 220.0,
     "kind": "PQ",
@@ -114,7 +192,7 @@
     }
    },
    {
-    "id": 10,
+    "id": 17,
     "name": "УПС 1-1 НН",
     "u_nom": 10.0,
     "kind": "PQ",
@@ -125,7 +203,7 @@
     }
    },
    {
-    "id": 11,
+    "id": 18,
     "name": "Звезда АТ УПС 1-1",
     "u_nom": 220.0,
     "kind": "PQ",
@@ -137,7 +215,7 @@
     }
    },
    {
-    "id": 12,
+    "id": 19,
     "name": "Г1 ЭС 1-1",
     "u_nom": 15.75,
     "kind": "PV",
@@ -148,14 +226,157 @@
     }
    },
    {
-    "id": 13,
-    "name": "Система 500",
+    "id": 20,
+    "name": "ПС ЭГРЭС-1 500",
     "u_nom": 500.0,
     "kind": "SLACK",
-    "u_set": 500.0,
+    "u_set": 515.0,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "РК 500"
+    }
+   },
+   {
+    "id": 21,
+    "name": "ПС Нура 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "РК 500"
+    }
+   },
+   {
+    "id": 22,
+    "name": "ПС Агадырь 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "РК 500"
+    }
+   },
+   {
+    "id": 23,
+    "name": "ПС ЮКГРЭС 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "РК 500"
+    }
+   },
+   {
+    "id": 24,
+    "name": "ПС Алма 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "РК 500"
+    }
+   },
+   {
+    "id": 25,
+    "name": "ПС Шу 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "РК 500"
+    }
+   },
+   {
+    "id": 26,
+    "name": "ПС Жамбыл 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "РК 500"
+    }
+   },
+   {
+    "id": 27,
+    "name": "ПС Шымкент 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "РК 500"
+    }
+   },
+   {
+    "id": 28,
+    "name": "ПС Кокшетау 500",
+    "u_nom": 500.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "РК 500"
+    }
+   },
+   {
+    "id": 29,
+    "name": "Г1 ЖГРЭС",
+    "u_nom": 15.75,
+    "kind": "PV",
+    "u_set": 15.75,
     "angle_set": 0.0,
     "extra": {
      "region": "Район СЗ"
+    }
+   },
+   {
+    "id": 30,
+    "name": "Г2 ЖГРЭС",
+    "u_nom": 15.75,
+    "kind": "PV",
+    "u_set": 15.75,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ"
+    }
+   },
+   {
+    "id": 31,
+    "name": "ПС Экибастузская 1150",
+    "u_nom": 1150.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "РК 1150"
+    }
+   },
+   {
+    "id": 32,
+    "name": "ПС Кокшетауская 1150",
+    "u_nom": 1150.0,
+    "kind": "PQ",
+    "u_set": null,
+    "angle_set": 0.0,
+    "extra": {
+     "region": "Район СЗ",
+     "subscheme": "РК 1150"
     }
    }
   ],
@@ -262,11 +483,143 @@
    },
    {
     "id": 5,
+    "from_bus": 3,
+    "to_bus": 11,
+    "r": 1.4812,
+    "x": 56.8675,
+    "b": 13.232514177693762,
+    "g": 2.3440453686200375,
+    "ratio": 1.0,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2075",
+    "extra": {
+     "label": "Т2 ПС 1-2 HV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 6,
+    "from_bus": 11,
+    "to_bus": 9,
+    "r": 1.4812,
+    "x": -1.3225,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 2.987012987012987,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2075",
+    "extra": {
+     "label": "Т2 ПС 1-2 MV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 7,
+    "from_bus": 11,
+    "to_bus": 10,
+    "r": 1.4812,
+    "x": 35.7075,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 10.454545454545455,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2075",
+    "extra": {
+     "label": "Т2 ПС 1-2 LV",
+     "symbol": "wire",
+     "trafo3": "auto"
+    }
+   },
+   {
+    "id": 8,
+    "from_bus": 9,
+    "to_bus": 12,
+    "r": 1.9742118599676823,
+    "x": 2.7612730665993164,
+    "b": 0.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1007",
+    "extra": {
+     "label": "ВЛ ПС 1-2 35 - ПС 35 1-2",
+     "length": 6.6,
+     "i_dop": 330
+    }
+   },
+   {
+    "id": 9,
+    "from_bus": 12,
+    "to_bus": 13,
+    "r": 1.4351851851851851,
+    "x": 14.512541286602291,
+    "b": 41.142857142857146,
+    "g": 6.530612244897959,
+    "ratio": 5.555555555555555,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2004",
+    "extra": {
+     "label": "Т ПС 35 1-2",
+     "s_nom": 6.3,
+     "u_hv": 35.0,
+     "u_lv": 6.3,
+     "pk": 46.5,
+     "px": 8.0,
+     "uk": 7.5,
+     "ix": 0.8,
+     "i_dop": 103.9
+    }
+   },
+   {
+    "id": 10,
+    "from_bus": 14,
+    "to_bus": 13,
+    "r": 0.4268719067925515,
+    "x": 0.1021349961037393,
+    "b": 316.4875456188947,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1045",
+    "extra": {
+     "label": "ВЛ РП 6 1-2 - ПС 35 1-2 6",
+     "length": 1.3,
+     "i_dop": 214
+    }
+   },
+   {
+    "id": 11,
+    "from_bus": 4,
+    "to_bus": 15,
+    "r": 0.32188181195321713,
+    "x": 0.10105591770624259,
+    "b": 210.84506286858021,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1056",
+    "extra": {
+     "label": "ВЛ ПС 1-2 10 - ТП 10 1-2",
+     "length": 1.2,
+     "i_dop": 220
+    }
+   },
+   {
+    "id": 12,
     "from_bus": 1,
     "to_bus": 3,
-    "r": 1.022443696057762,
-    "x": 3.422228900028047,
-    "b": 23.744353602663733,
+    "r": 1.8790330389329155,
+    "x": 6.289325460891164,
+    "b": 43.63704825951647,
     "g": 0.0,
     "ratio": 1.0,
     "kind": "line",
@@ -274,17 +627,17 @@
     "catalog_ref": "1015",
     "extra": {
      "label": "ВЛ ПС 1-1 - ПС 1-2",
-     "length": 8.4,
+     "length": 15.5,
      "i_dop": 605
     }
    },
    {
-    "id": 6,
+    "id": 13,
     "from_bus": 1,
     "to_bus": 5,
-    "r": 1.5976535326777843,
-    "x": 5.347518022599196,
-    "b": 37.102532453095655,
+    "r": 2.3440733844475723,
+    "x": 7.845865460341048,
+    "b": 54.43674553965023,
     "g": 0.0,
     "ratio": 1.0,
     "kind": "line",
@@ -292,35 +645,17 @@
     "catalog_ref": "1015",
     "extra": {
      "label": "ВЛ ПС 1-1 - ПС 2-1",
-     "length": 13.2,
+     "length": 19.4,
      "i_dop": 605
     }
    },
    {
-    "id": 7,
-    "from_bus": 3,
-    "to_bus": 7,
-    "r": 1.099715295375292,
-    "x": 3.680865244851184,
-    "b": 25.538842809955128,
-    "g": 0.0,
-    "ratio": 1.0,
-    "kind": "line",
-    "in_service": true,
-    "catalog_ref": "1015",
-    "extra": {
-     "label": "ВЛ ПС 1-2 - ПС 2-2",
-     "length": 9.1,
-     "i_dop": 605
-    }
-   },
-   {
-    "id": 8,
+    "id": 14,
     "from_bus": 5,
     "to_bus": 7,
-    "r": 1.58440186263493,
-    "x": 5.303163259232618,
-    "b": 36.79478705788557,
+    "r": 1.5439800491929327,
+    "x": 5.167867106802793,
+    "b": 35.85606560522431,
     "g": 0.0,
     "ratio": 1.0,
     "kind": "line",
@@ -328,14 +663,14 @@
     "catalog_ref": "1015",
     "extra": {
      "label": "ВЛ ПС 2-1 - ПС 2-2",
-     "length": 13.1,
+     "length": 12.8,
      "i_dop": 605
     }
    },
    {
-    "id": 9,
-    "from_bus": 9,
-    "to_bus": 11,
+    "id": 15,
+    "from_bus": 16,
+    "to_bus": 18,
     "r": 0.22006399999999998,
     "x": 24.9688,
     "b": 23.629489603024577,
@@ -351,8 +686,8 @@
     }
    },
    {
-    "id": 10,
-    "from_bus": 11,
+    "id": 16,
+    "from_bus": 18,
     "to_bus": 1,
     "r": 0.22006399999999998,
     "x": -1.6927999999999976,
@@ -369,9 +704,9 @@
     }
    },
    {
-    "id": 11,
-    "from_bus": 11,
-    "to_bus": 10,
+    "id": 17,
+    "from_bus": 18,
+    "to_bus": 17,
     "r": 0.22006399999999998,
     "x": 45.7056,
     "b": 0.0,
@@ -387,9 +722,9 @@
     }
    },
    {
-    "id": 12,
-    "from_bus": 9,
-    "to_bus": 12,
+    "id": 18,
+    "from_bus": 16,
+    "to_bus": 19,
     "r": 0.5622144,
     "x": 25.76202602191902,
     "b": 21.34417048015846,
@@ -411,9 +746,285 @@
     }
    },
    {
-    "id": 13,
-    "from_bus": 13,
-    "to_bus": 9,
+    "id": 19,
+    "from_bus": 20,
+    "to_bus": 21,
+    "r": 7.5,
+    "x": 91.8,
+    "b": 1086.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ ПС ЭГРЭС-1 500 - ПС Нура 500",
+     "length": 300.0,
+     "i_dop": 2475
+    }
+   },
+   {
+    "id": 20,
+    "from_bus": 21,
+    "to_bus": 22,
+    "r": 5.75,
+    "x": 70.38,
+    "b": 832.6,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ ПС Нура 500 - ПС Агадырь 500",
+     "length": 230.0,
+     "i_dop": 2475
+    }
+   },
+   {
+    "id": 21,
+    "from_bus": 22,
+    "to_bus": 23,
+    "r": 9.0,
+    "x": 110.16,
+    "b": 1303.2,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ ПС Агадырь 500 - ПС ЮКГРЭС 500 цепь 1",
+     "length": 360.0,
+     "i_dop": 2475
+    }
+   },
+   {
+    "id": 22,
+    "from_bus": 22,
+    "to_bus": 23,
+    "r": 9.090000000000002,
+    "x": 111.2616,
+    "b": 1316.2320000000002,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ ПС Агадырь 500 - ПС ЮКГРЭС 500 цепь 2",
+     "length": 363.6,
+     "i_dop": 2475
+    }
+   },
+   {
+    "id": 23,
+    "from_bus": 23,
+    "to_bus": 24,
+    "r": 9.25,
+    "x": 113.22,
+    "b": 1339.4,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ ПС ЮКГРЭС 500 - ПС Алма 500 цепь 1",
+     "length": 370.0,
+     "i_dop": 2475
+    }
+   },
+   {
+    "id": 24,
+    "from_bus": 23,
+    "to_bus": 24,
+    "r": 9.3425,
+    "x": 114.3522,
+    "b": 1352.794,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ ПС ЮКГРЭС 500 - ПС Алма 500 цепь 2",
+     "length": 373.7,
+     "i_dop": 2475
+    }
+   },
+   {
+    "id": 25,
+    "from_bus": 23,
+    "to_bus": 25,
+    "r": 10.0,
+    "x": 122.39999999999999,
+    "b": 1448.0,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ ПС ЮКГРЭС 500 - ПС Шу 500",
+     "length": 400.0,
+     "i_dop": 2475
+    }
+   },
+   {
+    "id": 26,
+    "from_bus": 25,
+    "to_bus": 26,
+    "r": 3.5,
+    "x": 42.839999999999996,
+    "b": 506.8,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ ПС Шу 500 - ПС Жамбыл 500",
+     "length": 140.0,
+     "i_dop": 2475
+    }
+   },
+   {
+    "id": 27,
+    "from_bus": 26,
+    "to_bus": 27,
+    "r": 4.75,
+    "x": 58.14,
+    "b": 687.8000000000001,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1023",
+    "extra": {
+     "label": "ВЛ ПС Жамбыл 500 - ПС Шымкент 500",
+     "length": 190.0,
+     "i_dop": 2475
+    }
+   },
+   {
+    "id": 28,
+    "from_bus": 26,
+    "to_bus": 29,
+    "r": 2.646,
+    "x": 143.30057330310999,
+    "b": 4.081632653061225,
+    "g": 0.9070294784580499,
+    "ratio": 33.333333333333336,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2065",
+    "extra": {
+     "label": "Т1 блока ЖГРЭС",
+     "s_nom": 250.0,
+     "u_hv": 525.0,
+     "u_lv": 15.75,
+     "pk": 600.0,
+     "px": 250.0,
+     "uk": 13.0,
+     "ix": 0.45,
+     "i_dop": 288.7
+    }
+   },
+   {
+    "id": 29,
+    "from_bus": 26,
+    "to_bus": 30,
+    "r": 2.646,
+    "x": 143.30057330310999,
+    "b": 4.081632653061225,
+    "g": 0.9070294784580499,
+    "ratio": 33.333333333333336,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2065",
+    "extra": {
+     "label": "Т2 блока ЖГРЭС",
+     "s_nom": 250.0,
+     "u_hv": 525.0,
+     "u_lv": 15.75,
+     "pk": 600.0,
+     "px": 250.0,
+     "uk": 13.0,
+     "ix": 0.45,
+     "i_dop": 288.7
+    }
+   },
+   {
+    "id": 30,
+    "from_bus": 31,
+    "to_bus": 32,
+    "r": 4.687,
+    "x": 116.10000000000001,
+    "b": 1883.3999999999999,
+    "g": 0.0,
+    "ratio": 1.0,
+    "kind": "line",
+    "in_service": true,
+    "catalog_ref": "1038",
+    "extra": {
+     "label": "ВЛ ПС Экибастузская 1150 - ПС Кокшетауская 1150",
+     "length": 430.0,
+     "i_dop": 5840
+    }
+   },
+   {
+    "id": 31,
+    "from_bus": 31,
+    "to_bus": 20,
+    "r": 1.2782401902497027,
+    "x": 75.99499785027884,
+    "b": 5.295652173913043,
+    "g": 0.8166351606805293,
+    "ratio": 2.3,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2104",
+    "extra": {
+     "label": "АТ 1150/500 ПС Экибастузская",
+     "s_nom": 2001.0,
+     "u_hv": 1150.0,
+     "u_lv": 500.0,
+     "pk": 3870.0,
+     "px": 1080.0,
+     "uk": 11.5,
+     "ix": 0.35,
+     "i_dop": 1004.6
+    }
+   },
+   {
+    "id": 32,
+    "from_bus": 32,
+    "to_bus": 28,
+    "r": 1.2782401902497027,
+    "x": 75.99499785027884,
+    "b": 5.295652173913043,
+    "g": 0.8166351606805293,
+    "ratio": 2.3,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2104",
+    "extra": {
+     "label": "АТ 1150/500 ПС Кокшетауская",
+     "s_nom": 2001.0,
+     "u_hv": 1150.0,
+     "u_lv": 500.0,
+     "pk": 3870.0,
+     "px": 1080.0,
+     "uk": 11.5,
+     "ix": 0.35,
+     "i_dop": 1004.6
+    }
+   },
+   {
+    "id": 33,
+    "from_bus": 24,
+    "to_bus": 16,
     "r": 0.95,
     "x": 59.99247869524979,
     "b": 3.0,
@@ -423,7 +1034,31 @@
     "in_service": true,
     "catalog_ref": "2097",
     "extra": {
-     "label": "АТ связи 500/220",
+     "label": "АТ1 500/220 ПС Алма",
+     "s_nom": 500.0,
+     "u_hv": 500.0,
+     "u_lv": 230.0,
+     "pk": 950.0,
+     "px": 150.0,
+     "uk": 12.0,
+     "ix": 0.15,
+     "i_dop": 577.4
+    }
+   },
+   {
+    "id": 34,
+    "from_bus": 24,
+    "to_bus": 16,
+    "r": 0.95,
+    "x": 59.99247869524979,
+    "b": 3.0,
+    "g": 0.6,
+    "ratio": 2.1739130434782608,
+    "kind": "trafo",
+    "in_service": true,
+    "catalog_ref": "2097",
+    "extra": {
+     "label": "АТ2 500/220 ПС Алма",
      "s_nom": 500.0,
      "u_hv": 500.0,
      "u_lv": 230.0,
@@ -438,8 +1073,8 @@
   "generators": [
    {
     "id": 1,
-    "bus": 12,
-    "p": 8.4,
+    "bus": 19,
+    "p": 15.0,
     "q_min": -60.0,
     "q_max": 124.0,
     "s_nom": 235.29,
@@ -466,6 +1101,76 @@
      "td01": 6.6,
      "code": 3005,
      "label": "Г1 ЭС 1-1",
+     "u_nom": 15.75
+    },
+    "in_service": true,
+    "catalog_ref": "3005"
+   },
+   {
+    "id": 2,
+    "bus": 29,
+    "p": 170.0,
+    "q_min": -60.0,
+    "q_max": 124.0,
+    "s_nom": 235.29,
+    "model": "avr",
+    "xd1": 0.295,
+    "h": 3.2,
+    "d": 2.0,
+    "extra": {
+     "xq": 2.11,
+     "xq1": 0.5,
+     "xq2": 0.19,
+     "x2": 0.232,
+     "xl": 0.143,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 6.4,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 2.11,
+     "xd2": 0.19,
+     "td01": 6.6,
+     "code": 3005,
+     "label": "Г1 ЖГРЭС",
+     "u_nom": 15.75
+    },
+    "in_service": true,
+    "catalog_ref": "3005"
+   },
+   {
+    "id": 3,
+    "bus": 30,
+    "p": 170.0,
+    "q_min": -60.0,
+    "q_max": 124.0,
+    "s_nom": 235.29,
+    "model": "avr",
+    "xd1": 0.295,
+    "h": 3.2,
+    "d": 2.0,
+    "extra": {
+     "xq": 2.11,
+     "xq1": 0.5,
+     "xq2": 0.19,
+     "x2": 0.232,
+     "xl": 0.143,
+     "ra": 0.003,
+     "td02": 0.035,
+     "tq01": 1.0,
+     "tq02": 0.035,
+     "ta": 0.4,
+     "tj": 6.4,
+     "dyn_model": "GENROU",
+     "source": "Паспортные xd, xd', xd'', T'd0, H из справочника; остальные оценены по Kundur P. Power System Stability and Control, 1994, табл. 4.2, Ta по Неклепаев Б.Н., Крючков И.П. Электрическая часть электростанций и подстанций. Справочные материалы, 1989, табл. 3.8. Сверить с паспортом.",
+     "xd": 2.11,
+     "xd2": 0.19,
+     "td01": 6.6,
+     "code": 3005,
+     "label": "Г2 ЖГРЭС",
      "u_nom": 15.75
     },
     "in_service": true,
@@ -528,7 +1233,72 @@
    },
    {
     "id": 5,
+    "bus": 9,
+    "p": 3.11,
+    "q": 1.24,
+    "model": "const_pq",
+    "extra": {
+     "label": "Нагр. 35 1-2",
+     "object": "load",
+     "region": "Район СВ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 6,
     "bus": 10,
+    "p": 1.65,
+    "q": 0.66,
+    "model": "const_z",
+    "extra": {
+     "label": "Нагр. 10-2 1-2",
+     "object": "load",
+     "region": "Район СВ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 7,
+    "bus": 13,
+    "p": 1.59,
+    "q": 0.72,
+    "model": "const_pq",
+    "extra": {
+     "label": "Нагр. 6 1-2",
+     "object": "load",
+     "region": "Район СВ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 8,
+    "bus": 14,
+    "p": 0.91,
+    "q": 0.41,
+    "model": "const_pq",
+    "extra": {
+     "label": "Нагр. РП 6 1-2",
+     "object": "load",
+     "region": "Район СВ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 9,
+    "bus": 15,
+    "p": 0.41,
+    "q": 0.16,
+    "model": "const_pq",
+    "extra": {
+     "label": "Нагр. ТП 10 1-2",
+     "object": "load",
+     "region": "Район СВ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 10,
+    "bus": 17,
     "p": 0.0,
     "q": 10.0,
     "model": "const_z",
@@ -539,13 +1309,245 @@
      "u_nom": 11.0
     },
     "in_service": true
+   },
+   {
+    "id": 11,
+    "bus": 21,
+    "p": 150.0,
+    "q": 60.0,
+    "model": "const_pq",
+    "extra": {
+     "label": "Регион Нура",
+     "object": "load",
+     "region": "Район СЗ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 12,
+    "bus": 22,
+    "p": 60.0,
+    "q": 24.0,
+    "model": "const_pq",
+    "extra": {
+     "label": "Регион Агадырь",
+     "object": "load",
+     "region": "Район СЗ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 13,
+    "bus": 25,
+    "p": 40.0,
+    "q": 16.0,
+    "model": "const_pq",
+    "extra": {
+     "label": "Регион Шу",
+     "object": "load",
+     "region": "Район СЗ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 14,
+    "bus": 26,
+    "p": 80.0,
+    "q": 32.0,
+    "model": "const_pq",
+    "extra": {
+     "label": "Регион Жамбыл",
+     "object": "load",
+     "region": "Район СЗ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 15,
+    "bus": 27,
+    "p": 120.0,
+    "q": 48.0,
+    "model": "const_pq",
+    "extra": {
+     "label": "Регион Шымкент",
+     "object": "load",
+     "region": "Район СЗ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 16,
+    "bus": 28,
+    "p": 150.0,
+    "q": 60.0,
+    "model": "const_pq",
+    "extra": {
+     "label": "Регион Кокшетау",
+     "object": "load",
+     "region": "Район СЗ"
+    },
+    "in_service": true
+   },
+   {
+    "id": 17,
+    "bus": 20,
+    "p": 0.0,
+    "q": 120.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР ПС ЭГРЭС-1 500",
+     "s_nom": 120.0,
+     "u_nom": 525.0
+    },
+    "in_service": true
+   },
+   {
+    "id": 18,
+    "bus": 21,
+    "p": 0.0,
+    "q": 180.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР ПС Нура 500",
+     "s_nom": 180.0,
+     "u_nom": 525.0
+    },
+    "in_service": true
+   },
+   {
+    "id": 19,
+    "bus": 22,
+    "p": 0.0,
+    "q": 360.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР ПС Агадырь 500",
+     "s_nom": 360.0,
+     "u_nom": 525.0
+    },
+    "in_service": true
+   },
+   {
+    "id": 20,
+    "bus": 23,
+    "p": 0.0,
+    "q": 720.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР ПС ЮКГРЭС 500",
+     "s_nom": 720.0,
+     "u_nom": 525.0
+    },
+    "in_service": true
+   },
+   {
+    "id": 21,
+    "bus": 24,
+    "p": 0.0,
+    "q": 300.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР ПС Алма 500",
+     "s_nom": 300.0,
+     "u_nom": 525.0
+    },
+    "in_service": true
+   },
+   {
+    "id": 22,
+    "bus": 25,
+    "p": 0.0,
+    "q": 180.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР ПС Шу 500",
+     "s_nom": 180.0,
+     "u_nom": 525.0
+    },
+    "in_service": true
+   },
+   {
+    "id": 23,
+    "bus": 26,
+    "p": 0.0,
+    "q": 120.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР ПС Жамбыл 500",
+     "s_nom": 120.0,
+     "u_nom": 525.0
+    },
+    "in_service": true
+   },
+   {
+    "id": 24,
+    "bus": 27,
+    "p": 0.0,
+    "q": 60.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР ПС Шымкент 500",
+     "s_nom": 60.0,
+     "u_nom": 525.0
+    },
+    "in_service": true
+   },
+   {
+    "id": 25,
+    "bus": 31,
+    "p": 0.0,
+    "q": 1251.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР ПС Экибастузская 1150",
+     "s_nom": 1251.0,
+     "u_nom": 1200.0
+    },
+    "in_service": true
+   },
+   {
+    "id": 26,
+    "bus": 32,
+    "p": 0.0,
+    "q": 1251.0,
+    "model": "const_z",
+    "extra": {
+     "object": "shunt_reactor",
+     "label": "ШР ПС Кокшетауская 1150",
+     "s_nom": 1251.0,
+     "u_nom": 1200.0
+    },
+    "in_service": true
    }
   ],
   "extra": {
    "sc": {
+    "branches": {
+     "31": {
+      "conn": "YNa"
+     },
+     "32": {
+      "conn": "YNa"
+     },
+     "33": {
+      "conn": "YNa"
+     },
+     "34": {
+      "conn": "YNa"
+     }
+    },
     "systems": {
-     "13": {
-      "sk": 5000.0,
+     "20": {
+      "sk": 20000.0,
       "x_r": 15.0
      }
     }
@@ -652,10 +1654,111 @@
     "dx": 0,
     "dy": 3
    },
+   "bus:9": {
+    "x": 33,
+    "y": 10,
+    "size": 4,
+    "vert": false
+   },
+   "bus:10": {
+    "x": 33,
+    "y": 16,
+    "size": 3,
+    "vert": false
+   },
+   "bus:11": {
+    "x": 35,
+    "y": 6,
+    "size": 0,
+    "vert": false,
+    "label": {
+     "hidden": true
+    }
+   },
    "branch:5": {
-    "points": []
+    "points": [
+     [
+      31,
+      3
+     ]
+    ]
    },
    "branch:6": {
+    "points": []
+   },
+   "branch:7": {
+    "points": []
+   },
+   "load:5": {
+    "ax": 1,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:6": {
+    "ax": 1,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:12": {
+    "x": 38,
+    "y": 10,
+    "size": 3,
+    "vert": false
+   },
+   "branch:8": {
+    "points": []
+   },
+   "bus:13": {
+    "x": 38,
+    "y": 16,
+    "size": 3,
+    "vert": false
+   },
+   "branch:9": {
+    "points": [
+     [
+      39,
+      13
+     ]
+    ]
+   },
+   "load:7": {
+    "ax": 1,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:14": {
+    "x": 41,
+    "y": 16,
+    "size": 2,
+    "vert": false
+   },
+   "branch:10": {
+    "points": []
+   },
+   "load:8": {
+    "ax": 1,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:15": {
+    "x": 29,
+    "y": 16,
+    "size": 2,
+    "vert": false
+   },
+   "branch:11": {
+    "points": []
+   },
+   "load:9": {
+    "ax": 1,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:12": {
+    "points": []
+   },
+   "branch:13": {
     "points": [
      [
       1,
@@ -663,30 +1766,22 @@
      ]
     ]
    },
-   "branch:7": {
-    "points": [
-     [
-      23,
-      10.0
-     ]
-    ]
-   },
-   "branch:8": {
+   "branch:14": {
     "points": []
    },
-   "bus:9": {
+   "bus:16": {
     "x": 3,
     "y": -18,
     "size": 17,
     "vert": false
    },
-   "bus:10": {
+   "bus:17": {
     "x": 8,
     "y": -9,
     "size": 3,
     "vert": false
    },
-   "bus:11": {
+   "bus:18": {
     "x": 5,
     "y": -9,
     "size": 0,
@@ -695,7 +1790,7 @@
      "hidden": true
     }
    },
-   "branch:9": {
+   "branch:15": {
     "points": [
      [
       5,
@@ -703,7 +1798,7 @@
      ]
     ]
    },
-   "branch:10": {
+   "branch:16": {
     "points": [
      [
       5,
@@ -711,21 +1806,21 @@
      ]
     ]
    },
-   "branch:11": {
+   "branch:17": {
     "points": []
    },
-   "load:5": {
+   "load:10": {
     "ax": 1.5,
     "dx": 0,
     "dy": 3
    },
-   "bus:12": {
+   "bus:19": {
     "x": 16,
     "y": -10,
     "size": 4,
     "vert": false
    },
-   "branch:12": {
+   "branch:18": {
     "points": [
      [
       18,
@@ -738,19 +1833,221 @@
     "dx": 0,
     "dy": 3
    },
-   "bus:13": {
-    "x": 5,
-    "y": -27,
-    "size": 3,
+   "bus:20": {
+    "x": 0,
+    "y": -180,
+    "size": 8,
     "vert": false
    },
-   "branch:13": {
-    "points": [
-     [
-      7,
-      -23
-     ]
-    ]
+   "bus:21": {
+    "x": 30,
+    "y": -180,
+    "size": 8,
+    "vert": false
+   },
+   "load:11": {
+    "ax": 1,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:22": {
+    "x": 60,
+    "y": -180,
+    "size": 8,
+    "vert": false
+   },
+   "load:12": {
+    "ax": 1,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:23": {
+    "x": 90,
+    "y": -150,
+    "size": 8,
+    "vert": false
+   },
+   "bus:24": {
+    "x": 0,
+    "y": -30,
+    "size": 8,
+    "vert": false
+   },
+   "bus:25": {
+    "x": 120,
+    "y": -150,
+    "size": 8,
+    "vert": false
+   },
+   "load:13": {
+    "ax": 1,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:26": {
+    "x": 150,
+    "y": -150,
+    "size": 8,
+    "vert": false
+   },
+   "load:14": {
+    "ax": 1,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:27": {
+    "x": 180,
+    "y": -150,
+    "size": 8,
+    "vert": false
+   },
+   "load:15": {
+    "ax": 1,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:28": {
+    "x": 30,
+    "y": -220,
+    "size": 8,
+    "vert": false
+   },
+   "load:16": {
+    "ax": 1,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:19": {
+    "points": []
+   },
+   "branch:20": {
+    "points": []
+   },
+   "branch:21": {
+    "points": []
+   },
+   "branch:22": {
+    "points": []
+   },
+   "branch:23": {
+    "points": []
+   },
+   "branch:24": {
+    "points": []
+   },
+   "branch:25": {
+    "points": []
+   },
+   "branch:26": {
+    "points": []
+   },
+   "branch:27": {
+    "points": []
+   },
+   "load:17": {
+    "ax": 6,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:18": {
+    "ax": 6,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:19": {
+    "ax": 6,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:20": {
+    "ax": 6,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:21": {
+    "ax": 6,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:22": {
+    "ax": 6,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:23": {
+    "ax": 6,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:24": {
+    "ax": 6,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:29": {
+    "x": 152,
+    "y": -138,
+    "size": 4,
+    "vert": false
+   },
+   "branch:28": {
+    "points": []
+   },
+   "gen:2": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:30": {
+    "x": 156,
+    "y": -138,
+    "size": 4,
+    "vert": false
+   },
+   "branch:29": {
+    "points": []
+   },
+   "gen:3": {
+    "ax": 2,
+    "dx": 0,
+    "dy": 3
+   },
+   "bus:31": {
+    "x": 0,
+    "y": -220,
+    "size": 8,
+    "vert": false
+   },
+   "bus:32": {
+    "x": 30,
+    "y": -250,
+    "size": 8,
+    "vert": false
+   },
+   "branch:30": {
+    "points": []
+   },
+   "load:25": {
+    "ax": 6,
+    "dx": 0,
+    "dy": 3
+   },
+   "load:26": {
+    "ax": 6,
+    "dx": 0,
+    "dy": 3
+   },
+   "branch:31": {
+    "points": []
+   },
+   "branch:32": {
+    "points": []
+   },
+   "branch:33": {
+    "points": []
+   },
+   "branch:34": {
+    "points": []
    }
   }
  }
