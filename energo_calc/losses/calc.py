@@ -122,7 +122,9 @@ def _snapshot(net: Network, n: Network):
     load = {b.id: 0.0 for b in net.buses}
     for ld in n.loads:
         if ld.in_service:
-            load[ld.bus] += ld.p
+            # нагрузка постоянной проводимости потребляет P·(U/Uном)², как в Y-матрице режима
+            k = (pf.buses[ld.bus].u / net.bus(ld.bus).u_nom) ** 2 if ld.model == "const_z" else 1.0
+            load[ld.bus] += ld.p * k
     flows = {k: (v[0].real, v[1].real) for k, v in pf.branch_flows.items()}
     return series, shunt, inj, load, flows
 
