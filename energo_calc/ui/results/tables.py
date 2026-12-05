@@ -53,13 +53,13 @@ def _shunt(net: Network, br, pf: PowerFlowResult) -> tuple[complex, complex]:
 
 
 def bus_loads(net: Network, pf: PowerFlowResult, bus_id: int) -> complex:
-    """Расчётная нагрузка узла: постоянное сопротивление пересчитывается по напряжению."""
-    b = net.bus(bus_id)
-    k = (pf.buses[bus_id].u / b.u_nom) ** 2
+    """Расчётная нагрузка узла: постоянное сопротивление и СХН пересчитываются по напряжению."""
+    from ...statics import load_pq
+    v = pf.buses[bus_id].u / net.bus(bus_id).u_nom
     s = 0j
     for ld in net.loads:
         if ld.in_service and ld.bus == bus_id:
-            s += complex(ld.p, ld.q) * (k if ld.model == "const_z" else 1.0)
+            s += complex(*load_pq(ld, v))
     return s
 
 

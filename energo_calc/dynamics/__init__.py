@@ -111,6 +111,7 @@ def init_state(net: Network, pf: PowerFlowResult) -> dict:
     """
     if not pf.converged:
         raise ValueError("Установившийся режим не сошёлся, динамику считать не от чего")
+    from ..statics import load_pq
     net = with_systems(net)
     idx = bus_index(net)
     v = _bus_voltages(net, pf)
@@ -121,8 +122,10 @@ def init_state(net: Network, pf: PowerFlowResult) -> dict:
     for ld in net.loads:
         if ld.in_service:
             k = idx[ld.bus]
-            s = complex(ld.p, ld.q) / sb
-            yl = s.conjugate() if ld.model == "const_z" else s.conjugate() / abs(v[k]) ** 2
+            if ld.model == "const_z":
+                yl = complex(ld.p, -ld.q) / sb
+            else:  # мощность при напряжении режима, с учётом СХН, на время процесса — проводимость
+                yl = complex(*load_pq(ld, abs(v[k]))).conjugate() / sb / abs(v[k]) ** 2
             s_load[k] += yl.conjugate() * abs(v[k]) ** 2
             y_load[k] += yl
 

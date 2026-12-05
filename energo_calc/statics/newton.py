@@ -5,7 +5,10 @@
 Трансформатор: ветвь z со стороны начала, затем идеальный трансформатор ratio = Uнач/Uкон,
 шунт g − jb трансформатора ставится в узел начала, B трансформатора положительна и индуктивна,
 у ЛЭП ёмкостный шунт g + jb делится пополам по концам.
-Нагрузка const_z входит в Y-матрицу, остальные модели считаются как const_pq.
+Нагрузка const_z входит в Y-матрицу. Нагрузка static_char считается по СХН от U/Uном, как в RastrWin:
+P = P0·(a0 + a1·U + a2·U²), Q = Q0·(b0 + b1·U + b2·U²), ниже u_min — постоянное сопротивление. Коэффициенты
+из Load.extra a0…b2 и u_min, иначе по номеру Load.extra["schn"]: 1 типовая 110 кВ, 2 типовая 6–10 кВ.
+Остальные модели считаются как const_pq.
 Матрицы Y и Якоби разреженные, scipy.sparse, система J·dx = небаланс решается spsolve, всё в float64.
 """
 
@@ -18,6 +21,47 @@ from scipy.sparse.linalg import spsolve
 
 from ..core import BusState, Network, PowerFlowResult
 from ..core.calc_settings import METHODS, params
+
+
+# типовые СХН RastrWin 1 и 2, те же числа в справочнике db/dynamics_data._LOAD: a0, a1, a2, b0, b1, b2
+SCHN_TYPES = {"1": (0.83, -0.3, 0.47, 3.7, -7.0, 4.3), "2": (0.83, -0.3, 0.47, 4.9, -10.1, 6.2)}
+SCHN_U_MIN = 0.7
+
+
+def schn_coeffs(ld) -> tuple | None:
+    """Коэффициенты СХН нагрузки a0, a1, a2, b0, b1, b2, u_min или None, если мощность от U не зависит."""
+    if ld.model != "static_char":
+        return None
+    ex = ld.extra
+    keys = ("a0", "a1", "a2", "b0", "b1", "b2")
+    if all(k in ex for k in keys):
+        c = tuple(float(ex[k]) for k in keys)
+    else:
+        c = SCHN_TYPES.get(str(ex.get("schn", "")).strip())
+        if c is None:
+            return None
+    return (*c, float(ex.get("u_min", SCHN_U_MIN)))
+
+
+def _schn_k(c, v: float) -> tuple[float, float, float, float]:
+    """Множители P и Q по СХН и их производные по U в о.е."""
+    a0, a1, a2, b0, b1, b2, um = c
+    if v >= um or um <= 0:
+        return a0 + a1 * v + a2 * v * v, b0 + b1 * v + b2 * v * v, a1 + 2 * a2 * v, b1 + 2 * b2 * v
+    kp, kq = a0 + a1 * um + a2 * um * um, b0 + b1 * um + b2 * um * um
+    r = v / um
+    return kp * r * r, kq * r * r, 2 * kp * r / um, 2 * kq * r / um
+
+
+def load_pq(ld, v: float) -> tuple[float, float]:
+    """Фактическая P МВт и Q Мвар нагрузки при напряжении v = U/Uном."""
+    if ld.model == "const_z":
+        return ld.p * v * v, ld.q * v * v
+    c = schn_coeffs(ld)
+    if c is None:
+        return ld.p, ld.q
+    kp, kq, _, _ = _schn_k(c, v)
+    return ld.p * kp, ld.q * kq
 
 
 def _active(net: Network):
@@ -103,11 +147,27 @@ def solve_power_flow(net: Network, method: str | None = None, tol: float | None 
         q_max[i] += g.q_max / sb
         has_gen[i] = True
     q_load = np.zeros(n)
+    schn = []  # (индекс узла, P0, Q0 в о.е., коэффициенты) нагрузок с СХН
     for ld in loads:
         if ld.model != "const_z":
             i = idx[ld.bus]
+            c = schn_coeffs(ld)
+            if c is not None:
+                schn.append((i, ld.p / sb, ld.q / sb, c))
+                continue
             p_spec[i] -= ld.p / sb
             q_load[i] += ld.q / sb
+
+    def schn_load(vm):
+        """P и Q нагрузок с СХН по узлам и их производные по модулю U, о.е."""
+        pl, ql, dpl, dql = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n)
+        for i, p0, q0, c in schn:
+            kp, kq, dkp, dkq = _schn_k(c, vm[i])
+            pl[i] += p0 * kp
+            ql[i] += q0 * kq
+            dpl[i] += p0 * dkp
+            dql[i] += q0 * dkq
+        return pl, ql, dpl, dql
 
     V = np.ones(n)
     th = np.zeros(n)
@@ -139,8 +199,9 @@ def solve_power_flow(net: Network, method: str | None = None, tol: float | None 
         for it_inner in range(max_iter + 1):
             Vc = V * np.exp(1j * th)
             S = Vc * np.conj(Y @ Vc)
-            dP = p_spec[ang] - S.real[ang]
-            dQ = (q_spec[mag] - q_load[mag]) - S.imag[mag]
+            pl, ql, dpl, dql = schn_load(V)
+            dP = p_spec[ang] - pl[ang] - S.real[ang]
+            dQ = (q_spec[mag] - q_load[mag] - ql[mag]) - S.imag[mag]
             mis = np.concatenate([dP, dQ])
             if mis.size == 0 or np.max(np.abs(mis)) < tol:
                 converged = True
@@ -155,9 +216,16 @@ def solve_power_flow(net: Network, method: str | None = None, tol: float | None 
             dS_dth, dS_dV = dS_dth.tocsr(), dS_dV.tocsr()
             a_rows, m_rows = dS_dth[ang], dS_dth[mag]
             v_rows, w_rows = dS_dV[ang], dS_dV[mag]
+            jpv, jqv = v_rows[:, mag].real, w_rows[:, mag].imag
+            if schn:  # нагрузка с СХН зависит от модуля U своего узла
+                pos = {b: k for k, b in enumerate(mag)}
+                rr = [k for k, b in enumerate(ang) if b in pos]
+                cc = [pos[ang[k]] for k in rr]
+                jpv = jpv + sp.coo_matrix((dpl[[ang[k] for k in rr]], (rr, cc)), shape=jpv.shape)
+                jqv = jqv + sp.diags(dql[mag])
             J = sp.bmat([
-                [a_rows[:, ang].real, v_rows[:, mag].real],
-                [m_rows[:, ang].imag, w_rows[:, mag].imag],
+                [a_rows[:, ang].real, jpv],
+                [m_rows[:, ang].imag, jqv],
             ], format="csc")
             dx = np.atleast_1d(spsolve(J, mis))
             if not np.all(np.isfinite(dx)):
@@ -172,7 +240,7 @@ def solve_power_flow(net: Network, method: str | None = None, tol: float | None 
         if not converged:
             break
         # контроль пределов Q в PV-узлах
-        q_gen = S.imag + q_load
+        q_gen = S.imag + q_load + schn_load(V)[1]
         switched = False
         for i in pv:
             if q_gen[i] > q_max[i] + tol:
@@ -204,7 +272,7 @@ def solve_power_flow(net: Network, method: str | None = None, tol: float | None 
     res.losses = losses
 
     # Q генераторов: Q узла плюс нагрузка, делится пропорционально диапазону Q
-    q_gen = (S.imag + q_load) * sb
+    q_gen = (S.imag + q_load + schn_load(V)[1]) * sb
     gens_at: dict[int, list] = {}
     for g in gens:
         gens_at.setdefault(g.bus, []).append(g)
@@ -226,5 +294,6 @@ def slack_p(net: Network, res: PowerFlowResult) -> float:
     S = Vc * np.conj(Y @ Vc) * net.s_base
     b = next(b for b in net.buses if b.kind.upper() == "SLACK")
     i = idx[b.id]
-    p_load = sum(ld.p for ld in net.loads if ld.in_service and ld.bus == b.id and ld.model != "const_z")
+    v = res.buses[b.id].u / b.u_nom
+    p_load = sum(load_pq(ld, v)[0] for ld in net.loads if ld.in_service and ld.bus == b.id and ld.model != "const_z")
     return float(S[i].real + p_load)
