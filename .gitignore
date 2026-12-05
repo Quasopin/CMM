@@ -52,3 +52,7 @@ sandbox_stress_test/*.csv
 _tmp_snap/
 *.log
 ui_check/
+
+# Данные OpenStreetMap и карта ЕЭС: в публичный репозиторий не выкладываем, ODbL требует атрибуции
+ПС и ЛЭП/*
+!ПС и ЛЭП/скрипты/
