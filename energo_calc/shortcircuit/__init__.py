@@ -149,7 +149,9 @@ class ScModel:
                     mode0 = "open"
                 self.elements.append((f"branch:{br.id}", name, i, j, y1, 1 / z0, t, br.from_bus, mode0))
             else:
-                z0 = complex(d.get("r0", br.r), d.get("x0", br.x * self.s["x0_x1_line"])) / zb
+                # ЛЭП x0 = 3·x1 по умолчанию; реактор и выключатель — x0 = x1, у них нет взаимоиндукции фаз через землю
+                k0 = self.s["x0_x1_line"] if br.kind == "line" else 1.0
+                z0 = complex(d.get("r0", br.r), d.get("x0", br.x * k0)) / zb
                 y1 = 1 / z1
                 for q, yy in (("1", y1), ("2", y1), ("0", 1 / z0)):
                     self._series(q, i, j, yy, 1.0)
