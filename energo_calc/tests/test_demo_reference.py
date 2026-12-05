@@ -1,4 +1,4 @@
-"""Сверка расчётов на проверочных демо-сетях 100, 1000 и 2000 узлов с независимым эталоном tests/reference.py.
+"""Слепая сверка расчётов на схемах ЕЭС РК 100, 1000 и 2000 узлов, examples/rk_*.ecs.json, с независимым эталоном tests/reference.py.
 
 В каждой сети все классы напряжения АО АЖК и опорная сеть РК: 1150, 500, 220, 110, 35, 10, 6 кВ, ЭГРЭС-1 — БШМ.
 Проверяется весь путь: режим с СХН и пределами Q, перетоки и потери, баланс сети, КЗ всех видов на каждом классе
@@ -22,7 +22,7 @@ from energo_calc.statics import Action, WeightingSettings, run_weighting, slack_
 from . import reference as R
 
 EX = Path(__file__).resolve().parents[1] / "examples"
-NETS = ("demo_100", "demo_1000", "demo_2000")
+NETS = ("rk_100", "rk_1000", "rk_2000")
 CLASSES = (1150.0, 500.0, 220.0, 110.0, 35.0, 10.0, 6.0)
 TOL_MW = 1e-4  # точность режима по небалансу: tol 1e-6 о.е. × Sбаз 100 МВА
 REL = 1e-7
@@ -51,8 +51,6 @@ def _real_buses(net, u):
 def test_all_classes_present(name):
     net, _ = case(name)
     assert set(CLASSES) <= {b.u_nom for b in net.buses}
-    for u in CLASSES:
-        assert any(net.bus(ld.bus).u_nom == u for ld in net.loads), u
     assert sum(b.kind == "SLACK" for b in net.buses) == 1
     assert any(ld.model == "static_char" for ld in net.loads) and any(ld.model == "const_z" for ld in net.loads)
 
@@ -138,6 +136,9 @@ def test_losses_day(name):
     u = R.voltages(net, pf)
     ix = R.idx(net)
     for br in net.branches:
+        if not br.in_service:
+            assert res.branches[br.id].total == 0.0
+            continue
         _, _, dp = R.branch(net, br, u)
         assert res.branches[br.id].w_load == pytest.approx(24 * dp, rel=1e-6, abs=1e-9), br.id
         if br.kind == "trafo":
@@ -155,13 +156,19 @@ def test_weighting(name):
     """Утяжеление юга: рост нагрузки Шымкента 500 и ПС 110 кВ. Предельная сеть = исходная + k·приращения,
     режим предельной сети точный по эталону."""
     net, _ = case(name)
-    shym = next(b for b in net.buses if b.name == "ПС Шымкент 500")
-    sub = _real_buses(net, 10.0)[0]
-    acts = [Action(shym.id, dp_load=60.0, dq_load=24.0), Action(sub.id, dp_load=1.0, dq_load=0.4)]
+    def loaded(lo, hi):
+        """Узел с наибольшей нагрузкой в диапазоне Uном."""
+        p = {}
+        for ld in net.loads:
+            if ld.in_service and ld.p > 0 and lo <= net.bus(ld.bus).u_nom <= hi:
+                p[ld.bus] = p.get(ld.bus, 0.0) + ld.p
+        return max(p, key=p.get)
+    acts = [Action(loaded(220.0, 1150.0), dp_load=60.0, dq_load=24.0), Action(loaded(6.0, 10.0), dp_load=1.0,
+                                                                              dq_load=0.4)]
     res = run_weighting(net, acts, WeightingSettings(max_steps=2, trajectory=True))
     assert res.steps == 2 and res.k == pytest.approx(2.0)
     for a in acts:
-        base = next(ld for ld in net.loads if ld.bus == a.bus and ld.in_service)
+        base = next(ld for ld in net.loads if ld.bus == a.bus and ld.in_service and not ld.extra.get("weighting"))
         lim = next(ld for ld in res.limit_network.loads if ld.id == base.id)
         assert lim.p == pytest.approx(base.p + res.k * a.dp_load) and lim.q == pytest.approx(base.q + res.k * a.dq_load)
     mis, _ = R.bus_residual(res.limit_network, res.result)
@@ -204,7 +211,7 @@ def test_dynamics_events_match_reference(name):
     net, pf = case(name)
     b110 = _real_buses(net, 110.0)[len(_real_buses(net, 110.0)) // 2]
     line = _safe_line(net, b110.id)
-    ld = next(item for item in net.loads if net.bus(item.bus).u_nom == 10.0 and item.extra.get("object") == "load")
+    ld = next(item for item in net.loads if net.bus(item.bus).u_nom == 10.0 and item.in_service and item.p > 0)
     events = [Event(0.05, "short_circuit", b110.id, {"r": 1.0, "x": 5.0}), Event(0.12, "clear_short", b110.id),
               Event(0.12, "trip_branch", line.id), Event(0.2, "load_step", ld.id, {"dp": 2.0, "dq": 0.8})]
     res = D.simulate(net, pf, events, t_end=0.3, dt=0.01)

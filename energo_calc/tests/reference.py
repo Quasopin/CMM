@@ -153,8 +153,9 @@ def sc_y(net, c=C, sk_default=10000.0, x0_x1_line=3.0):
             continue
         f, t = ix[br.from_bus], ix[br.to_bus]
         d = bd.get(str(br.id), {})
-        if br.kind == "line":
-            ys, k = 1 / complex(d.get("r0", br.r), d.get("x0", x0_x1_line * br.x)), 1.0
+        if br.kind != "trafo":  # ЛЭП x0 = 3·x1, реактор и выключатель x0 = x1
+            kx = x0_x1_line if br.kind == "line" else 1.0
+            ys, k = 1 / complex(d.get("r0", br.r), d.get("x0", kx * br.x)), 1.0
             gf = gt = series = True
         else:
             ys, k = 1 / complex(d.get("r0", br.r), d.get("x0", br.x)), br.ratio

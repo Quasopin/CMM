@@ -1,0 +1,253 @@
+{
+ "rk_100": {
+  "sc_buses": [
+   1,
+   20,
+   2,
+   65,
+   3,
+   70,
+   9,
+   88,
+   78,
+   104,
+   71,
+   75,
+   79,
+   94,
+   84,
+   87
+  ],
+  "sc_kinds": [
+   "3",
+   "2",
+   "1",
+   "11"
+  ],
+  "losses": {
+   "method": "curves",
+   "period_days": 1
+  },
+  "weighting": {
+   "max_steps": 2,
+   "actions": [
+    {
+     "bus": 8,
+     "dp_load": 60.0,
+     "dq_load": 24.0
+    },
+    {
+     "bus": 84,
+     "dp_load": 1.0,
+     "dq_load": 0.4
+    }
+   ]
+  },
+  "dynamics": {
+   "t_end": 0.3,
+   "dt": 0.01,
+   "events": [
+    {
+     "t": 0.05,
+     "kind": "short_circuit",
+     "target": 56,
+     "params": {
+      "r": 1.0,
+      "x": 5.0
+     }
+    },
+    {
+     "t": 0.12,
+     "kind": "clear_short",
+     "target": 56,
+     "params": {}
+    },
+    {
+     "t": 0.12,
+     "kind": "trip_branch",
+     "target": 157,
+     "params": {}
+    },
+    {
+     "t": 0.2,
+     "kind": "load_step",
+     "target": 62,
+     "params": {
+      "dp": 2.0,
+      "dq": 0.8
+     }
+    }
+   ]
+  }
+ },
+ "rk_1000": {
+  "sc_buses": [
+   1,
+   23,
+   2,
+   81,
+   3,
+   88,
+   4,
+   1028,
+   117,
+   1040,
+   90,
+   97,
+   101,
+   114,
+   98,
+   115,
+   118,
+   1030,
+   184,
+   956
+  ],
+  "sc_kinds": [
+   "3",
+   "2",
+   "1",
+   "11"
+  ],
+  "losses": {
+   "method": "curves",
+   "period_days": 1
+  },
+  "weighting": {
+   "max_steps": 2,
+   "actions": [
+    {
+     "bus": 9,
+     "dp_load": 60.0,
+     "dq_load": 24.0
+    },
+    {
+     "bus": 184,
+     "dp_load": 1.0,
+     "dq_load": 0.4
+    }
+   ]
+  },
+  "dynamics": {
+   "t_end": 0.3,
+   "dt": 0.01,
+   "events": [
+    {
+     "t": 0.05,
+     "kind": "short_circuit",
+     "target": 458,
+     "params": {
+      "r": 1.0,
+      "x": 5.0
+     }
+    },
+    {
+     "t": 0.12,
+     "kind": "clear_short",
+     "target": 458,
+     "params": {}
+    },
+    {
+     "t": 0.12,
+     "kind": "trip_branch",
+     "target": 568,
+     "params": {}
+    },
+    {
+     "t": 0.2,
+     "kind": "load_step",
+     "target": 62,
+     "params": {
+      "dp": 2.0,
+      "dq": 0.8
+     }
+    }
+   ]
+  }
+ },
+ "rk_2000": {
+  "sc_buses": [
+   1,
+   23,
+   2,
+   81,
+   3,
+   88,
+   4,
+   2111,
+   117,
+   2123,
+   90,
+   97,
+   101,
+   114,
+   98,
+   115,
+   118,
+   2113,
+   272,
+   1973
+  ],
+  "sc_kinds": [
+   "3",
+   "2",
+   "1",
+   "11"
+  ],
+  "losses": {
+   "method": "curves",
+   "period_days": 1
+  },
+  "weighting": {
+   "max_steps": 2,
+   "actions": [
+    {
+     "bus": 9,
+     "dp_load": 60.0,
+     "dq_load": 24.0
+    },
+    {
+     "bus": 272,
+     "dp_load": 1.0,
+     "dq_load": 0.4
+    }
+   ]
+  },
+  "dynamics": {
+   "t_end": 0.3,
+   "dt": 0.01,
+   "events": [
+    {
+     "t": 0.05,
+     "kind": "short_circuit",
+     "target": 1046,
+     "params": {
+      "r": 1.0,
+      "x": 5.0
+     }
+    },
+    {
+     "t": 0.12,
+     "kind": "clear_short",
+     "target": 1046,
+     "params": {}
+    },
+    {
+     "t": 0.12,
+     "kind": "trip_branch",
+     "target": 1200,
+     "params": {}
+    },
+    {
+     "t": 0.2,
+     "kind": "load_step",
+     "target": 62,
+     "params": {
+      "dp": 2.0,
+      "dq": 0.8
+     }
+    }
+   ]
+  }
+ }
+}
